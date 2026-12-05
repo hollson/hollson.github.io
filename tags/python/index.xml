@@ -1,0 +1,15 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Python on 码夫庄园</title><link>https://hollson.github.io/tags/python/</link><description>Recent content in Python on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Sun, 15 Nov 2026 00:00:00 +0800</lastBuildDate><atom:link href="https://hollson.github.io/tags/python/index.xml" rel="self" type="application/rss+xml"/><item><title>UV 项目管理指南</title><link>https://hollson.github.io/post/ca9900ac886ff8a73dbb5b62f55611d4/</link><pubDate>Sun, 15 Nov 2026 00:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/ca9900ac886ff8a73dbb5b62f55611d4/</guid><description>&lt;h1 id="uv-项目管理指南"&gt;UV 项目管理指南&lt;/h1&gt;
+&lt;h2 id="-一-uv-介绍"&gt;🌎 一. UV 介绍&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/astral-sh/uv"&gt;UV&lt;/a&gt;&lt;/strong&gt; 是一个用 Rust 编写的、速度极快的 Python 包和项目管理器。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;核心优势：&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;⚡️ 速度提升：依赖安装比 &lt;code&gt;pip&lt;/code&gt; 快 10-100 倍（基于 Rust 并行处理）&lt;/li&gt;
+&lt;li&gt;📦 全流程管理：支持项目初始化、依赖管理、虚拟环境、打包发布等完整生命周期&lt;/li&gt;
+&lt;li&gt;🔄 环境隔离：自动管理虚拟环境，区分 &lt;code&gt;dev&lt;/code&gt;/&lt;code&gt;prod&lt;/code&gt; 依赖&lt;/li&gt;
+&lt;li&gt;💾 全局缓存：依赖去重存储，节省磁盘空间&lt;/li&gt;
+&lt;li&gt;🐍 多版本支持：内置 Python 版本管理，可安装/切换不同 Python 解释器&lt;/li&gt;
+&lt;li&gt;🖥️ 跨平台兼容：支持 macOS/Linux/Windows，无额外依赖&lt;/li&gt;
+&lt;/ul&gt;
+&lt;br/&gt;
+&lt;h2 id="-二--安装-uv"&gt;🎀 二. 安装 UV&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Linux/macOS&lt;/strong&gt;&lt;/p&gt;</description></item></channel></rss>

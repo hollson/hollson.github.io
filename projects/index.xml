@@ -1,0 +1,19 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>项目 on 码夫庄园</title><link>https://hollson.github.io/projects/</link><description>Recent content in 项目 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Sat, 28 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://hollson.github.io/projects/index.xml" rel="self" type="application/rss+xml"/><item><title>Dooz Hugo 主题</title><link>https://hollson.github.io/projects/hugo-theme-dooz/</link><pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/projects/hugo-theme-dooz/</guid><description>&lt;h2 id="项目定位"&gt;项目定位&lt;/h2&gt;
+&lt;p&gt;Dooz 不追求功能数量，而是把博客最常用的部分打磨好：首页、长文阅读、代码块、搜索、分类归档和评论。&lt;/p&gt;
+&lt;h2 id="当前方向"&gt;当前方向&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;保持单站点配置简单，常用参数集中维护&lt;/li&gt;
+&lt;li&gt;内容结构与分类规范分离，避免模板里堆业务规则&lt;/li&gt;
+&lt;li&gt;示例站与主题配置同步更新&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="适合谁"&gt;适合谁&lt;/h2&gt;
+&lt;p&gt;想要一个装好就能写、长期看着不腻的 Hugo 博客，又不想维护服务器和数据库的写作者。&lt;/p&gt;</description></item><item><title>Mafool 博客</title><link>https://hollson.github.io/projects/mafool-blog/</link><pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/projects/mafool-blog/</guid><description>&lt;h2 id="项目定位"&gt;项目定位&lt;/h2&gt;
+&lt;p&gt;这里是主题的实际使用现场，也是文章、分类规范和发布流程的试验田。&lt;/p&gt;
+&lt;h2 id="当前结构"&gt;当前结构&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;content/post&lt;/code&gt;：博客文章，按分类与主题归档&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;content/projects&lt;/code&gt;：项目与作品&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;content/about&lt;/code&gt;：站点与作者介绍&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="发布方式"&gt;发布方式&lt;/h2&gt;
+&lt;p&gt;写作完成后由 GitHub Actions 构建并发布到 GitHub Pages，不需要单独维护服务器。&lt;/p&gt;</description></item></channel></rss>

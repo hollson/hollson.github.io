@@ -1,0 +1,139 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux on 码夫庄园</title><link>https://hollson.github.io/tags/linux/</link><description>Recent content in Linux on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Sat, 11 Apr 2020 17:22:24 +0800</lastBuildDate><atom:link href="https://hollson.github.io/tags/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Linux - 四种IO模型简介</title><link>https://hollson.github.io/post/fcc8bb2fa9483e1333f728aea077ef2d/</link><pubDate>Sat, 11 Apr 2020 17:22:24 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/fcc8bb2fa9483e1333f728aea077ef2d/</guid><description>&lt;h2 id="io模型"&gt;IO模型&lt;/h2&gt;
+&lt;p&gt;服务器端编程经常需要构造高性能的IO模型，常见的IO模型有四种：&lt;/p&gt;
+&lt;blockquote&gt;&lt;ol&gt;
+&lt;li&gt;同步阻塞IO（Blocking IO）：即传统的IO模型。&lt;/li&gt;
+&lt;li&gt;同步非阻塞IO（Non-blocking IO）：默认创建的socket都是阻塞的，非阻塞IO要求socket被设置为NONBLOCK。注意这里所说的NIO并非Java的NIO（New IO）库。&lt;/li&gt;
+&lt;li&gt;IO多路复用（IO Multiplexing）：即经典的Reactor设计模式，有时也称为异步阻塞IO，Java中的Selector和Linux中的epoll都是这种模型。&lt;/li&gt;
+&lt;li&gt;异步IO（Asynchronous IO）：即经典的Proactor设计模式，也称为异步非阻塞IO。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;strong&gt;同步和异步&lt;/strong&gt;的概念描述的是用户线程与内核的交互方式：同步是指用户线程发起IO请求后需要等待或者轮询内核IO操作完成后才能继续执行；而异步是指用户线程发起IO请求后仍继续执行，当内核IO操作完成后会通知用户线程，或者调用用户线程注册的回调函数。&lt;/p&gt;</description></item><item><title>POSIX - 可移植操作系统接口</title><link>https://hollson.github.io/post/378eaf6c32ff0144584564753aaaadb5/</link><pubDate>Sat, 11 Apr 2020 12:09:16 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/378eaf6c32ff0144584564753aaaadb5/</guid><description>&lt;h2 id="什么是posix"&gt;什么是POSIX&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;POSIX表示&lt;code&gt;可移植操作系统接口&lt;/code&gt;（Portable Operating System Interface of UNIX，缩写为 POSIX ），POSIX标准定义了操作系统应该为应用程序提供的接口标准，是IEEE为要在各种UNIX操作系统上运行的软件而定义的一系列API标准的总称，其正式称呼为IEEE 1003，而国际标准名称为ISO/IEC 9945。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Linux Bash终端设置代理访问</title><link>https://hollson.github.io/post/bb67796995b6c6604543eba96a79d1d8/</link><pubDate>Sat, 28 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/bb67796995b6c6604543eba96a79d1d8/</guid><description>&lt;h1 id="linux-bash终端设置代理proxy访问"&gt;Linux bash终端设置代理（proxy）访问&lt;/h1&gt;
+&lt;p&gt;　　Linux是开源操作系统，有很多软件包需要从国外网站上下载，而其中大部分国外网站是被墙的，这时我们需要通过代理来访问这些网站。下面我们介绍Linux bash shell终端代理设置方法，包括socks代理，http代理。&lt;/p&gt;</description></item><item><title>Linux - 实现免密登录</title><link>https://hollson.github.io/post/de29b66c499196e9100175948aa52ebf/</link><pubDate>Thu, 11 Apr 2019 13:19:13 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/de29b66c499196e9100175948aa52ebf/</guid><description>&lt;h2 id="一-生成密钥对"&gt;一. 生成密钥对&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;如果本地已存在密钥文件，则可跳过该步骤（可与&lt;code&gt;git&lt;/code&gt;等工具共享密钥文件）。&lt;/li&gt;
+&lt;li&gt;在本地生成&lt;code&gt;~/.ssh/id_rsa(密钥)&lt;/code&gt;和&lt;code&gt;~/.ssh/id_rsa.pub(公钥)&lt;/code&gt;两个文件。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;19
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;20
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;21
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;22
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;23
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;24
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;25
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 查看是否存在密钥文件&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ ls ~/.ssh
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 生成公钥私钥(可连续回车，忽略填写密码等步骤)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ ssh-keygen -t rsa
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Generating public/private rsa key pair.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Enter file in which to save the key &lt;span style="color:#ff79c6"&gt;(&lt;/span&gt;/home/fdipzone/.ssh/id_rsa&lt;span style="color:#ff79c6"&gt;)&lt;/span&gt;: &lt;span style="color:#6272a4"&gt;#输入要生成的文件名&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Enter passphrase &lt;span style="color:#ff79c6"&gt;(&lt;/span&gt;empty &lt;span style="color:#ff79c6"&gt;for&lt;/span&gt; no passphrase&lt;span style="color:#ff79c6"&gt;)&lt;/span&gt;: &lt;span style="color:#6272a4"&gt;#输入密码 &lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Enter same passphrase again: &lt;span style="color:#6272a4"&gt;#重复输入密码&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Your identification has been saved in /home/fdipzone/.ssh/id_rsa.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Your public key has been saved in /home/fdipzone/.ssh/id_rsa.pub.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;The key fingerprint is:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;f2:76:c3:6b:26:10:14:fc:43:e0:0c:4d:51:c9:a2:b0 fdipzone@ubuntu
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;The key&amp;#39;s randomart image is:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;+--&lt;span style="color:#ff79c6"&gt;[&lt;/span&gt; RSA 2048&lt;span style="color:#ff79c6"&gt;]&lt;/span&gt;----+
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| .+&lt;span style="color:#ff79c6"&gt;=&lt;/span&gt;*.. |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| . +&lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; + |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| o oo+ |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| E . . o |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| ..S. |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| .o . |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| .o + |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| ...oo |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| +. |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;+-----------------+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;br/&gt;
+&lt;h2 id="二-上传本地公钥"&gt;二. 上传本地公钥&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;可以到服务端直接编辑用户授权文件，即把公钥内容追加到&lt;code&gt;authorized_keys&lt;/code&gt;文件末尾；也可以使用&lt;code&gt;ssh-copy-id&lt;/code&gt;命令拷贝到远程服务端。&lt;/li&gt;
+&lt;li&gt;root用户对应服务端的&lt;code&gt;/root/.ssh/authorized_keys&lt;/code&gt;文件；&lt;/li&gt;
+&lt;li&gt;普通用户对应服务端的&lt;code&gt;/home/用户名/.ssh/authorized_keys&lt;/code&gt;文件；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 上传公钥，f表示强制追加(多次执行，会生成多条同样的信息)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ ssh-copy-id -f user@hostname
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;#指定本地identity文件&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ ssh-copy-id -i ~/.ssh/id_rsa.pub user@hostname &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;br/&gt;
+&lt;h2 id="三-团队成员授权"&gt;三. 团队成员授权&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;作为服务器管理人员，我们经常需要创建团队成员账号，如开发人员账号。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;1. 设定成员信息&lt;/strong&gt;&lt;/p&gt;</description></item></channel></rss>

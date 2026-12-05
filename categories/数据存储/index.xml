@@ -1,0 +1,523 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>数据存储 on 码夫庄园</title><link>https://hollson.github.io/categories/%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8/</link><description>Recent content in 数据存储 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Mon, 10 Oct 2022 00:00:00 +0000</lastBuildDate><atom:link href="https://hollson.github.io/categories/%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8/index.xml" rel="self" type="application/rss+xml"/><item><title>MySQL 事务隔离级别</title><link>https://hollson.github.io/post/e400ab2a77fe353e30c3a376fa97b5ec/</link><pubDate>Mon, 10 Oct 2022 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/e400ab2a77fe353e30c3a376fa97b5ec/</guid><description>&lt;h2 id="事务隔离级别"&gt;事务隔离级别&lt;/h2&gt;
+&lt;h3 id="1--事务"&gt;1 事务&lt;/h3&gt;
+&lt;p&gt;事务只是一个改变，是一些的操作集合；用专业的术语去解释，就是一个程序的执行单元；事务本身并不包含这四个特性，我们需要通过某些手段，尽可能让这个执行单元满足这四个特性，那么，我们就可以称它是一个事务，或者说是一个正确的，完美的事务。&lt;/p&gt;</description></item><item><title>安装Postgresql数据库</title><link>https://hollson.github.io/post/b0ff16280682fbfc59486450f5e28c3d/</link><pubDate>Mon, 06 Jul 2020 16:35:12 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/b0ff16280682fbfc59486450f5e28c3d/</guid><description>&lt;h2 id="1-yum安装"&gt;1. Yum安装&lt;/h2&gt;
+&lt;p&gt;参考&lt;a href="https://www.postgresql.org/download/linux/redhat/"&gt;官方安装向导&lt;/a&gt; 。&lt;/p&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 安装服务(CENTOS7)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;yum install -y postgresql96-server
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;/usr/pgsql-9.6/bin/postgresql96-setup initdb
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;systemctl &lt;span style="color:#8be9fd;font-style:italic"&gt;enable&lt;/span&gt; postgresql-9.6
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;systemctl start postgresql-9.6
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;#查看服务&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;psql --version
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ps -ef|grep postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 卸载服务&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;yum -y remove postgresql*&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="2-编译安装"&gt;2. 编译安装&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;安装依赖项&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;yum install -y readline readline-devel
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;yum install -y gcc-c++
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;yum install -y pcre pcre-devel
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;yum install -y zlib zlib-devel
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;yum install -y openssl openssl-devel&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ol start="2"&gt;
+&lt;li&gt;编译安装&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 下载解压（https://www.postgresql.org/ftp/source）&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#ff79c6"&gt;=&lt;/span&gt;12.3
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;wget https://ftp.postgresql.org/pub/source/v&lt;span style="color:#f1fa8c"&gt;${&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;/postgresql-&lt;span style="color:#f1fa8c"&gt;${&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;.tar.gz
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;tar -zxvf postgresql-&lt;span style="color:#f1fa8c"&gt;${&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;.tar.gz &lt;span style="color:#ff79c6"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;cd&lt;/span&gt; postgresql-&lt;span style="color:#f1fa8c"&gt;${&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 编译安装&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;./configure --prefix&lt;span style="color:#ff79c6"&gt;=&lt;/span&gt;/usr/local/pgsql
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;make &lt;span style="color:#ff79c6"&gt;&amp;amp;&amp;amp;&lt;/span&gt; make install
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 设置环境变量&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cat &amp;gt;&amp;gt; /etc/profile &lt;span style="color:#f1fa8c"&gt;&amp;lt;&amp;lt;EOF
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#f1fa8c"&gt;export PGHOME=/usr/local/pgsql
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#f1fa8c"&gt;export PGDATA=\$PGHOME/data
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#f1fa8c"&gt;export PATH=\$PGHOME/bin:\$PATH
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#f1fa8c"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;source&lt;/span&gt; /etc/profile&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ol start="3"&gt;
+&lt;li&gt;设置开机自启&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 在刚才解压的源码包内操作，编辑linux&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;vim ./contrib/start-scripts/linux&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-block" data-lang="conf"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;conf&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;# Installation prefix
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;prefix=/usr/local/pgsql
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;# Data directory
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;PGDATA=&amp;#34;/usr/local/pgsql/data&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 设置权限，并设置开机启动&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;chmod a+x ./contrib/start-scripts/linux
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;cp ./contrib/start-scripts/linux /etc/init.d/postgresql
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;chkconfig --add postgresql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ol start="4"&gt;
+&lt;li&gt;初始化并启动数据库&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 创建postgres系统用户(可忽略8位密码提示,强制设置为123456)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 注意：这是Linux系统用户，不是PG用户&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;adduser postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;passwd postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 为postgres用户创建数据目录&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;mkdir -p &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGHOME&lt;/span&gt;/data
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;mkdir -p &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGHOME&lt;/span&gt;/logs
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;chown -R postgres &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGHOME&lt;/span&gt;/*
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 切换用户，并初始化数据库&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;su - postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;initdb -D &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGDATA&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 启动数据库服务&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;pg_ctl -D &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGDATA&lt;/span&gt; -l &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGHOME&lt;/span&gt;/logs/postgres.log start
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;ps -ef | grep postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;psql --version&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="3-访问授权"&gt;3. 访问授权&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;PG默认会创建一个&lt;code&gt;postgres(密码为空)&lt;/code&gt;的数据库用户作为管理员。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Mysql的乐观锁与悲观锁</title><link>https://hollson.github.io/post/701e0115064689df79308baf58f9df53/</link><pubDate>Wed, 01 Apr 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/701e0115064689df79308baf58f9df53/</guid><description>&lt;h2 id="一-悲观锁pcc"&gt;一. 悲观锁(PCC)&lt;/h2&gt;
+&lt;h3 id="悲观锁概念"&gt;悲观锁概念&lt;/h3&gt;
+&lt;blockquote&gt;&lt;p&gt;在关系数据库管理系统里，悲观并发控制（又名“悲观锁”，&lt;code&gt;Pessimistic Concurrency Control&lt;/code&gt;，缩写“PCC”）是一种并发控制的方法。它可以阻止一个事务以影响其他用户的方式来修改数据。如果一个事务执行的操作都某行数据应用了锁，那只有当这个事务把锁释放，其他事务才能够执行与该锁冲突的操作。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Redis 缓存穿透、击穿与雪崩</title><link>https://hollson.github.io/post/ec5081628142a68cc7a3f7b3d78cfd8d/</link><pubDate>Fri, 01 Nov 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/ec5081628142a68cc7a3f7b3d78cfd8d/</guid><description>&lt;h1 id="缓存穿透"&gt;缓存穿透&lt;/h1&gt;
+&lt;blockquote&gt;&lt;p&gt;5000个请求，4000个黑客恶意攻击，只有1000个可以被有效缓存&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;strong&gt;解决方案&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;鉴权&lt;/li&gt;
+&lt;li&gt;缓存空值(过期删除)&lt;/li&gt;
+&lt;li&gt;布隆过滤器( &lt;code&gt;大概率存在，允许有漏网之鱼&lt;/code&gt;)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;br/&gt;
+&lt;h1 id="缓存击穿"&gt;缓存击穿&lt;/h1&gt;
+&lt;blockquote&gt;&lt;p&gt;高并发的情况下，某个热点key在失效的瞬间，瞬间击穿了缓存（就像是在一道屏障上击穿了一个洞）。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>「转」MySQL慢查询优化、索引优化、以及表等优化总结</title><link>https://hollson.github.io/post/c09c5a5b77b9e9e02613e462df23563a/</link><pubDate>Mon, 09 Sep 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/c09c5a5b77b9e9e02613e462df23563a/</guid><description>&lt;h2 id="mysql优化概述"&gt;MySQL优化概述&lt;/h2&gt;
+&lt;p&gt;MySQL数据库常见的两个瓶颈是：CPU和I/O的瓶颈。&lt;/p&gt;
+&lt;p&gt;CPU在饱和的时候一般发生在&lt;strong&gt;数据装入内存或从磁盘上读取数据时候&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;磁盘I/O瓶颈发生在装入数据远大于内存容量的时候，如果应用分布在网络上，&lt;strong&gt;那么查询量相当大的时候那么平瓶颈就会出现在网络上。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Mysql分表分库1 - Mycat安装与配置</title><link>https://hollson.github.io/post/1fafb062f7d9d76d0e462a1c4f4af15d/</link><pubDate>Mon, 15 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/1fafb062f7d9d76d0e462a1c4f4af15d/</guid><description>&lt;h2 id="一-mycat安装"&gt;一. Mycat安装&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="http://www.mycat.org.cn"&gt;&lt;strong&gt;Mycat&lt;/strong&gt;&lt;/a&gt;是一款数据库分库分表中间件。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;1. 安装依赖项&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;安装&lt;a href="https://blog.csdn.net/Gusand/article/details/99680190"&gt;&lt;strong&gt;JDK1.7+&lt;/strong&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;安装&lt;code&gt;Mysql&lt;/code&gt;(略), 建议安装&lt;code&gt;mysql8.0&lt;/code&gt;以下版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;2. 安装Mycat&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;9
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 下载安装&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ wget http://dl.mycat.io/1.6.7.3/20190828135747/Mycat-server-1.6.7.3-release-20190828135747-linux.tar.gz
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ tar -zxvf Mycat-server-1.6.7.3-release-20190828135747-linux.tar.gz -C /usr/local/
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 启动(控制台)、停止、重启等&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ mycat &amp;lt;console | start | stop | restart | status | dump&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 登录Mycat (默认端口号为：8066)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ mysql -uroot -p123456 -P8066 -h192.168.1.100&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;br/&gt;
+&lt;h2 id="二-mycat-web"&gt;二. Mycat-Web&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 下载安装Mycat-Web&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Mysql分表分库2 - Mycat实战演练</title><link>https://hollson.github.io/post/764b54a6a71aaf8e5ed30fbcd4200351/</link><pubDate>Sat, 13 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/764b54a6a71aaf8e5ed30fbcd4200351/</guid><description>&lt;h2 id="一-配置规则"&gt;一. 配置规则&lt;/h2&gt;
+&lt;h3 id="1-分片方式"&gt;1. 分片方式&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;分片&lt;/th&gt;
+&lt;th&gt;连续分片&lt;/th&gt;
+&lt;th&gt;离散分片&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;优点&lt;/td&gt;
+&lt;td&gt;扩容无需迁移数据&lt;br/&gt;范围条件查询消耗资源少&lt;/td&gt;
+&lt;td&gt;并发访问能力增强&lt;br/&gt;范围条件查询性能提升&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;缺点&lt;/td&gt;
+&lt;td&gt;存在数据热点的可能性&lt;br/&gt;并发访问能力受限于单一或少量DataNode&lt;/td&gt;
+&lt;td&gt;数据扩容比较困难，涉及到数据迁移问题&lt;br/&gt;数据库连接消耗比较多&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="2-配置规则"&gt;2. 配置规则&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;TableRule :&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Redis实现主从复制</title><link>https://hollson.github.io/post/e9390cabe3a8367a0e6b2df06a952c67/</link><pubDate>Wed, 10 Apr 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/e9390cabe3a8367a0e6b2df06a952c67/</guid><description>&lt;h2 id="一-配置主从概述"&gt;一. 配置主从概述&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;主从复制(Replication)&lt;/strong&gt;：也叫&lt;code&gt;主从同步&lt;/code&gt;，它是将Redis&lt;strong&gt;主服务器&lt;/strong&gt;的数据同步到任意数量的&lt;strong&gt;从服务器&lt;/strong&gt;上，同步使用的是&lt;code&gt;发布/订阅机制&lt;/code&gt;。Redis的&lt;code&gt;持久化功能&lt;/code&gt;，只能保障在宕机等情况下恢复大部分数据 ，但在&lt;code&gt;硬盘故障&lt;/code&gt;、&lt;code&gt;系统崩溃&lt;/code&gt;等&lt;code&gt;单点故障&lt;/code&gt;情况下，仍可能引发灾难性后果。而主从复制可以更好的解决这一问题，达到&lt;code&gt;故障转移&lt;/code&gt;的目的。&lt;/p&gt;</description></item><item><title>Mysql面试题收录</title><link>https://hollson.github.io/post/437638dd68c82050eb4e9ffc65d1a957/</link><pubDate>Tue, 09 Apr 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/437638dd68c82050eb4e9ffc65d1a957/</guid><description>&lt;h2 id="事务四大特性"&gt;事务四大特性&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;原子性(Atomicity)&lt;/strong&gt; ：一个事务中的所有操作，要么全部完成，要么全部不完成。事务在执行过程中发生错误，会被回滚（Rollback）到事务开始前的状态，就像这个事务从来没有执行过一样。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;一致性(Consistency)&lt;/strong&gt; ：在事务开始之前和事务结束以后，数据库的完整性没有被破坏。也就是事务必须达到预期的结果。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;隔离性(Isolation)&lt;/strong&gt; ：隔离性可以防止多个事务并发执行时由于交叉执行而导致数据的不一致。事务隔离分为&lt;a href="#%E4%BA%8B%E5%8A%A1%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB"&gt;四个隔离级别&lt;/a&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;持久性(Durability)&lt;/strong&gt; ：事务处理结束后，对数据的修改就是永久的，即便系统故障也不会丢失。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="四个隔离级别"&gt;四个隔离级别&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;1.&lt;code&gt;Read uncommitted (读未提交)&lt;/code&gt;：最低级别，这个级别可读到别人未提交的脏数据，即&lt;code&gt;脏读&lt;/code&gt;，。&lt;/li&gt;
+&lt;li&gt;2.&lt;code&gt;Read committed (读已提交)&lt;/code&gt;：&lt;code&gt;不可重复读&lt;/code&gt;，可避免脏读的发生。&lt;/li&gt;
+&lt;li&gt;3.&lt;code&gt;Repeatable read (可重复读)&lt;/code&gt;：&lt;code&gt;幻读&lt;/code&gt;，可避免脏读、不可重复读的发生（默认级别）。&lt;/li&gt;
+&lt;li&gt;4.&lt;code&gt;Serializable (串行化)&lt;/code&gt;：可避免脏读、不可重复读、幻读的发生。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;未提交|&amp;mdash;&amp;gt; 已提交 &amp;mdash;-&amp;gt;&lt;/p&gt;</description></item><item><title>Mysql配置文件管理</title><link>https://hollson.github.io/post/3a7d393e250e72548cf9bf25571376e8/</link><pubDate>Sun, 03 Feb 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/3a7d393e250e72548cf9bf25571376e8/</guid><description>&lt;h2 id="一--配置管理"&gt;一. 配置管理&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 查看配置文件路径：&lt;/strong&gt; &lt;code&gt;mysql会使用以下优先级去加载配置文件&lt;/code&gt;。&lt;/p&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ mysql --help|grep my.cnf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;2.查看启动配置项：&lt;/strong&gt; &lt;code&gt;包含服务目录、插件、数据、日志目录和进程号等&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Mysql数据库设计范式</title><link>https://hollson.github.io/post/3b4e9dda847b306548205eba0a40e57e/</link><pubDate>Fri, 03 Aug 2018 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/3b4e9dda847b306548205eba0a40e57e/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;p&gt;NORMALIZATION是一种数据库设计技术，它以减少数据冗余和依赖性的方式组织表。规范化将较大的表划分为较小的表，并使用关系将它们链接起来。规范化的目的是消除冗余（无用）数据并确保逻辑存储数据。&lt;/p&gt;</description></item><item><title>Mysql用户权限管理</title><link>https://hollson.github.io/post/d9457faf12be81517b03a5657a7bf8a1/</link><pubDate>Thu, 03 May 2018 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/d9457faf12be81517b03a5657a7bf8a1/</guid><description>&lt;h2 id="一-用户管理"&gt;一. 用户管理&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 查询用户&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="code-block" data-lang="sql"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;sql&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-sql" data-lang="sql"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;SELECT&lt;/span&gt; &lt;span style="color:#ff79c6"&gt;host&lt;/span&gt;,&lt;span style="color:#ff79c6"&gt;user&lt;/span&gt; &lt;span style="color:#ff79c6"&gt;FROM&lt;/span&gt; mysql.&lt;span style="color:#ff79c6"&gt;user&lt;/span&gt;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;2. 添加用户&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Mysql安装教程</title><link>https://hollson.github.io/post/b35abbdacb96e9d653c292eeb1354795/</link><pubDate>Wed, 02 May 2018 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/b35abbdacb96e9d653c292eeb1354795/</guid><description>&lt;h2 id="1准备环境"&gt;1.准备环境&lt;/h2&gt;
+&lt;p&gt;下载与操作系统相兼容的&lt;a href="https://repo.mysql.com/yum/"&gt;Mysql版本&lt;/a&gt;，&lt;a href="https://dev.mysql.com/doc/refman/5.7/en/linux-installation-yum-repo.html"&gt;查看安装向导&lt;/a&gt; 。&lt;/p&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 查看服务器操作系统版本信息&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ uname -r &lt;span style="color:#6272a4"&gt;#lunix内核版本 3.10.0...x86_64&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ lsb_release -d &lt;span style="color:#6272a4"&gt;#linux发行版本 7.6.1810&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="2安装yum库"&gt;2.安装YUM库&lt;/h2&gt;
+&lt;p&gt;获取在线安装包： &lt;a href="https://repo.mysql.com/yum/"&gt;https://repo.mysql.com/yum/&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,496 @@
+<!doctype html><html lang=zh-CN data-color-theme=default><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><title>码夫庄园 | 向 Channel 发送数据的过程是怎样的</title><meta name=keywords content='码农,hugo,theme,blog,coder,geek,github,golang,技术,源码,代码,编程,程序员,主题,个人,博客,微服务,容器'><meta name=description content><meta property="og:type" content="article"><meta property="og:title" content="向 Channel 发送数据的过程是怎样的"><meta property="og:description" content><meta property="og:url" content="https://hollson.github.io/post/1e176e4c6d694b0badc8a41436d34a46/"><meta name=twitter:card content="summary_large_image"><link rel="shortcut icon" href=/assets/favicon.ico><style>:root{--logo-font:system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;--logo-font-weight:700}</style><link rel=stylesheet href=/css/bulma.min.ad3a5d3b41d7042369ade00772eead0763e9839d79568fb91ad612b2734bcfef.css integrity="sha256-rTpdO0HXBCNpreAHcu6tB2Ppg515Vo+5GtYSsnNLz+8="><link rel=stylesheet href=/css/dooz.min.3ceda14b331c5c80f1ac6afe7f19243f9eb399bad526b2aa1d469ab8f9a39ad8.css integrity="sha256-PO2hSzMcXIDxrGr+fxkkP56zmbrVJrKqHUaauPmjmtg="><link rel=stylesheet href=/css/theme.min.d67524ee0bca90fe5e858726254395c281dbbaa489a38c21bfe6830f8af611c5.css integrity="sha256-1nUk7gvKkP5ehYcmJUOVwoHbuqSJo4whv+aDD4r2EcU="><link rel=stylesheet href=/css/color-themes.min.6136e1bdb2816a437742dc9c8eb7adf91110499a0d06dd79f00bd033ed94e19f.css integrity="sha256-YTbhvbKBakN3Qtycjret+REQSZoNBt158AvQM+2U4Z8="><link rel=stylesheet href=/css/dooz.override.min.be57f0ee09dd3067c767065fa4c6c96ecc857b65790f86cd03c8ad7fe793e2ff.css integrity="sha256-vlfw7gndMGfHZwZfpMbJbsyFe2V5D4bNA8itf+eT4v8="><script defer src=/js/search.min.a9a321804947ffff6310fc064d53a711bcb78ff956e5ee44e43633bff0fccf78.js integrity="sha256-qaMhgElH//9jEPwGTVOnEby3j/lW5e5E5DYzv/D8z3g="></script><script defer src=/js/dooz.min.e4cf890f83ecf3bb5cbc6ad273c03f5f2c7540ce41286593a5a612840343a23f.js integrity="sha256-5M+JD4Ps87tcvGrSc8A/Xyx1QM5BKGWTpaYShANDoj8="></script><script defer src=/js/theme-announcement.min.5d7964d0ad90e16dc3a6ad84458ddf799d0c987923b6da75b6f582a9f27ce2f8.js integrity="sha256-XXlk0K2Q4W3Dpq2ERY3feZ0MmHkjttp1tvWCqfJ84vg="></script><script>(function(){"use strict";var n,s,o,i,a,r,c,l,d,e=window.console;if(!e||!e.log)return;l="https://github.com/hollson/hugo-theme-dooz",c="2026-12-05T18:56:31Z",r="WELCOME TO DOOZ",i="A clean Hugo theme for programmers & writers";function t(e){return(e<10?"0":"")+e}function u(e,n){if(!e||isNaN(e.getTime()))return n;var s,i=e.getFullYear()+"-"+t(e.getMonth()+1)+"-"+t(e.getDate())+" "+t(e.getHours())+":"+t(e.getMinutes()),o=-e.getTimezoneOffset();return o?(s=o<0?-o:o,i+" (UTC"+(o<0?"-":"+")+Math.floor(s/60)+(s%60?":"+t(s%60):"")+")"):i+" (UTC)"}a="Built at "+u(new Date(c),c),s=!1;try{s=typeof CSS!="undefined"&&!!CSS.supports&&CSS.supports("background","linear-gradient(90deg, #000, #fff)")}catch{s=!1}if(s){e.log("%c"+r,"padding:4px 16px;border:1px solid rgba(47,158,126,0.4);border-radius:999px;background:rgba(47,158,126,0.07);color:#2f9e7e;font-weight:600;font-size:12px;letter-spacing:1.6px;"),e.log("%c"+i+"   %c"+l,"color:#8b9b98;font-size:12px;","color:#2f9e7e;font-size:12px;"),e.log("%c"+a,"color:#b6c2be;font-size:11px;");return}for(o=50,n="+",d=0;d<o;d++)n+="-";n+="+";function h(e){var n,s,t=o-1-e.length;t<0&&(t=0);for(n="",s=0;s<t;s++)n+=" ";return"| "+e+n+"|"}e.log(`
+`+[n,h(r.trim()),n,i,l,a,""].join(`
+`))})()</script></head><body class=is-article><header id=header class="site-header header-norm"><nav id=nav class="navbar is-transparent container has-text-white site-nav"><div class=navbar-brand><div class=navbar-item><a id=nav_logo class=dooz-logo href=/ aria-label=Mafool><img src=/assets/logo.png alt=Mafool></a></div><div class="navbar-burger burger" data-target=nav-menu><span></span>
+<span></span>
+<span></span></div></div><div id=nav-menu class="navbar-menu has-text-dark"><div class=navbar-end><div class="navbar-item nav-search"><div class=search data-index=/index.json data-no-results=没有匹配的文章 data-min-length='再输入 1 个字符开始搜索'><input class=nav-search-input id=search-input type=text placeholder=搜索文章... autocomplete=off aria-label=搜索文章...><div class=search-results id=search-results role=listbox></div></div></div><a class=navbar-item href=/>首页</a>
+<a class=navbar-item href=/projects/>项目</a><div class="navbar-item has-dropdown is-hoverable"><span class=navbar-link tabindex=0 role=button aria-haspopup=true>分类</span><div class="navbar-dropdown is-boxed"><a class=navbar-item href=/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/>人工智能</a>
+<a class=navbar-item href=/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/>编程语言</a>
+<a class=navbar-item href=/categories/%E6%9E%B6%E6%9E%84%E7%90%86%E8%AE%BA/>架构理论</a>
+<a class=navbar-item href=/categories/%E4%BA%91%E5%8E%9F%E7%94%9F/>云原生</a>
+<a class=navbar-item href=/categories/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/>数据结构</a>
+<a class=navbar-item href=/categories/%E7%BD%91%E7%BB%9C%E5%B7%A5%E7%A8%8B/>网络工程</a>
+<a class=navbar-item href=/categories/%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8/>数据存储</a>
+<a class=navbar-item href=/categories/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/>效率工具</a></div></div><a class=navbar-item href=/tags/>标签</a>
+<a class=navbar-item href=/archives>归档 </a><a class=navbar-item href=/about>关于</a>
+<span class=navbar-item><a class="button is-primary is-inverted" href=https://github.com/hollson/hugo-theme-dooz><span class=icon><svg class="icon-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63.0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577.0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93.0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176.0.0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22.0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22.0 1.606-.015 2.896-.015 3.286.0.315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+</span><span>主题</span></a></span></div></div></nav><section id=hero class="hero is-info is-medium hero-gradient site-hero" style="--hero-image:url('/assets/blog.jpg')"><div class="container has-text-centered"><div class='container has-text-left column is-7'><h1 id=hero_title class="title is-size-2" style=margin-bottom:.2rem>向 Channel 发送数据的过程是怎样的</h1><div id=hero_tags class=hero-tag-list aria-label=标签><span><a class=bar_tag href=/tags/go/ title=Go>Go</a></span>
+<span><a class=bar_tag href=/tags/%E5%B9%B6%E5%8F%91/ title=并发>并发</a></span>
+<span><a class=bar_tag href=/tags/%E9%9D%A2%E8%AF%95/ title=面试>面试</a></span></div><span id=hero_subtitle class="title is-size-6" style=font-style:italic></span><br></div></div></section></header><div id=container class="container page-container site-container"><div id=content class="section page-content site-content"><div id=layout class="columns content-columns page-layout sidebar-left"><main id=main class="column is-9 main-column page-main site-main"><div class="tile is-child box article-main"><div class="content post-content"><div class=article-meta-banner><div class=post-list-meta><div class=post-list-meta-main><span class=post-list-category-group aria-label=分类><a class=post-category-link href=/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/>编程语言</a>
+</span><span class=post-list-tag-group aria-label=标签><a class=post-tag-link href=/tags/go/><span class=post-tag-hash aria-hidden=true>#</span>Go</a>
+<a class=post-tag-link href=/tags/%E5%B9%B6%E5%8F%91/><span class=post-tag-hash aria-hidden=true>#</span>并发</a>
+<a class=post-tag-link href=/tags/%E9%9D%A2%E8%AF%95/><span class=post-tag-hash aria-hidden=true>#</span>面试</a></span></div><div class=post-list-meta-right><span class=post-list-reading><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+<span>8 分钟</span>
+</span><span class=post-list-date><svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="3" y1="11" x2="21" y2="11"/></svg>
+<time datetime=2023-03-23>2023.03.23</time></span></div></div></div><h1 id=源码分析>源码分析</h1><p>发送操作最终转化为 <code>chansend</code> 函数，直接上源码，同样大部分都注释了，可以看懂主流程：</p><div class=code-block data-lang=golang data-copy-label=复制 data-copy-copied=已复制 data-copy-failed=复制失败，请手动选择 data-expand-label=展开 data-collapse-label=收起><div class=code-head><span class=code-lang><span class=code-dot aria-hidden=true></span>golang</span><div class=code-actions><button type=button class=code-copy aria-label=复制 title=复制>
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+<span class=code-copy-label>复制</span>
+</button>
+<button type=button class=code-expand aria-expanded=false hidden>展开</button></div></div><div class=code-body><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">  9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 23
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 24
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 25
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 26
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 27
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 28
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 29
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 30
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 31
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 32
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 33
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 34
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 35
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 36
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 37
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 38
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 39
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 40
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 41
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 42
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 43
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 44
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 45
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 46
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 47
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 48
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 49
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 50
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 51
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 52
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 53
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 54
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 55
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 56
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 57
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 58
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 59
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 60
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 61
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 62
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 63
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 64
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 65
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 66
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 67
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 68
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 69
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 70
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 71
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 72
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 73
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 74
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 75
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 76
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 77
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 78
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 79
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 80
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 81
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 82
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 83
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 84
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 85
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 86
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 87
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 88
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 89
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 90
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 91
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 92
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 93
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 94
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 95
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 96
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 97
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 98
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 99
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">100
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">101
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">102
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">103
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">104
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">105
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">106
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">107
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">108
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">109
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">110
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">111
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">112
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">113
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">114
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">115
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">116
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">117
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">118
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">119
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">120
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">121
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">122
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code class=language-golang data-lang=golang><span style=display:flex><span><span style=color:#6272a4>// 位于 src/runtime/chan.go</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>func</span> <span style=color:#50fa7b>chansend</span>(c <span style=color:#ff79c6>*</span>hchan, ep unsafe.Pointer, block <span style=color:#8be9fd>bool</span>, callerpc <span style=color:#8be9fd>uintptr</span>) <span style=color:#8be9fd>bool</span> {
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 如果 channel 是 nil</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> c <span style=color:#ff79c6>==</span> <span style=color:#ff79c6>nil</span> {
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 不能阻塞，直接返回 false，表示未发送成功</span>
+</span></span><span style=display:flex><span>		<span style=color:#ff79c6>if</span> !block {
+</span></span><span style=display:flex><span>			<span style=color:#ff79c6>return</span> <span style=color:#ff79c6>false</span>
+</span></span><span style=display:flex><span>		}
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 当前 goroutine 被挂起</span>
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>gopark</span>(<span style=color:#ff79c6>nil</span>, <span style=color:#ff79c6>nil</span>, <span style=color:#f1fa8c>&#34;chan send (nil chan)&#34;</span>, traceEvGoStop, <span style=color:#bd93f9>2</span>)
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>throw</span>(<span style=color:#f1fa8c>&#34;unreachable&#34;</span>)
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 省略 debug 相关……</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 对于不阻塞的 send，快速检测失败场景</span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>//</span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 如果 channel 未关闭且 channel 没有多余的缓冲空间。这可能是：</span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 1. channel 是非缓冲型的，且等待接收队列里没有 goroutine</span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 2. channel 是缓冲型的，但循环数组已经装满了元素</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> !block <span style=color:#ff79c6>&amp;&amp;</span> c.closed <span style=color:#ff79c6>==</span> <span style=color:#bd93f9>0</span> <span style=color:#ff79c6>&amp;&amp;</span> ((c.dataqsiz <span style=color:#ff79c6>==</span> <span style=color:#bd93f9>0</span> <span style=color:#ff79c6>&amp;&amp;</span> c.recvq.first <span style=color:#ff79c6>==</span> <span style=color:#ff79c6>nil</span>) <span style=color:#ff79c6>||</span>
+</span></span><span style=display:flex><span>		(c.dataqsiz &gt; <span style=color:#bd93f9>0</span> <span style=color:#ff79c6>&amp;&amp;</span> c.qcount <span style=color:#ff79c6>==</span> c.dataqsiz)) {
+</span></span><span style=display:flex><span>		<span style=color:#ff79c6>return</span> <span style=color:#ff79c6>false</span>
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#8be9fd;font-style:italic>var</span> t0 <span style=color:#8be9fd>int64</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> blockprofilerate &gt; <span style=color:#bd93f9>0</span> {
+</span></span><span style=display:flex><span>		t0 = <span style=color:#50fa7b>cputicks</span>()
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 锁住 channel，并发安全</span>
+</span></span><span style=display:flex><span>	<span style=color:#50fa7b>lock</span>(<span style=color:#ff79c6>&amp;</span>c.lock)
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 如果 channel 关闭了</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> c.closed <span style=color:#ff79c6>!=</span> <span style=color:#bd93f9>0</span> {
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 解锁</span>
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>unlock</span>(<span style=color:#ff79c6>&amp;</span>c.lock)
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 直接 panic</span>
+</span></span><span style=display:flex><span>		<span style=color:#8be9fd;font-style:italic>panic</span>(<span style=color:#50fa7b>plainError</span>(<span style=color:#f1fa8c>&#34;send on closed channel&#34;</span>))
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 如果接收队列里有 goroutine，直接将要发送的数据拷贝到接收 goroutine</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> sg <span style=color:#ff79c6>:=</span> c.recvq.<span style=color:#50fa7b>dequeue</span>(); sg <span style=color:#ff79c6>!=</span> <span style=color:#ff79c6>nil</span> {
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>send</span>(c, sg, ep, <span style=color:#8be9fd;font-style:italic>func</span>() { <span style=color:#50fa7b>unlock</span>(<span style=color:#ff79c6>&amp;</span>c.lock) }, <span style=color:#bd93f9>3</span>)
+</span></span><span style=display:flex><span>		<span style=color:#ff79c6>return</span> <span style=color:#ff79c6>true</span>
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 对于缓冲型的 channel，如果还有缓冲空间</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> c.qcount &lt; c.dataqsiz {
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// qp 指向 buf 的 sendx 位置</span>
+</span></span><span style=display:flex><span>		qp <span style=color:#ff79c6>:=</span> <span style=color:#50fa7b>chanbuf</span>(c, c.sendx)
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// ……</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 将数据从 ep 处拷贝到 qp</span>
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>typedmemmove</span>(c.elemtype, qp, ep)
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 发送游标值加 1</span>
+</span></span><span style=display:flex><span>		c.sendx<span style=color:#ff79c6>++</span>
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 如果发送游标值等于容量值，游标值归 0</span>
+</span></span><span style=display:flex><span>		<span style=color:#ff79c6>if</span> c.sendx <span style=color:#ff79c6>==</span> c.dataqsiz {
+</span></span><span style=display:flex><span>			c.sendx = <span style=color:#bd93f9>0</span>
+</span></span><span style=display:flex><span>		}
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 缓冲区的元素数量加一</span>
+</span></span><span style=display:flex><span>		c.qcount<span style=color:#ff79c6>++</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 解锁</span>
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>unlock</span>(<span style=color:#ff79c6>&amp;</span>c.lock)
+</span></span><span style=display:flex><span>		<span style=color:#ff79c6>return</span> <span style=color:#ff79c6>true</span>
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 如果不需要阻塞，则直接返回错误</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> !block {
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>unlock</span>(<span style=color:#ff79c6>&amp;</span>c.lock)
+</span></span><span style=display:flex><span>		<span style=color:#ff79c6>return</span> <span style=color:#ff79c6>false</span>
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// channel 满了，发送方会被阻塞。接下来会构造一个 sudog</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 获取当前 goroutine 的指针</span>
+</span></span><span style=display:flex><span>	gp <span style=color:#ff79c6>:=</span> <span style=color:#50fa7b>getg</span>()
+</span></span><span style=display:flex><span>	mysg <span style=color:#ff79c6>:=</span> <span style=color:#50fa7b>acquireSudog</span>()
+</span></span><span style=display:flex><span>	mysg.releasetime = <span style=color:#bd93f9>0</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> t0 <span style=color:#ff79c6>!=</span> <span style=color:#bd93f9>0</span> {
+</span></span><span style=display:flex><span>		mysg.releasetime = <span style=color:#ff79c6>-</span><span style=color:#bd93f9>1</span>
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	mysg.elem = ep
+</span></span><span style=display:flex><span>	mysg.waitlink = <span style=color:#ff79c6>nil</span>
+</span></span><span style=display:flex><span>	mysg.g = gp
+</span></span><span style=display:flex><span>	mysg.selectdone = <span style=color:#ff79c6>nil</span>
+</span></span><span style=display:flex><span>	mysg.c = c
+</span></span><span style=display:flex><span>	gp.waiting = mysg
+</span></span><span style=display:flex><span>	gp.param = <span style=color:#ff79c6>nil</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 当前 goroutine 进入发送等待队列</span>
+</span></span><span style=display:flex><span>	c.sendq.<span style=color:#50fa7b>enqueue</span>(mysg)
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 当前 goroutine 被挂起</span>
+</span></span><span style=display:flex><span>	<span style=color:#50fa7b>goparkunlock</span>(<span style=color:#ff79c6>&amp;</span>c.lock, <span style=color:#f1fa8c>&#34;chan send&#34;</span>, traceEvGoBlockSend, <span style=color:#bd93f9>3</span>)
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 从这里开始被唤醒了（channel 有机会可以发送了）</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> mysg <span style=color:#ff79c6>!=</span> gp.waiting {
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>throw</span>(<span style=color:#f1fa8c>&#34;G waiting list is corrupted&#34;</span>)
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>	gp.waiting = <span style=color:#ff79c6>nil</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> gp.param <span style=color:#ff79c6>==</span> <span style=color:#ff79c6>nil</span> {
+</span></span><span style=display:flex><span>		<span style=color:#ff79c6>if</span> c.closed <span style=color:#ff79c6>==</span> <span style=color:#bd93f9>0</span> {
+</span></span><span style=display:flex><span>			<span style=color:#50fa7b>throw</span>(<span style=color:#f1fa8c>&#34;chansend: spurious wakeup&#34;</span>)
+</span></span><span style=display:flex><span>		}
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 被唤醒后，channel 关闭了。坑爹啊，panic</span>
+</span></span><span style=display:flex><span>		<span style=color:#8be9fd;font-style:italic>panic</span>(<span style=color:#50fa7b>plainError</span>(<span style=color:#f1fa8c>&#34;send on closed channel&#34;</span>))
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>	gp.param = <span style=color:#ff79c6>nil</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> mysg.releasetime &gt; <span style=color:#bd93f9>0</span> {
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>blockevent</span>(mysg.releasetime<span style=color:#ff79c6>-</span>t0, <span style=color:#bd93f9>2</span>)
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 去掉 mysg 上绑定的 channel</span>
+</span></span><span style=display:flex><span>	mysg.c = <span style=color:#ff79c6>nil</span>
+</span></span><span style=display:flex><span>	<span style=color:#50fa7b>releaseSudog</span>(mysg)
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>return</span> <span style=color:#ff79c6>true</span>
+</span></span><span style=display:flex><span>}</span></span></code></pre></td></tr></table></div></div></div></div><p>上面的代码注释地比较详细了，我们来详细看看。</p><ul><li><p>如果检测到 channel 是空的，当前 goroutine 会被挂起。</p></li><li><p>对于不阻塞的发送操作，如果 channel 未关闭并且没有多余的缓冲空间（说明：a. channel 是非缓冲型的，且等待接收队列里没有 goroutine；b. channel 是缓冲型的，但循环数组已经装满了元素）</p></li></ul><p>对于这一点，runtime 源码里注释了很多。这一条判断语句是为了在不阻塞发送的场景下快速检测到发送失败，好快速返回。</p><div class=code-block data-lang=golang data-copy-label=复制 data-copy-copied=已复制 data-copy-failed=复制失败，请手动选择 data-expand-label=展开 data-collapse-label=收起><div class=code-head><span class=code-lang><span class=code-dot aria-hidden=true></span>golang</span><div class=code-actions><button type=button class=code-copy aria-label=复制 title=复制>
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+<span class=code-copy-label>复制</span>
+</button>
+<button type=button class=code-expand aria-expanded=false hidden>展开</button></div></div><div class=code-body><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">3
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code class=language-golang data-lang=golang><span style=display:flex><span><span style=color:#ff79c6>if</span> !block <span style=color:#ff79c6>&amp;&amp;</span> c.closed <span style=color:#ff79c6>==</span> <span style=color:#bd93f9>0</span> <span style=color:#ff79c6>&amp;&amp;</span> ((c.dataqsiz <span style=color:#ff79c6>==</span> <span style=color:#bd93f9>0</span> <span style=color:#ff79c6>&amp;&amp;</span> c.recvq.first <span style=color:#ff79c6>==</span> <span style=color:#ff79c6>nil</span>) <span style=color:#ff79c6>||</span> (c.dataqsiz &gt; <span style=color:#bd93f9>0</span> <span style=color:#ff79c6>&amp;&amp;</span> c.qcount <span style=color:#ff79c6>==</span> c.dataqsiz)) {
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>return</span> <span style=color:#ff79c6>false</span>
+</span></span><span style=display:flex><span>}</span></span></code></pre></td></tr></table></div></div></div></div><p>注释里主要讲为什么这一块可以不加锁，我详细解释一下。<code>if</code> 条件里先读了两个变量：block 和 c.closed。block 是函数的参数，不会变；c.closed 可能被其他 goroutine 改变，因为没加锁嘛，这是“与”条件前面两个表达式。</p><p>最后一项，涉及到三个变量：c.dataqsiz，c.recvq.first，c.qcount。<code>c.dataqsiz == 0 && c.recvq.first == nil</code> 指的是非缓冲型的 channel，并且 recvq 里没有等待接收的 goroutine；<code>c.dataqsiz > 0 && c.qcount == c.dataqsiz</code> 指的是缓冲型的 channel，但循环数组已经满了。这里 <code>c.dataqsiz</code> 实际上也是不会被修改的，在创建的时候就已经确定了。不加锁真正影响地是 <code>c.qcount</code> 和 <code>c.recvq.first</code>。</p><p>这一部分的条件就是两个 <code>word-sized read</code>，就是读两个 word 操作：<code>c.closed</code> 和 <code>c.recvq.first</code>（非缓冲型） 或者 <code>c.qcount</code>（缓冲型）。</p><p>当我们发现 <code>c.closed == 0</code> 为真，也就是 channel 未被关闭，再去检测第三部分的条件时，观测到 <code>c.recvq.first == nil</code> 或者 <code>c.qcount == c.dataqsiz</code> 时（这里忽略 <code>c.dataqsiz</code>），就断定要将这次发送操作作失败处理，快速返回 false。</p><p>这里涉及到两个观测项：channel 未关闭、channel not ready for sending。这两项都会因为没加锁而出现观测前后不一致的情况。例如我先观测到 channel 未被关闭，再观察到 channel not ready for sending，这时我以为能满足这个 if 条件了，但是如果这时 c.closed 变成 1，这时其实就不满足条件了，谁让你不加锁呢！</p><p>但是，因为一个 closed channel 不能将 channel 状态从 &lsquo;ready for sending&rsquo; 变成 &rsquo;not ready for sending&rsquo;，所以当我观测到 &rsquo;not ready for sending&rsquo; 时，channel 不是 closed。即使 <code>c.closed == 1</code>，即 channel 是在这两个观测中间被关闭的，那也说明在这两个观测中间，channel 满足两个条件：<code>not closed</code> 和 <code>not ready for sending</code>，这时，我直接返回 false 也是没有问题的。</p><p>这部分解释地比较绕，其实这样做的目的就是少获取一次锁，提升性能。</p><ul><li><p>如果检测到 channel 已经关闭，直接 panic。</p></li><li><p>如果能从等待接收队列 recvq 里出队一个 sudog（代表一个 goroutine），说明此时 channel 是空的，没有元素，所以才会有等待接收者。这时会调用 send 函数将元素直接从发送者的栈拷贝到接收者的栈，关键操作由 <code>sendDirect</code> 函数完成。</p></li></ul><div class=code-block data-lang=golang data-copy-label=复制 data-copy-copied=已复制 data-copy-failed=复制失败，请手动选择 data-expand-label=展开 data-collapse-label=收起><div class=code-head><span class=code-lang><span class=code-dot aria-hidden=true></span>golang</span><div class=code-actions><button type=button class=code-copy aria-label=复制 title=复制>
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+<span class=code-copy-label>复制</span>
+</button>
+<button type=button class=code-expand aria-expanded=false hidden>展开</button></div></div><div class=code-body><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">21
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">22
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">23
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">24
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">25
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">26
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">27
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">28
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">29
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">30
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code class=language-golang data-lang=golang><span style=display:flex><span><span style=color:#6272a4>// send 函数处理向一个空的 channel 发送操作</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// ep 指向被发送的元素，会被直接拷贝到接收的 goroutine</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// 之后，接收的 goroutine 会被唤醒</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// c 必须是空的（因为等待队列里有 goroutine，肯定是空的）</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// c 必须被上锁，发送操作执行完后，会使用 unlockf 函数解锁</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// sg 必须已经从等待队列里取出来了</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// ep 必须是非空，并且它指向堆或调用者的栈</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>func</span> <span style=color:#50fa7b>send</span>(c <span style=color:#ff79c6>*</span>hchan, sg <span style=color:#ff79c6>*</span>sudog, ep unsafe.Pointer, unlockf <span style=color:#8be9fd;font-style:italic>func</span>(), skip <span style=color:#8be9fd>int</span>) {
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 省略一些用不到的</span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// ……</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// sg.elem 指向接收到的值存放的位置，如 val &lt;- ch，指的就是 &amp;val</span>
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> sg.elem <span style=color:#ff79c6>!=</span> <span style=color:#ff79c6>nil</span> {
+</span></span><span style=display:flex><span>		<span style=color:#6272a4>// 直接拷贝内存（从发送者到接收者）</span>
+</span></span><span style=display:flex><span>		<span style=color:#50fa7b>sendDirect</span>(c.elemtype, sg, ep)
+</span></span><span style=display:flex><span>		sg.elem = <span style=color:#ff79c6>nil</span>
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// sudog 上绑定的 goroutine</span>
+</span></span><span style=display:flex><span>	gp <span style=color:#ff79c6>:=</span> sg.g
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 解锁</span>
+</span></span><span style=display:flex><span>	<span style=color:#50fa7b>unlockf</span>()
+</span></span><span style=display:flex><span>	gp.param = unsafe.<span style=color:#50fa7b>Pointer</span>(sg)
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>if</span> sg.releasetime <span style=color:#ff79c6>!=</span> <span style=color:#bd93f9>0</span> {
+</span></span><span style=display:flex><span>		sg.releasetime = <span style=color:#50fa7b>cputicks</span>()
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 唤醒接收的 goroutine. skip 和打印栈相关，暂时不理会</span>
+</span></span><span style=display:flex><span>	<span style=color:#50fa7b>goready</span>(gp, skip<span style=color:#ff79c6>+</span><span style=color:#bd93f9>1</span>)
+</span></span><span style=display:flex><span>}</span></span></code></pre></td></tr></table></div></div></div></div><p>继续看 <code>sendDirect</code> 函数：</p><div class=code-block data-lang=golang data-copy-label=复制 data-copy-copied=已复制 data-copy-failed=复制失败，请手动选择 data-expand-label=展开 data-collapse-label=收起><div class=code-head><span class=code-lang><span class=code-dot aria-hidden=true></span>golang</span><div class=code-actions><button type=button class=code-copy aria-label=复制 title=复制>
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+<span class=code-copy-label>复制</span>
+</button>
+<button type=button class=code-expand aria-expanded=false hidden>展开</button></div></div><div class=code-body><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">15
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code class=language-golang data-lang=golang><span style=display:flex><span><span style=color:#6272a4>// 向一个非缓冲型的 channel 发送数据、从一个无元素的（非缓冲型或缓冲型但空）的 channel</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// 接收数据，都会导致一个 goroutine 直接操作另一个 goroutine 的栈</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// 由于 GC 假设对栈的写操作只能发生在 goroutine 正在运行中并且由当前 goroutine 来写</span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// 所以这里实际上违反了这个假设。可能会造成一些问题，所以需要用到写屏障来规避</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>func</span> <span style=color:#50fa7b>sendDirect</span>(t <span style=color:#ff79c6>*</span>_type, sg <span style=color:#ff79c6>*</span>sudog, src unsafe.Pointer) {
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// src 在当前 goroutine 的栈上，dst 是另一个 goroutine 的栈</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 直接进行内存&#34;搬迁&#34;</span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 如果目标地址的栈发生了栈收缩，当我们读出了 sg.elem 后</span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 就不能修改真正的 dst 位置的值了</span>
+</span></span><span style=display:flex><span>	<span style=color:#6272a4>// 因此需要在读和写之前加上一个屏障</span>
+</span></span><span style=display:flex><span>	dst <span style=color:#ff79c6>:=</span> sg.elem
+</span></span><span style=display:flex><span>	<span style=color:#50fa7b>typeBitsBulkBarrier</span>(t, <span style=color:#8be9fd;font-style:italic>uintptr</span>(dst), <span style=color:#8be9fd;font-style:italic>uintptr</span>(src), t.size)
+</span></span><span style=display:flex><span>	<span style=color:#50fa7b>memmove</span>(dst, src, t.size)
+</span></span><span style=display:flex><span>}</span></span></code></pre></td></tr></table></div></div></div></div><p>这里涉及到一个 goroutine 直接写另一个 goroutine 栈的操作，一般而言，不同 goroutine 的栈是各自独有的。而这也违反了 GC 的一些假设。为了不出问题，写的过程中增加了写屏障，保证正确地完成写操作。这样做的好处是减少了一次内存 copy：不用先拷贝到 channel 的 buf，直接由发送者到接收者，没有中间商赚差价，效率得以提高，完美。</p><p>然后，解锁、唤醒接收者，等待调度器的光临，接收者也得以重见天日，可以继续执行接收操作之后的代码了。</p><ul><li>如果 <code>c.qcount &lt; c.dataqsiz</code>，说明缓冲区可用（肯定是缓冲型的 channel）。先通过函数取出待发送元素应该去到的位置：</li></ul><div class=code-block data-lang=golang data-copy-label=复制 data-copy-copied=已复制 data-copy-failed=复制失败，请手动选择 data-expand-label=展开 data-collapse-label=收起><div class=code-head><span class=code-lang><span class=code-dot aria-hidden=true></span>golang</span><div class=code-actions><button type=button class=code-copy aria-label=复制 title=复制>
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+<span class=code-copy-label>复制</span>
+</button>
+<button type=button class=code-expand aria-expanded=false hidden>展开</button></div></div><div class=code-body><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">6
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code class=language-golang data-lang=golang><span style=display:flex><span>qp <span style=color:#ff79c6>:=</span> <span style=color:#50fa7b>chanbuf</span>(c, c.sendx)
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#6272a4>// 返回循环队列里第 i 个元素的地址处</span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>func</span> <span style=color:#50fa7b>chanbuf</span>(c <span style=color:#ff79c6>*</span>hchan, i <span style=color:#8be9fd>uint</span>) unsafe.Pointer {
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>return</span> <span style=color:#50fa7b>add</span>(c.buf, <span style=color:#8be9fd;font-style:italic>uintptr</span>(i)<span style=color:#ff79c6>*</span><span style=color:#8be9fd;font-style:italic>uintptr</span>(c.elemsize))
+</span></span><span style=display:flex><span>}</span></span></code></pre></td></tr></table></div></div></div></div><p><code>c.sendx</code> 指向下一个待发送元素在循环数组中的位置，然后调用 <code>typedmemmove</code> 函数将其拷贝到循环数组中。之后 <code>c.sendx</code> 加 1，元素总量加 1 ：<code>c.qcount++</code>，最后，解锁并返回。</p><ul><li><p>如果没有命中以上条件的，说明 channel 已经满了。不管这个 channel 是缓冲型的还是非缓冲型的，都要将这个 sender “关起来”（goroutine 被阻塞）。如果 block 为 false，直接解锁，返回 false。</p></li><li><p>最后就是真的需要被阻塞的情况。先构造一个 sudog，将其入队（channel 的 sendq 字段）。然后调用 <code>goparkunlock</code> 将当前 goroutine 挂起，并解锁，等待合适的时机再唤醒。</p></li></ul><p>唤醒之后，从 <code>goparkunlock</code> 下一行代码开始继续往下执行。</p><p>这里有一些绑定操作，sudog 通过 g 字段绑定 goroutine，而 goroutine 通过 waiting 绑定 sudog，sudog 还通过 <code>elem</code> 字段绑定待发送元素的地址，以及 <code>c</code> 字段绑定被“坑”在此处的 channel。</p><p>所以，待发送的元素地址其实是存储在 sudog 结构体里，也就是当前 goroutine 里。</p><h1 id=案例分析>案例分析</h1><p>好了，看完源码。我们接着来分析例子，代码如下：</p><div class=code-block data-lang=golang data-copy-label=复制 data-copy-copied=已复制 data-copy-failed=复制失败，请手动选择 data-expand-label=展开 data-collapse-label=收起><div class=code-head><span class=code-lang><span class=code-dot aria-hidden=true></span>golang</span><div class=code-actions><button type=button class=code-copy aria-label=复制 title=复制>
+<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+<span class=code-copy-label>复制</span>
+</button>
+<button type=button class=code-expand aria-expanded=false hidden>展开</button></div></div><div class=code-body><div class=highlight><div style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><table style=border-spacing:0;padding:0;margin:0;border:0><tr><td style=vertical-align:top;padding:0;margin:0;border:0><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 1
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 2
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 3
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 4
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 5
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 6
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 7
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 8
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f"> 9
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">10
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">11
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">12
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">13
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">14
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">15
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">16
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">17
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">18
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">19
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">20
+</span><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:.4em;padding:0 .4em;color:#7f7f7f">21
+</span></code></pre></td><td style=vertical-align:top;padding:0;margin:0;border:0;width:100%><pre tabindex=0 style=color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none><code class=language-golang data-lang=golang><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>func</span> <span style=color:#50fa7b>goroutineA</span>(a <span style=color:#ff79c6>&lt;-</span><span style=color:#8be9fd;font-style:italic>chan</span> <span style=color:#8be9fd>int</span>) {
+</span></span><span style=display:flex><span>	val <span style=color:#ff79c6>:=</span> <span style=color:#ff79c6>&lt;-</span> a
+</span></span><span style=display:flex><span>	fmt.<span style=color:#50fa7b>Println</span>(<span style=color:#f1fa8c>&#34;goroutine A received data: &#34;</span>, val)
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>return</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>func</span> <span style=color:#50fa7b>goroutineB</span>(b <span style=color:#ff79c6>&lt;-</span><span style=color:#8be9fd;font-style:italic>chan</span> <span style=color:#8be9fd>int</span>) {
+</span></span><span style=display:flex><span>	val <span style=color:#ff79c6>:=</span> <span style=color:#ff79c6>&lt;-</span> b
+</span></span><span style=display:flex><span>	fmt.<span style=color:#50fa7b>Println</span>(<span style=color:#f1fa8c>&#34;goroutine B received data: &#34;</span>, val)
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>return</span>
+</span></span><span style=display:flex><span>}
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#8be9fd;font-style:italic>func</span> <span style=color:#50fa7b>main</span>() {
+</span></span><span style=display:flex><span>	ch <span style=color:#ff79c6>:=</span> <span style=color:#8be9fd;font-style:italic>make</span>(<span style=color:#8be9fd;font-style:italic>chan</span> <span style=color:#8be9fd>int</span>)
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>go</span> <span style=color:#50fa7b>goroutineA</span>(ch)
+</span></span><span style=display:flex><span>	<span style=color:#ff79c6>go</span> <span style=color:#50fa7b>goroutineB</span>(ch)
+</span></span><span style=display:flex><span>	ch <span style=color:#ff79c6>&lt;-</span> <span style=color:#bd93f9>3</span>
+</span></span><span style=display:flex><span>	time.<span style=color:#50fa7b>Sleep</span>(time.Second)
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>	ch1 <span style=color:#ff79c6>:=</span> <span style=color:#8be9fd;font-style:italic>make</span>(<span style=color:#8be9fd;font-style:italic>chan</span> <span style=color:#8be9fd;font-style:italic>struct</span>{})
+</span></span><span style=display:flex><span>}</span></span></code></pre></td></tr></table></div></div></div></div><p>在发送小节里我们说到 G1 和 G2 现在被挂起来了，等待 sender 的解救。在第 17 行，主协程向 ch 发送了一个元素 3，来看下接下来会发生什么。</p><p>根据前面源码分析的结果，我们知道，sender 发现 ch 的 recvq 里有 receiver 在等待着接收，就会出队一个 sudog，把 recvq 里 first 指针的 sudo “推举”出来了，并将其加入到 P 的可运行 goroutine 队列中。</p><p>然后，sender 把发送元素拷贝到 sudog 的 elem 地址处，最后会调用 goready 将 G1 唤醒，状态变为 runnable。</p><p><img src=https://user-images.githubusercontent.com/7698088/61342598-4bf16380-a87d-11e9-8667-c22b02030d6b.png alt="G1 runnable" loading=lazy decoding=async></p><p>当调度器光顾 G1 时，将 G1 变成 running 状态，执行 goroutineA 接下来的代码。G 表示其他可能有的 goroutine。</p><p>这里其实涉及到一个协程写另一个协程栈的操作。有两个 receiver 在 channel 的一边虎视眈眈地等着，这时 channel 另一边来了一个 sender 准备向 channel 发送数据，为了高效，用不着通过 channel 的 buf “中转”一次，直接从源地址把数据 copy 到目的地址就可以了，效率高啊！</p><p><img src=https://user-images.githubusercontent.com/7698088/61342620-64fa1480-a87d-11e9-8cac-eacd2f4892f8.png alt="send direct" loading=lazy decoding=async></p><p>上图是一个示意图，<code>3</code> 会被拷贝到 G1 栈上的某个位置，也就是 val 的地址处，保存在 elem 字段。</p><h1 id=参考资料>参考资料</h1><p>【深入 channel 底层】https://codeburst.io/diving-deep-into-the-golang-channels-549fd4ed21a8</p><p>【Kavya在Gopher Con 上关于 channel 的设计，非常好】https://speakerd.s3.amazonaws.com/presentations/10ac0b1d76a6463aa98ad6a9dec917a7/GopherCon_v10.0.pdf</p><hr><div class="entry-shang text-center"><p>「真诚赞赏，手留余香」</p><button class="zs show-zs btn btn-bred">赞赏支持</button></div><div class=zs-modal-bg></div><div class=zs-modal-box data-image-base=/assets><div class=zs-modal-head><button type=button class=close aria-label=关闭>×</button>
+<span class=author><a href=https://hollson.github.io/><img src=/assets/honn.jpg alt=Hollson>码夫庄园</a></span><p class=tip><i></i><span>嗯，我的梦想是被读者的稿费包养~</span></p></div><div class=zs-modal-body><div class=zs-modal-btns><button class="btn btn-blink" data-num=2>2元</button>
+<button class="btn btn-blink" data-num=5>5元</button>
+<button class="btn btn-blink" data-num=10>10元</button>
+<button class="btn btn-blink" data-num=50>50元</button>
+<button class="btn btn-blink" data-num=100>100元</button>
+<button class="btn btn-blink" data-num=1>任意金额</button></div><div class=zs-modal-pay><button class="btn btn-bred" id=pay-text>2元</button><p>使用<span id=pay-type data-wechat=微信 data-alipay=支付宝>微信</span>扫描二维码完成支付</p><img src=/assets/wechat-2.png alt=Hollson id=pay-image></div></div><div class=zs-modal-footer><label><span><input type=radio name=zs-type value=wechat class=zs-type checked>
+<img src=/assets/wechat-btn.png alt=Hollson>
+</span>&nbsp;
+<span><input type=radio name=zs-type value=alipay class="zs-type zs-alipay">
+<img src=/assets/alipay-btn.png alt=Hollson></span></label></div></div><section class="comments comments-giscus" id=comments><h3 class="title is-6">评论</h3><script src=https://giscus.app/client.js data-repo=hollson/mafool-comments data-repo-id=R_kgDOV_exhw data-category=Comments data-category-id=DIC_kwDOV_exh84DML9i data-mapping=pathname data-strict=0 data-reactions-enabled=1 data-emit-metadata=0 data-input-position=top data-theme=preferred_color_scheme data-lang=zh-CN data-loading=lazy crossorigin=anonymous async></script></section></div></div></main><aside id=sidebar class="column is-3 sidebar-column page-sidebar site-sidebar"><div class=sidebar-inner><div class="card widget-related"><div class=card-content><h2 class="title is-6">相关文章</h2><article class=media><div class=media-content><div class=content><a href=/post/92c469cc3b15e9ad6397132320e48e24/ title="Golang 文件操作">Golang 文件操作</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/950ee11ede9f1648a7d64cf401dbfca0/ title="Golang 单元测试">Golang 单元测试</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/46a80e7e0490c116e387fd8bce81789c/ title=逃逸分析是怎么进行的>逃逸分析是怎么进行的</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/671e8213912de307fdb5127ef7a4210a/ title="GoRoot 和 GoPath 有什么用">GoRoot 和 GoPath 有什么用</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/e47bec9d8b211728490d850b3ab56b1d/ title="Go 编译链接过程概述">Go 编译链接过程概述</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/6f9c918b0f84e17fba020b1d7e5270f3/ title="Go 编译相关的命令详解">Go 编译相关的命令详解</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/48b3d1f9886933d3ba5794180c65e194/ title="Go 程序启动过程是怎样的">Go 程序启动过程是怎样的</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/f89b1913a450702928b9e55e90773aa1/ title=编译器自动检测类型是否实现接口>编译器自动检测类型是否实现接口</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/1b93da908f7a9aed3079c55581f0fedd/ title=类型转换和断言的区别>类型转换和断言的区别</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/55b8b4ab16a36027c20e3b498486a6f4/ title=接口转换的原理>接口转换的原理</a></div></div></article></div></div><br><div class="card widget-recommended recommended-widget" data-recommended-bucket-minutes=30 data-recommended-count=6><div class=card-content><h2 class="title is-6">推荐阅读</h2><div class=recommended-list><article class=media><div class=media-content><div class=content><a href=/post/mqtt-protocol-guide/ title="MQTT 协议详解与实战">MQTT 协议详解与实战</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/ai-skill-library/ title="打造自己的 AI Skills">打造自己的 AI Skills</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/3b5996c8c73a9977a455b38ff1777d17/ title="用 Whisper 把语音消息转成文字">用 Whisper 把语音消息转成文字</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/ca9900ac886ff8a73dbb5b62f55611d4/ title="UV 项目管理指南">UV 项目管理指南</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/yolo26-guide/ title="YOLO26 入门与实战">YOLO26 入门与实战</a></div></div></article><article class=media><div class=media-content><div class=content><a href=/post/bailian-learning-path/ title=阿里云百炼怎么学：一条不花钱的上手路线>阿里云百炼怎么学：一条不花钱的上手路线</a></div></div></article></div><script type=application/json class=recommended-pool>[{"d":1796495690,"t":"MQTT 协议详解与实战","u":"/post/mqtt-protocol-guide/"},{"d":1796492400,"t":"打造自己的 AI Skills","u":"/post/ai-skill-library/"},{"d":1794746520,"t":"用 Whisper 把语音消息转成文字","u":"/post/3b5996c8c73a9977a455b38ff1777d17/"},{"d":1794672e3,"t":"UV 项目管理指南","u":"/post/ca9900ac886ff8a73dbb5b62f55611d4/"},{"d":1786410300,"t":"YOLO26 入门与实战","u":"/post/yolo26-guide/"},{"d":1776475800,"t":"阿里云百炼怎么学：一条不花钱的上手路线","u":"/post/bailian-learning-path/"},{"d":1771334400,"t":"3DGS 三维高斯泼溅","u":"/post/3d-gaussian-splatting/"},{"d":1764951600,"t":"Ollama 操作指南：本地跑大模型","u":"/post/ollama-guide/"},{"d":1755311400,"t":"给 Hugo 博客加个评论区：Giscus 四步接入记","u":"/post/hugo-giscus-comments/"},{"d":1751677200,"t":"把私有 Hugo 博客自动发布到 GitHub Pages","u":"/post/9eefa2cae1aaded62ad99f2a1e46f37d/"},{"d":1749906e3,"t":"如何使用 Dooz 主题搭建 Hugo 博客","u":"/post/how-to-use-hugo-theme-dooz/"},{"d":1744200900,"t":"RFID 技术原理与选型","u":"/post/rfid-guide/"},{"d":1730034e3,"t":"Nextcloud 部署私有网盘","u":"/post/d07a4f4de56adf92937cb64e2582471c/"},{"d":1729608e3,"t":"上位机与下位机","u":"/post/host-pc-architecture/"},{"d":166536e4,"t":"MySQL 事务隔离级别","u":"/post/e400ab2a77fe353e30c3a376fa97b5ec/"},{"d":1618939550,"t":"五种常见变量命名法","u":"/post/045c9a70ebf1f69f6869a393571323e0/"},{"d":1594024512,"t":"安装Postgresql数据库","u":"/post/b0ff16280682fbfc59486450f5e28c3d/"},{"d":1593310351,"t":"📒 K8s笔记六 - Helm包管理工具","u":"/post/dc70b9d4d362e701af07eb3cef25666c/"},{"d":1593217351,"t":"📒 K8s笔记二 - 搭建K8s环境","u":"/post/2b9064bcf997bf25c59dacfda5339b31/"},{"d":1592844751,"t":"K8s 常用命令速查（补充）","u":"/post/39b167a8bfb9d97efbf8ecc141a53459/"},{"d":1592844751,"t":"📒 K8s笔记三 - K8s常用命令","u":"/post/aaa32c85f0de90ae4b240816627767e2/"},{"d":1592671951,"t":"📒 K8s笔记一 - Kubernetes概述","u":"/post/a7429c6331954d0260b00fa12d7276b3/"},{"d":1586596944,"t":"Linux - 四种IO模型简介","u":"/post/fcc8bb2fa9483e1333f728aea077ef2d/"},{"d":1586578156,"t":"POSIX - 可移植操作系统接口","u":"/post/378eaf6c32ff0144584564753aaaadb5/"},{"d":1586531540,"t":"字典树详解与实现","u":"/post/3a7995aa119ce9b61787399813c44bbf/"},{"d":1586356012,"t":"分布式系统概述","u":"/post/2947d39f6322a6b96f766f6b660bb3b2/"},{"d":1585526400,"t":"Nginx实现301重定向","u":"/post/a8bd1d38664ec74559040e723bb4b22d/"},{"d":1585353600,"t":"Linux Bash终端设置代理访问","u":"/post/bb67796995b6c6604543eba96a79d1d8/"},{"d":1584057600,"t":"Etcd - 搭建伪集群","u":"/post/0ceabe1012f273765424beed53f5731b/"},{"d":1580688e3,"t":"Kafka环境部署","u":"/post/b4052142af45312169690e6aa4c6b8c0/"},{"d":1578441600,"t":"Go操作Zookeeper","u":"/post/5e4815e4aa8b38de22f0fd65729c58f7/"},{"d":1573430400,"t":"CAP定理和分布式数据库管理系统","u":"/post/c82accbb50e1bc624aaa9cc6dee4888f/"},{"d":1572566400,"t":"Redis 缓存穿透、击穿与雪崩","u":"/post/ec5081628142a68cc7a3f7b3d78cfd8d/"},{"d":1567987200,"t":"「转」MySQL慢查询优化、索引优化、以及表等优化总结","u":"/post/c09c5a5b77b9e9e02613e462df23563a/"},{"d":1567900800,"t":"Docker搭建Harbor私有仓库","u":"/post/188044bf7879154ea41216cafc70cfec/"},{"d":1564272e3,"t":"经典排序10 - 基数排序","u":"/post/300b655ed62929bedf2a8d548cd51c7b/"},{"d":1564272e3,"t":"经典排序09 - 桶排序","u":"/post/efdd59b11cfaacda58e2992c9726ec83/"},{"d":1564272e3,"t":"经典排序08 - 计数排序","u":"/post/1f0a5816cca416653338495cdce6189d/"},{"d":1564272e3,"t":"经典排序07 - 堆排序","u":"/post/36ecc7ffec0021f22c65eefdeb42cda5/"},{"d":1564272e3,"t":"经典排序06 - 快速排序","u":"/post/a3dff138983fb42e8f60d663282e5a52/"},{"d":1564272e3,"t":"经典排序05 - 归并排序","u":"/post/1db37727436f3fc7d2670c3ccdb916c1/"},{"d":1564272e3,"t":"经典排序04 - 希尔排序","u":"/post/edf973a546c6438b2c78aa2b6b05afe5/"},{"d":1564272e3,"t":"经典排序03 - 插入排序","u":"/post/e6c45243bc9294e73193caa5b9dc1a8a/"},{"d":1564272e3,"t":"经典排序02 - 选择排序","u":"/post/9720cb136b4691bda6d0bb88e81d6f24/"},{"d":1564272e3,"t":"经典排序01 - 冒泡排序","u":"/post/64cc7c2f46303a31653bf745f685c565/"},{"d":1563148800,"t":"Mysql分表分库1 - Mycat安装与配置","u":"/post/1fafb062f7d9d76d0e462a1c4f4af15d/"},{"d":1562976e3,"t":"Mysql分表分库2 - Mycat实战演练","u":"/post/764b54a6a71aaf8e5ed30fbcd4200351/"},{"d":1562371200,"t":"分布式理论(一) - CAP定理","u":"/post/48237dc7c387c9e069b292fef329b8e4/"},{"d":1562284800,"t":"分布式理论(二) - BASE理论","u":"/post/11181231fa232050a401474591550256/"},{"d":1562198400,"t":"分布式理论(三) - 2PC协议","u":"/post/91a38df2d3ae3a19bf78a3d60c6df6a3/"},{"d":1562112e3,"t":"分布式理论(四) - 3PC协议","u":"/post/f983f0d6e9b4d0f99777f38ca733a82d/"},{"d":1562025600,"t":"分布式理论(五) 一致性算法Paxos","u":"/post/97547256d5a04fe7b4b5e343848794bf/"},{"d":1561939200,"t":"分布式理论(六) - 一致性协议Raft","u":"/post/be3a4c393c57d27a299d0e6bf141c87f/"},{"d":1556755200,"t":"Zookeeper集群部署","u":"/post/012a3e633a9615a825fa1b9578aeb4e2/"},{"d":1554959953,"t":"Linux - 实现免密登录","u":"/post/de29b66c499196e9100175948aa52ebf/"},{"d":1554854400,"t":"Redis实现主从复制","u":"/post/e9390cabe3a8367a0e6b2df06a952c67/"},{"d":1553558400,"t":"区块链分布式存储：生态大数据的存储新模式","u":"/post/4f7d23e0b580b6b6557a1e1cddf72755/"},{"d":1549152e3,"t":"Mysql配置文件管理","u":"/post/3a7d393e250e72548cf9bf25571376e8/"},{"d":1547361299,"t":"Nginx笔记 - 数据压缩","u":"/post/7757bb5a12e09bbf2b0928d6715fddb7/"},{"d":1547361299,"t":"Nginx笔记 - 基础配置","u":"/post/22356bd65a4f59c5fbdd806eb9a24da6/"},{"d":1547361299,"t":"Nginx笔记 - 反向代理","u":"/post/6fe9f95f32d2930154b139d9f0c7ada0/"},{"d":1547361299,"t":"Nginx笔记 - URL重写","u":"/post/93e4b03d53c88a57384fd20821710be5/"},{"d":1544456106,"t":"数据排序之TopK问题","u":"/post/171aca2a391953460db13471494ac4db/"},{"d":1543363200,"t":"如何从外部访问Kubernetes集群中的应用？","u":"/2018/11/28/access-application-from-outside/"},{"d":1541635200,"t":"采用Istio实现灰度发布(金丝雀发布)","u":"/2018/11/08/istio-canary-release/"},{"d":1541548800,"t":"使用Istio实现应用流量转移","u":"/2018/11/07/istio-traffic-shifting/"},{"d":1541289600,"t":"Istio及Bookinfo示例程序安装试用笔记","u":"/2018/11/04/istio-install_and_example/"},{"d":1533254400,"t":"Mysql数据库设计范式","u":"/post/3b4e9dda847b306548205eba0a40e57e/"},{"d":1530057600,"t":"「转」Raft共识算法","u":"/post/9f587a098012d7dc09944c6b8aa4ad11/"},{"d":1527033600,"t":"Istio Sidecar自动注入原理","u":"/2018/05/23/istio-auto-injection-with-webhook/"},{"d":1525305600,"t":"Mysql用户权限管理","u":"/post/d9457faf12be81517b03a5657a7bf8a1/"},{"d":1525219200,"t":"Mysql安装教程","u":"/post/b35abbdacb96e9d653c292eeb1354795/"}]</script></div></div><br><div class="card widget-category"><div class=card-content><h2 class="title is-6">分类</h2><ul class=widget-list><li class=widget-list-item><a class=widget-list-link href=/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/><span class=widget-list-label>人工智能</span>
+<span class=widget-list-count>6 篇</span></a></li><li class=widget-list-item><a class=widget-list-link href=/categories/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/><span class=widget-list-label>编程语言</span>
+<span class=widget-list-count>118 篇</span></a></li><li class=widget-list-item><a class=widget-list-link href=/categories/%E6%9E%B6%E6%9E%84%E7%90%86%E8%AE%BA/><span class=widget-list-label>架构理论</span>
+<span class=widget-list-count>18 篇</span></a></li><li class=widget-list-item><a class=widget-list-link href=/categories/%E4%BA%91%E5%8E%9F%E7%94%9F/><span class=widget-list-label>云原生</span>
+<span class=widget-list-count>12 篇</span></a></li><li class=widget-list-item><a class=widget-list-link href=/categories/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/><span class=widget-list-label>数据结构</span>
+<span class=widget-list-count>12 篇</span></a></li><li class=widget-list-item><a class=widget-list-link href=/categories/%E7%BD%91%E7%BB%9C%E5%B7%A5%E7%A8%8B/><span class=widget-list-label>网络工程</span>
+<span class=widget-list-count>13 篇</span></a></li><li class=widget-list-item><a class=widget-list-link href=/categories/%E6%95%B0%E6%8D%AE%E5%AD%98%E5%82%A8/><span class=widget-list-label>数据存储</span>
+<span class=widget-list-count>13 篇</span></a></li><li class=widget-list-item><a class=widget-list-link href=/categories/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/><span class=widget-list-label>效率工具</span>
+<span class=widget-list-count>3 篇</span></a></li></ul></div></div><br><div class="card widget-tags"><div class=card-content><h2 class="title is-6">标签</h2><div class=sidebar-tag-list><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/docker>docker</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/go>go</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/hugo>hugo</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/istio>istio</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/kubernetes>kubernetes</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/linux>linux</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/mysql>mysql</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/nginx>nginx</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/postgresql>postgresql</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/python>python</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/redis>redis</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E4%B8%80%E8%87%B4%E6%80%A7>一致性</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E4%BA%8B%E5%8A%A1>事务</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E4%BB%A3%E7%90%86>代理</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E5%86%85%E5%AD%98>内存</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E5%88%86%E5%B8%83%E5%BC%8F>分布式</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8>分库分表</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E5%B9%B6%E5%8F%91>并发</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E6%8E%92%E5%BA%8F>排序</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E6%8E%A5%E5%8F%A3>接口</a>
+</span><span class="tag is-size-7 sidebar-tag"><svg class="sidebar-tag-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1.0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 8C4.67 8 4 7.33 4 6.5S4.67 5 5.5 5 7 5.67 7 6.5 6.33 8 5.5 8z" fill="currentColor"/></svg>
+<a href=/tags/%E9%9D%A2%E8%AF%95>面试</a></span></div></div></div><br></div></aside></div></div></div><footer id=footer class="footer site-footer"><div class=container><div class=footer-main><div class=footer-brand><a class=footer-logo href=/ aria-label=Mafool><img src=/assets/logo.png alt=Mafool></a><p class=footer-tagline>代码是手艺，笔记是章法。</p><ul class=footer-social><li><a href=https://github.com/hollson target=_blank rel="noopener me">GitHub</a></li><li><a href=https://blog.csdn.net/gusand target=_blank rel="noopener me">CSDN</a></li><li><a href=https://www.cnblogs.com/hollson/ target=_blank rel="noopener me">博客园</a></li></ul></div><nav id=footer-nav class=footer-links aria-label=技术资源导航><div class=footer-col><h3 class=footer-title>技术社区</h3><ul><li><a href=https://github.com target=_blank rel=noopener>GitHub</a></li><li><a href=https://stackoverflow.com target=_blank rel=noopener>Stack Overflow</a></li><li><a href=https://juejin.cn target=_blank rel=noopener>掘金</a></li></ul></div><div class=footer-col><h3 class=footer-title>云原生</h3><ul><li><a href=https://hub.docker.com target=_blank rel=noopener>Docker Hub</a></li><li><a href=https://kubernetes.io target=_blank rel=noopener>Kubernetes</a></li><li><a href=https://go.dev target=_blank rel=noopener>Go</a></li></ul></div><div class="footer-col footer-col-sub"><h3 class=footer-title>订阅与更新</h3><a class=footer-subscribe href=/index.xml><svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 019 9"/><path d="M4 4a16 16 0 0116 16"/><circle cx="5" cy="19" r="1.5"/></svg>
+<span>订阅 RSS</span></a><ul class=footer-stats><li><strong>195</strong><span>篇文章</span></li><li><strong>8</strong><span>个分类</span></li></ul></div></nav></div><div class="footer-bottom has-credit"><div class=footer-legal><span class=footer-copy>Copyright &copy; 2026 Mafool</span></div><div class=footer-credit>由 <a href=https://gohugo.io>Hugo</a> 与 <a href=https://github.com/hollson/hugo-theme-dooz>Dooz</a> 构建</div></div></div></footer><a id=rocket href=#top aria-label=回到顶部 title=回到顶部><i></i></a></body></html>

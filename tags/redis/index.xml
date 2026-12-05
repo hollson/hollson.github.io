@@ -1,0 +1,13 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Redis on 码夫庄园</title><link>https://hollson.github.io/tags/redis/</link><description>Recent content in Redis on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Fri, 01 Nov 2019 00:00:00 +0000</lastBuildDate><atom:link href="https://hollson.github.io/tags/redis/index.xml" rel="self" type="application/rss+xml"/><item><title>Redis 缓存穿透、击穿与雪崩</title><link>https://hollson.github.io/post/ec5081628142a68cc7a3f7b3d78cfd8d/</link><pubDate>Fri, 01 Nov 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/ec5081628142a68cc7a3f7b3d78cfd8d/</guid><description>&lt;h1 id="缓存穿透"&gt;缓存穿透&lt;/h1&gt;
+&lt;blockquote&gt;&lt;p&gt;5000个请求，4000个黑客恶意攻击，只有1000个可以被有效缓存&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;strong&gt;解决方案&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;鉴权&lt;/li&gt;
+&lt;li&gt;缓存空值(过期删除)&lt;/li&gt;
+&lt;li&gt;布隆过滤器( &lt;code&gt;大概率存在，允许有漏网之鱼&lt;/code&gt;)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;br/&gt;
+&lt;h1 id="缓存击穿"&gt;缓存击穿&lt;/h1&gt;
+&lt;blockquote&gt;&lt;p&gt;高并发的情况下，某个热点key在失效的瞬间，瞬间击穿了缓存（就像是在一道屏障上击穿了一个洞）。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Redis实现主从复制</title><link>https://hollson.github.io/post/e9390cabe3a8367a0e6b2df06a952c67/</link><pubDate>Wed, 10 Apr 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/e9390cabe3a8367a0e6b2df06a952c67/</guid><description>&lt;h2 id="一-配置主从概述"&gt;一. 配置主从概述&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;主从复制(Replication)&lt;/strong&gt;：也叫&lt;code&gt;主从同步&lt;/code&gt;，它是将Redis&lt;strong&gt;主服务器&lt;/strong&gt;的数据同步到任意数量的&lt;strong&gt;从服务器&lt;/strong&gt;上，同步使用的是&lt;code&gt;发布/订阅机制&lt;/code&gt;。Redis的&lt;code&gt;持久化功能&lt;/code&gt;，只能保障在宕机等情况下恢复大部分数据 ，但在&lt;code&gt;硬盘故障&lt;/code&gt;、&lt;code&gt;系统崩溃&lt;/code&gt;等&lt;code&gt;单点故障&lt;/code&gt;情况下，仍可能引发灾难性后果。而主从复制可以更好的解决这一问题，达到&lt;code&gt;故障转移&lt;/code&gt;的目的。&lt;/p&gt;</description></item></channel></rss>

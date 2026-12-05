@@ -1,0 +1,219 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>2025 on 码夫庄园</title><link>https://hollson.github.io/archives/2025/</link><description>Recent content in 2025 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Sat, 06 Dec 2025 00:20:00 +0800</lastBuildDate><atom:link href="https://hollson.github.io/archives/2025/index.xml" rel="self" type="application/rss+xml"/><item><title>Ollama 操作指南：本地跑大模型</title><link>https://hollson.github.io/post/ollama-guide/</link><pubDate>Sat, 06 Dec 2025 00:20:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/ollama-guide/</guid><description>&lt;div align="center"&gt;
+&lt;img alt="ollama" width="240" src="https://hollson.github.io/post/ai/ollama.png"&gt;
+&lt;/div&gt;
+&lt;h2 id="一-ollama介绍"&gt;一. Ollama介绍&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://ollama.com/"&gt;&lt;strong&gt;Ollama&lt;/strong&gt;&lt;/a&gt; 是一款为本地 LLM（Large Language Model）提供轻量级服务层的工具，可离线、单机使用。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;&lt;em&gt;Ollama 只需 10–20 MB（可执行文件），不需要额外的 GPU 驱动，CPU 版（no-simt）可在大多数电脑上跑。&lt;/em&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Golang 文件操作</title><link>https://hollson.github.io/post/92c469cc3b15e9ad6397132320e48e24/</link><pubDate>Tue, 16 Sep 2025 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/92c469cc3b15e9ad6397132320e48e24/</guid><description>&lt;h1 id="一-操作系统"&gt;一. 操作系统&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Unix中，&lt;code&gt;目录即文件&lt;/code&gt;，包括&lt;code&gt;存在、创建、读取(遍历)、修改、删除&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;1. 系统信息&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="code-block" data-lang="go"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;go&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;19
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;SysInfo&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;//机器信息&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Hostname&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//主机名&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;//用户信息&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getuid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//用户ID&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getgid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//组ID&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Geteuid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//有效用户&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getegid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//有效组&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;//进程信息&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getpid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//当前ID&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getppid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//当前父ID&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;//环境变量&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getenv&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;GOPATH&amp;#34;&lt;/span&gt;)) &lt;span style="color:#ff79c6"&gt;//获取环境变量的值&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; os.&lt;span style="color:#50fa7b"&gt;Setenv&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;TEST&amp;#34;&lt;/span&gt;, &lt;span style="color:#f1fa8c"&gt;&amp;#34;test&amp;#34;&lt;/span&gt;) &lt;span style="color:#ff79c6"&gt;//设置环境变量的值&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(strings.&lt;span style="color:#50fa7b"&gt;Join&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Environ&lt;/span&gt;(), &lt;span style="color:#f1fa8c"&gt;&amp;#34;\r\n&amp;#34;&lt;/span&gt;)) &lt;span style="color:#ff79c6"&gt;//获取所有环境变量&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;2. 目录操作&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Golang 单元测试</title><link>https://hollson.github.io/post/950ee11ede9f1648a7d64cf401dbfca0/</link><pubDate>Thu, 11 Sep 2025 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/950ee11ede9f1648a7d64cf401dbfca0/</guid><description>&lt;h1 id="一-关于测试"&gt;一. 关于测试&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;测试文件以&lt;code&gt;_test.go&lt;/code&gt;结尾&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;功能测试&lt;/code&gt;的方法名以&lt;code&gt;Test&lt;/code&gt;开头&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;基准测试&lt;/code&gt;的方法名以&lt;code&gt;Benchmark&lt;/code&gt;开头&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;testing&lt;/code&gt;库包含&lt;code&gt;T、B、M&lt;/code&gt;，T是功能测试，B是基准测试、M是主函数&lt;/li&gt;
+&lt;li&gt;基准测试主要包含：覆盖率、CPU分析、内存分析、块分析、并发测试&lt;/li&gt;
+&lt;li&gt;测试命令：&lt;code&gt;go test [-c] [-i] [build flags] [packages] [flags for test binary]&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;br/&gt;
+&lt;h1 id="go-test-常用参数"&gt;go test 常用参数&lt;/h1&gt;
+&lt;pre&gt;&lt;code&gt;-cpu: 设置测试最大 cpu 逻辑数(也就是 GPM 中 P, 最大并行执行的 gorouting 数量, 默认等于 cpu 核数)
+-count: 设置执行测试函数的次数, 默认为 1
+-run: 执行功能测试函数, 支持正则匹配, 可以选择测试函数或者测试文件来仅测试单个函数或者单个文件
+-bench: 执行基准测试函数, 支持正在匹配
+-benchtime: 基准测试最大探索时间上限
+-parallel: 设置同一个被测试代码包中的功能测试函数的最大并发执行数
+-v: 是展示测试过程信息
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1 id="一-功能测试"&gt;一. 功能测试&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;测试命令：&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>给 Hugo 博客加个评论区：Giscus 四步接入记</title><link>https://hollson.github.io/post/hugo-giscus-comments/</link><pubDate>Sat, 16 Aug 2025 10:30:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/hugo-giscus-comments/</guid><description>&lt;p&gt;静态博客发布出去，只有 HTML 和一堆静态资源，没有后端，也就没有原生的评论功能。读者读完想留句话，页面上连个输入框都找不到——不是没做，是没地方放。&lt;/p&gt;</description></item><item><title>把私有 Hugo 博客自动发布到 GitHub Pages</title><link>https://hollson.github.io/post/9eefa2cae1aaded62ad99f2a1e46f37d/</link><pubDate>Sat, 05 Jul 2025 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/9eefa2cae1aaded62ad99f2a1e46f37d/</guid><description>&lt;p&gt;&lt;img src="https://raw.githubusercontent.com/hollson/hugo-theme-dooz/refs/heads/master/images/social-preview.png" alt="hugo-theme-dooz-social-preview" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Hugo 源码放在私有仓库，每写完一篇就得本地构建、打包，再想办法把 &lt;code&gt;public/&lt;/code&gt; 传到公网——更新越频繁，这套重复动作越磨人。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;这套方案解决的就是这个问题：&lt;strong&gt;私有仓库更新后，如何一键部署到公网&lt;/strong&gt;。把构建和发布交给 GitHub Actions，push 源码后自动生成静态页并发布到 &lt;code&gt;yourname.github.io&lt;/code&gt;，不用本地构建，也不用碰服务器。&lt;/p&gt;</description></item><item><title>如何使用 Dooz 主题搭建 Hugo 博客</title><link>https://hollson.github.io/post/how-to-use-hugo-theme-dooz/</link><pubDate>Sat, 14 Jun 2025 21:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/how-to-use-hugo-theme-dooz/</guid><description>&lt;blockquote&gt;&lt;p&gt;如果你想要一个打开就好看、写长文也舒服的个人博客，又不想折腾服务器和数据库，Hugo 加 Dooz 主题是一个很轻的选择。&lt;br&gt;
+这篇文章不铺开讲 Hugo 的所有细节，只回答三个问题：&lt;strong&gt;Dooz 为什么值得用、怎么把自己的博客跑起来、怎么把它改成你的样子&lt;/strong&gt;。照着做，半小时内就能看到自己的站点。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>RFID 技术原理与选型</title><link>https://hollson.github.io/post/rfid-guide/</link><pubDate>Wed, 09 Apr 2025 20:15:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/rfid-guide/</guid><description>&lt;p&gt;RFID 是拿无线电波当眼睛：标签贴在物体上，读写器隔空发问，标签把编号答回来。不用对准、不用光照，也不用人一件件扫。&lt;/p&gt;
+&lt;p&gt;它常被理解成&amp;quot;更贵的条码&amp;quot;，真正的差别只有两点：一次能读一批，标签能反复改写。下面按组成、原理、落地三层拆开。&lt;/p&gt;</description></item><item><title>逃逸分析是怎么进行的</title><link>https://hollson.github.io/post/46a80e7e0490c116e387fd8bce81789c/</link><pubDate>Mon, 31 Mar 2025 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/46a80e7e0490c116e387fd8bce81789c/</guid><description>&lt;p&gt;在编译原理中，分析指针动态范围的方法称之为逃逸分析。通俗来讲，当一个对象的指针被多个方法或线程引用时，我们称这个指针发生了逃逸。&lt;/p&gt;
+&lt;p&gt;Go语言的逃逸分析是编译器执行静态代码分析后，对内存管理进行的优化和简化，它可以决定一个变量是分配到堆还栈上。&lt;/p&gt;</description></item><item><title>GoRoot 和 GoPath 有什么用</title><link>https://hollson.github.io/post/671e8213912de307fdb5127ef7a4210a/</link><pubDate>Mon, 24 Mar 2025 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/671e8213912de307fdb5127ef7a4210a/</guid><description>&lt;p&gt;GoRoot 是 Go 的安装路径。mac 或 unix 是在 &lt;code&gt;/usr/local/go&lt;/code&gt; 路径上，来看下这里都装了些什么：&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://user-images.githubusercontent.com/7698088/60344492-41178180-99e9-11e9-98b0-b1f8d64ce97d.png" alt="/usr/local/go" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;
+&lt;p&gt;bin 目录下面：&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://user-images.githubusercontent.com/7698088/60344698-b5522500-99e9-11e9-8883-a5bf2460fba0.png" alt="bin" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;
+&lt;p&gt;pkg 目录下面：&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://user-images.githubusercontent.com/7698088/60344731-c7cc5e80-99e9-11e9-8002-83f3debc09a6.png" alt="pkg" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;
+&lt;p&gt;Go 工具目录如下，其中比较重要的有编译器 &lt;code&gt;compile&lt;/code&gt;，链接器 &lt;code&gt;link&lt;/code&gt;：&lt;/p&gt;</description></item><item><title>Go 编译链接过程概述</title><link>https://hollson.github.io/post/e47bec9d8b211728490d850b3ab56b1d/</link><pubDate>Mon, 17 Mar 2025 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/e47bec9d8b211728490d850b3ab56b1d/</guid><description>&lt;p&gt;我们从一个 &lt;code&gt;Hello World&lt;/code&gt; 的例子开始：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;package&lt;/span&gt; main
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;import&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;fmt&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;main&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;hello world&amp;#34;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;当我们用键盘敲完上面的 hello world 代码时，保存在硬盘上的 &lt;code&gt;hello.go&lt;/code&gt; 文件就是一个字节序列了，每个字节代表一个字符。&lt;/p&gt;</description></item><item><title>Go 编译相关的命令详解</title><link>https://hollson.github.io/post/6f9c918b0f84e17fba020b1d7e5270f3/</link><pubDate>Mon, 10 Mar 2025 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/6f9c918b0f84e17fba020b1d7e5270f3/</guid><description>&lt;p&gt;直接在终端执行：&lt;/p&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;go&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;就能得到和 go 相关的命令简介：&lt;/p&gt;</description></item><item><title>Go 程序启动过程是怎样的</title><link>https://hollson.github.io/post/48b3d1f9886933d3ba5794180c65e194/</link><pubDate>Mon, 03 Mar 2025 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/48b3d1f9886933d3ba5794180c65e194/</guid><description>&lt;p&gt;我们从一个 &lt;code&gt;Hello World&lt;/code&gt; 的例子开始：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;package&lt;/span&gt; main
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;import&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;fmt&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;main&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;hello world&amp;#34;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;在项目根目录下执行：&lt;/p&gt;</description></item></channel></rss>

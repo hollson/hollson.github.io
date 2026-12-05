@@ -1,0 +1,804 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>2019 on 码夫庄园</title><link>https://hollson.github.io/archives/2019/</link><description>Recent content in 2019 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Sat, 14 Nov 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://hollson.github.io/archives/2019/index.xml" rel="self" type="application/rss+xml"/><item><title>Go语言中的并发编程</title><link>https://hollson.github.io/post/b9d1dc613075c41a0c6f57f9fde63052/</link><pubDate>Sat, 14 Nov 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/b9d1dc613075c41a0c6f57f9fde63052/</guid><description>&lt;h1 id="go语言中的并发编程"&gt;Go语言中的并发编程&lt;/h1&gt;
+&lt;h2 id="goroutine与线程"&gt;goroutine与线程&lt;/h2&gt;
+&lt;h3 id="可增长的栈"&gt;可增长的栈&lt;/h3&gt;
+&lt;p&gt;OS线程（操作系统线程）一般都有固定的栈内存（通常为2MB）,一个&lt;code&gt;goroutine&lt;/code&gt;的栈在其生命周期开始时只有很小的栈（典型情况下2KB），&lt;code&gt;goroutine&lt;/code&gt;的栈不是固定的，他可以按需增大和缩小，&lt;code&gt;goroutine&lt;/code&gt;的栈大小限制可以达到1GB，虽然极少会用到这么大。所以在Go语言中一次创建十万左右的&lt;code&gt;goroutine&lt;/code&gt;也是可以的。&lt;/p&gt;</description></item><item><title>🦑 Go并发1-并发模型</title><link>https://hollson.github.io/post/7e26ce049854df85b40aceee39e28422/</link><pubDate>Thu, 19 Dec 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/7e26ce049854df85b40aceee39e28422/</guid><description>&lt;h2 id="一-并发概念"&gt;一. 并发概念&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 多核CPU&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;单核CPU主频接近&lt;code&gt;4GHz&lt;/code&gt;时遇到瓶颈(&lt;code&gt;能耗和散热&lt;/code&gt;),所以2005年4月Intel推出第一次&lt;code&gt;双核&lt;/code&gt;奔腾CPU。&lt;/li&gt;
+&lt;li&gt;多核CPU就是在一枚处理器中集成两个或以上&lt;code&gt;计算引擎(内核)&lt;/code&gt;,以&lt;code&gt;线程方式&lt;/code&gt;执行多任务。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;单芯片多处理器&lt;/code&gt;即CMP,他分为&lt;code&gt;同构&lt;/code&gt;和&lt;code&gt;异构&lt;/code&gt;两类，异构如&lt;code&gt;CPU&lt;/code&gt;和&lt;code&gt;GPU&lt;/code&gt;的组合。&lt;/li&gt;
+&lt;li&gt;CMP通过&lt;code&gt;总线共享的Cache结构&lt;/code&gt;或&lt;code&gt;片上的互连结构&lt;/code&gt;进行&lt;code&gt;数据共享与同步&lt;/code&gt;，如下图：&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://img-blog.csdnimg.cn/20191219180133629.png" alt="并发" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;</description></item><item><title>🦑 Go并发2-同步编程</title><link>https://hollson.github.io/post/3966857441e87cd18477a367b61fd32c/</link><pubDate>Thu, 19 Dec 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/3966857441e87cd18477a367b61fd32c/</guid><description>&lt;p&gt;&lt;strong&gt;Sync包简述：&lt;/strong&gt;&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Package sync provides basic synchronization primitives such as mutual exclusion locks. Other than the Once and WaitGroup types, most are intended for use by low-level library &amp;gt; routines. Higher-level synchronization is better done via channels and communication.&lt;br&gt;
+Values containing the types defined in this package should not be copied.&lt;/p&gt;
+&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;&lt;code&gt;Sync包同步提供基本的同步原语，如互斥锁&lt;/code&gt;。 除了Once和WaitGroup类型之外，大多数类型都是供低级库例程使用的。 通过Channel和沟通可以更好地完成更高级别的同步。并且此包中的值在使用过后不要拷贝。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Cgo编程笔记 - 2.1 快速入门</title><link>https://hollson.github.io/post/4915ccfae5ce3e504b5fe996373eb0b9/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/4915ccfae5ce3e504b5fe996373eb0b9/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="21-快速入门"&gt;2.1 快速入门&lt;/h1&gt;
+&lt;p&gt;本节我们将通过一系列由浅入深的小例子来快速掌握CGO的基本用法。&lt;/p&gt;
+&lt;h2 id="211-最简cgo程序"&gt;2.1.1 最简CGO程序&lt;/h2&gt;
+&lt;p&gt;真实的CGO程序一般都比较复杂。不过我们可以由浅入深，一个最简的CGO程序该是什么样的呢？要构造一个最简CGO程序，首先要忽视一些复杂的CGO特性，同时要展示CGO程序和纯Go程序的差别来。下面是我们构建的最简CGO程序：&lt;/p&gt;</description></item><item><title>Cgo编程笔记 - 2.10 编译和链接参数</title><link>https://hollson.github.io/post/ac90b78701115e62e4527de7a9b7d71a/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/ac90b78701115e62e4527de7a9b7d71a/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="210-编译和链接参数"&gt;2.10 编译和链接参数&lt;/h1&gt;
+&lt;p&gt;编译和链接参数是每一个C/C++程序员需要经常面对的问题。构建每一个C/C++应用均需要经过编译和链接两个步骤，CGO也是如此。&lt;br&gt;
+本节我们将简要讨论CGO中经常用到的编译和链接参数的用法。&lt;/p&gt;</description></item><item><title>Cgo编程笔记 - 2.2 CGO基础</title><link>https://hollson.github.io/post/490917732660a7875e048e5a281c3c06/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/490917732660a7875e048e5a281c3c06/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="22-cgo基础"&gt;2.2 CGO基础&lt;/h1&gt;
+&lt;p&gt;要使用CGO特性，需要安装C/C++构建工具链，在macOS和Linux下是要安装GCC，在windows下是需要安装MinGW工具。同时需要保证环境变量&lt;code&gt;CGO_ENABLED&lt;/code&gt;被设置为1，这表示CGO是被启用的状态。在本地构建时&lt;code&gt;CGO_ENABLED&lt;/code&gt;默认是启用的，当交叉构建时CGO默认是禁止的。比如要交叉构建ARM环境运行的Go程序，需要手工设置好C/C++交叉构建的工具链，同时开启&lt;code&gt;CGO_ENABLED&lt;/code&gt;环境变量。然后通过&lt;code&gt;import &amp;quot;C&amp;quot;&lt;/code&gt;语句启用CGO特性。&lt;/p&gt;</description></item><item><title>Cgo编程笔记 - 2.3 类型转换</title><link>https://hollson.github.io/post/5d4bd60668856b326b7dc13bd852b0ab/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/5d4bd60668856b326b7dc13bd852b0ab/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="23-类型转换"&gt;2.3 类型转换&lt;/h1&gt;
+&lt;p&gt;最初CGO是为了达到方便从Go语言函数调用C语言函数（用C语言实现Go语言声明的函数）以复用C语言资源这一目的而出现的（因为C语言还会涉及回调函数，自然也会涉及到从C语言函数调用Go语言函数（用Go语言实现C语言声明的函数））。现在，它已经演变为C语言和Go语言双向通讯的桥梁。要想利用好CGO特性，自然需要了解此二语言类型之间的转换规则，这是本节要讨论的问题。&lt;/p&gt;</description></item><item><title>Cgo编程笔记 - 2.4 函数调用</title><link>https://hollson.github.io/post/cf674d808906e41258110c06a737d286/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/cf674d808906e41258110c06a737d286/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="24-函数调用"&gt;2.4 函数调用&lt;/h1&gt;
+&lt;p&gt;函数是C语言编程的核心，通过CGO技术我们不仅仅可以在Go语言中调用C语言函数，也可以将Go语言函数导出为C语言函数。&lt;/p&gt;</description></item><item><title>Cgo编程笔记 - 2.5 内部机制</title><link>https://hollson.github.io/post/9e0331bad7b10167706a1239f4808f8a/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/9e0331bad7b10167706a1239f4808f8a/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="25-内部机制"&gt;2.5 内部机制&lt;/h1&gt;
+&lt;p&gt;对于刚刚接触CGO用户来说，CGO的很多特性类似魔法。CGO特性主要是通过一个叫cgo的命令行工具来辅助输出Go和C之间的桥接代码。本节我们尝试从生成的代码分析Go语言和C语言函数直接相互调用的流程。&lt;/p&gt;</description></item><item><title>Cgo编程笔记 - 2.6 实战: 封装qsort</title><link>https://hollson.github.io/post/1fd4c36707af090d81f45132f583e53f/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/1fd4c36707af090d81f45132f583e53f/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="26-实战-封装qsort"&gt;2.6 实战: 封装qsort&lt;/h1&gt;
+&lt;p&gt;qsort快速排序函数是C语言的高阶函数，支持用于自定义排序比较函数，可以对任意类型的数组进行排序。本节我们尝试基于C语言的qsort函数封装一个Go语言版本的qsort函数。&lt;/p&gt;</description></item><item><title>Cgo编程笔记 - 2.7 CGO内存模型</title><link>https://hollson.github.io/post/c22bef639e79a522778aa5324549d41b/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/c22bef639e79a522778aa5324549d41b/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="27-cgo内存模型"&gt;2.7 CGO内存模型&lt;/h1&gt;
+&lt;p&gt;CGO是架接Go语言和C语言的桥梁，它使二者在二进制接口层面实现了互通，但是我们要注意因两种语言的内存模型的差异而可能引起的问题。如果在CGO处理的跨语言函数调用时涉及到了指针的传递，则可能会出现Go语言和C语言共享某一段内存的场景。我们知道C语言的内存在分配之后就是稳定的，但是Go语言因为函数栈的动态伸缩可能导致栈中内存地址的移动(这是Go和C内存模型的最大差异)。如果C语言持有的是移动之前的Go指针，那么以旧指针访问Go对象时会导致程序崩溃。&lt;/p&gt;</description></item><item><title>Cgo编程笔记 - 2.8 C++ 类包装</title><link>https://hollson.github.io/post/15c0f702a116fca89102b8df13dc3f4a/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/15c0f702a116fca89102b8df13dc3f4a/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="28-c-类包装"&gt;2.8 C++ 类包装&lt;/h1&gt;
+&lt;p&gt;CGO是C语言和Go语言之间的桥梁，原则上无法直接支持C++的类。CGO不支持C++语法的根本原因是C++至今为止还没有一个二进制接口规范(ABI)。一个C++类的构造函数在编译为目标文件时如何生成链接符号名称、方法在不同平台甚至是C++的不同版本之间都是不一样的。但是C++是兼容C语言，所以我们可以通过增加一组C语言函数接口作为C++类和CGO之间的桥梁，这样就可以间接地实现C++和Go之间的互联。当然，因为CGO只支持C语言中值类型的数据类型，所以我们是无法直接使用C++的引用参数等特性的。&lt;/p&gt;</description></item><item><title>Cgo编程笔记 - 2.9 静态库和动态库</title><link>https://hollson.github.io/post/518c949cb79f8edaa6d12038e477f7dd/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/518c949cb79f8edaa6d12038e477f7dd/</guid><description>&lt;blockquote&gt;&lt;p&gt;本文为Go学习笔记，感谢&lt;a href="https://github.com/chai2010/advanced-go-programming-book"&gt;《Go语言高级编程》&lt;/a&gt;开源图书&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h1 id="29-静态库和动态库"&gt;2.9 静态库和动态库&lt;/h1&gt;
+&lt;p&gt;CGO在使用C/C++资源的时候一般有三种形式：直接使用源码；链接静态库；链接动态库。直接使用源码就是在&lt;code&gt;import &amp;quot;C&amp;quot;&lt;/code&gt;之前的注释部分包含C代码，或者在当前包中包含C/C++源文件。链接静态库和动态库的方式比较类似，都是通过在LDFLAGS选项指定要链接的库方式链接。本节我们主要关注在CGO中如何使用静态库和动态库相关的问题。&lt;/p&gt;</description></item><item><title>Go汇编笔记 - 3.1 汇编入门</title><link>https://hollson.github.io/post/590141b61a2c087c3828c0785b2e0f11/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/590141b61a2c087c3828c0785b2e0f11/</guid><description>&lt;h2 id="go汇编程序"&gt;Go汇编程序&lt;/h2&gt;
+&lt;p&gt;Go汇编程序&lt;code&gt;无法独立使用&lt;/code&gt;,必须&lt;code&gt;以Go包的方式组织&lt;/code&gt;;且至少要有一个Go文件指明当前包名等基本包信息；如果Go汇编代码中的变量和函数要被其它Go代码引用，还需要通过Go语言代码将汇编中定义的符号声明出来。Go汇编有点类似于C语言中的&lt;code&gt;.c&lt;/code&gt;文件和&lt;code&gt;.h&lt;/code&gt;文件的组织形式。&lt;/p&gt;</description></item><item><title>Go汇编笔记 - 3.2 计算机结构</title><link>https://hollson.github.io/post/80d3a5bd84eaa46080ca39be52fa5f82/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/80d3a5bd84eaa46080ca39be52fa5f82/</guid><description>&lt;h1 id="32-计算机结构"&gt;3.2 计算机结构&lt;/h1&gt;
+&lt;p&gt;汇编语言是直面计算机的编程语言，因此理解计算机结构是掌握汇编语言的前提。当前流行的计算机基本采用的是冯·诺伊曼计算机体系结构（在某些特殊领域还有哈佛体系架构）。冯·诺依曼结构也称为普林斯顿结构，采用的是一种将程序指令和数据存储在一起的存储结构。冯·诺伊曼计算机中的指令和数据存储器其实指的是计算机中的内存，然后在配合CPU处理器就组成了一个最简单的计算机了。&lt;/p&gt;</description></item><item><title>Go汇编笔记 - 3.4 函数</title><link>https://hollson.github.io/post/dba64dbe8c5e65e13a5717261c28597b/</link><pubDate>Mon, 16 Dec 2019 18:17:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/dba64dbe8c5e65e13a5717261c28597b/</guid><description>&lt;h1 id="34-函数"&gt;3.4 函数&lt;/h1&gt;
+&lt;p&gt;终于到函数了！因为Go汇编语言中，可以也建议通过Go语言来定义全局变量，那么剩下的也就是函数了。只有掌握了汇编函数的基本用法，才能真正算是Go汇编语言入门。本章将简单讨论Go汇编中函数的定义和用法。&lt;/p&gt;</description></item><item><title>CAP定理和分布式数据库管理系统</title><link>https://hollson.github.io/post/c82accbb50e1bc624aaa9cc6dee4888f/</link><pubDate>Mon, 11 Nov 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/c82accbb50e1bc624aaa9cc6dee4888f/</guid><description>&lt;p&gt;过去，当我们想存储更多数据或提高处理能力时，通常的选择是垂直扩展（获得功能更强大的计算机）或进一步优化现有代码库。但是，随着并行处理和分布式系统的进步，更常见的是水平扩展或具有更多机器并行执行相同任务。我们已经在Apache项目中看到了很多数据处理工具，例如Spark，Hadoop，Kafka，Zookeeper和Storm。但是，为了有效地选择工具，CAP定理的基本思想是必要的。CAP定理是一个概念分布式数据库系统只能具有3：一致性，可用性和分区容忍中的2个。&lt;/p&gt;</description></item><item><title>🦑 Go并发3-Channel进程通信</title><link>https://hollson.github.io/post/077144a5f551802e581e41a6f0231960/</link><pubDate>Tue, 08 Oct 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/077144a5f551802e581e41a6f0231960/</guid><description>&lt;p&gt;&lt;strong&gt;不同于传统的多线程并发模型使用共享内存来实现线程间通信的方式，golang 的哲学是通过 channel 进行协程(goroutine)之间的通信来实现数据共享：&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>🦑 Go并发4-Context</title><link>https://hollson.github.io/post/0534493877b1c9a08f06292c6a06c656/</link><pubDate>Mon, 07 Oct 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/0534493877b1c9a08f06292c6a06c656/</guid><description>&lt;p&gt;&lt;strong&gt;关于Context：&lt;/strong&gt;&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;在WebServer中，&lt;code&gt;每个请求都对应一个goroutine&lt;/code&gt;，同时还会启动若干&lt;code&gt;goroutine&lt;/code&gt;去处理后端业务，如&lt;code&gt;数据库&lt;/code&gt;、&lt;code&gt;RPC服务&lt;/code&gt;、&lt;code&gt;身份认证信息&lt;/code&gt;等。&lt;br&gt;
+当一个请求被 &lt;strong&gt;&lt;code&gt;取消或超时&lt;/code&gt;&lt;/strong&gt; 时，所有用来处理该请求的&lt;code&gt;goroutine&lt;/code&gt;都应该迅速退出，然后系统才能释放这些goroutine占用的资源。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Docker搭建Harbor私有仓库</title><link>https://hollson.github.io/post/188044bf7879154ea41216cafc70cfec/</link><pubDate>Sun, 08 Sep 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/188044bf7879154ea41216cafc70cfec/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Harbor是由&lt;a href="https://goharbor.io/"&gt;&lt;strong&gt;VMware&lt;/strong&gt;&lt;/a&gt;公司开源的企业级的&lt;code&gt;Docker Registry&lt;/code&gt;管理项目，它包括权限管理(RBAC)、LDAP、日志审核、管理界面、镜像复制等功能。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;br/&gt;
+&lt;h2 id="安装harbor"&gt;安装Harbor&lt;/h2&gt;
+&lt;p&gt;Harbor提供了&lt;code&gt;离线安装&lt;/code&gt;和&lt;code&gt;在线安装&lt;/code&gt;(推荐)两种方式，具体安装过程可参考&lt;a href="https://github.com/goharbor/harbor/blob/master/docs/installation_guide.md"&gt;&lt;strong&gt;官方安装向导&lt;/strong&gt;&lt;/a&gt;。&lt;/p&gt;</description></item><item><title>经典排序01 - 冒泡排序</title><link>https://hollson.github.io/post/64cc7c2f46303a31653bf745f685c565/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/64cc7c2f46303a31653bf745f685c565/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;冒泡排序（Bubble Sort）也是一种简单直观的排序算法。它重复地走访过要排序的数列，一次比较两个元素，如果他们的顺序错误就把他们交换过来。走访数列的工作是重复地进行直到没有再需要交换，也就是说该数列已经排序完成。这个算法的名字由来是因为越小的元素会经由交换慢慢“浮”到数列的顶端。&lt;/p&gt;</description></item><item><title>经典排序02 - 选择排序</title><link>https://hollson.github.io/post/9720cb136b4691bda6d0bb88e81d6f24/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/9720cb136b4691bda6d0bb88e81d6f24/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;选择排序是一种简单直观的排序算法，无论什么数据进去都是 O(n²) 的时间复杂度。所以用到它的时候，数据规模越小越好。唯一的好处可能就是不占用额外的内存空间了吧。&lt;/p&gt;</description></item><item><title>经典排序03 - 插入排序</title><link>https://hollson.github.io/post/e6c45243bc9294e73193caa5b9dc1a8a/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/e6c45243bc9294e73193caa5b9dc1a8a/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;插入排序的代码实现虽然没有冒泡排序和选择排序那么简单粗暴，但它的原理应该是最容易理解的了，因为只要打过扑克牌的人都应该能够秒懂。插入排序是一种最简单直观的排序算法，它的工作原理是通过构建有序序列，对于未排序数据，在已排序序列中从后向前扫描，找到相应位置并插入。&lt;/p&gt;</description></item><item><title>经典排序04 - 希尔排序</title><link>https://hollson.github.io/post/edf973a546c6438b2c78aa2b6b05afe5/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/edf973a546c6438b2c78aa2b6b05afe5/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;希尔排序，也称&lt;code&gt;递减增量排序算法&lt;/code&gt;，是插入排序的一种更高效的改进版本。但希尔排序是&lt;code&gt;非稳定排序算法&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;希尔排序是基于插入排序的以下两点性质而提出改进方法的：&lt;/p&gt;</description></item><item><title>经典排序05 - 归并排序</title><link>https://hollson.github.io/post/1db37727436f3fc7d2670c3ccdb916c1/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/1db37727436f3fc7d2670c3ccdb916c1/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;归并排序（Merge sort）是建立在归并操作上的一种有效的排序算法。该算法是采用&lt;code&gt;分治法（Divide and Conquer）&lt;/code&gt;的一个非常典型的应用。&lt;/p&gt;</description></item><item><title>经典排序06 - 快速排序</title><link>https://hollson.github.io/post/a3dff138983fb42e8f60d663282e5a52/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/a3dff138983fb42e8f60d663282e5a52/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;快速排序是由东尼·霍尔所发展的一种排序算法。在平均状况下，排序 n 个项目要 Ο(nlogn) 次比较。在最坏状况下则需要 Ο(n2) 次比较，但这种状况并不常见。事实上，快速排序通常明显比其他 Ο(nlogn) 算法更快，因为它的内部循环（inner loop）可以在大部分的架构上很有效率地被实现出来。&lt;/p&gt;</description></item><item><title>经典排序07 - 堆排序</title><link>https://hollson.github.io/post/36ecc7ffec0021f22c65eefdeb42cda5/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/36ecc7ffec0021f22c65eefdeb42cda5/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;堆排序（Heapsort）是指利用堆这种数据结构所设计的一种排序算法。堆积是一个近似完全二叉树的结构，并同时满足堆积的性质：即子结点的键值或索引总是小于（或者大于）它的父节点。堆排序可以说是一种利用堆的概念来排序的选择排序。分为两种方法：&lt;/p&gt;</description></item><item><title>经典排序08 - 计数排序</title><link>https://hollson.github.io/post/1f0a5816cca416653338495cdce6189d/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/1f0a5816cca416653338495cdce6189d/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;计数排序的核心在于将输入的数据值转化为键&lt;code&gt;存储在额外开辟的数组空间中&lt;/code&gt;。作为一种线性时间复杂度的排序，计数排序要求输入的数据必须是有确定范围的整数。&lt;/p&gt;</description></item><item><title>经典排序09 - 桶排序</title><link>https://hollson.github.io/post/efdd59b11cfaacda58e2992c9726ec83/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/efdd59b11cfaacda58e2992c9726ec83/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;桶排序是计数排序的升级版。它利用了函数的映射关系，高效与否的关键就在于这个映射函数的确定。为了使桶排序更加高效，我们需要做到这两点：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;在额外空间充足的情况下，尽量增大桶的数量&lt;/li&gt;
+&lt;li&gt;使用的映射函数能够将输入的 N 个数据均匀的分配到 K 个桶中&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;同时，对于桶中元素的排序，选择何种比较排序算法对于性能的影响至关重要。&lt;/p&gt;</description></item><item><title>经典排序10 - 基数排序</title><link>https://hollson.github.io/post/300b655ed62929bedf2a8d548cd51c7b/</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/300b655ed62929bedf2a8d548cd51c7b/</guid><description>&lt;h1 id="算法介绍"&gt;算法介绍&lt;/h1&gt;
+&lt;p&gt;基数排序是一种非比较型整数排序算法，其原理是将整数按位数切割成不同的数字，然后按每个位数分别比较。由于整数也可以表达字符串（比如名字或日期）和特定格式的浮点数，所以基数排序也不是只能使用于整数。&lt;/p&gt;</description></item><item><title>Mysql分表分库1 - Mycat安装与配置</title><link>https://hollson.github.io/post/1fafb062f7d9d76d0e462a1c4f4af15d/</link><pubDate>Mon, 15 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/1fafb062f7d9d76d0e462a1c4f4af15d/</guid><description>&lt;h2 id="一-mycat安装"&gt;一. Mycat安装&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="http://www.mycat.org.cn"&gt;&lt;strong&gt;Mycat&lt;/strong&gt;&lt;/a&gt;是一款数据库分库分表中间件。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;1. 安装依赖项&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;安装&lt;a href="https://blog.csdn.net/Gusand/article/details/99680190"&gt;&lt;strong&gt;JDK1.7+&lt;/strong&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;安装&lt;code&gt;Mysql&lt;/code&gt;(略), 建议安装&lt;code&gt;mysql8.0&lt;/code&gt;以下版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;2. 安装Mycat&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;9
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 下载安装&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ wget http://dl.mycat.io/1.6.7.3/20190828135747/Mycat-server-1.6.7.3-release-20190828135747-linux.tar.gz
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ tar -zxvf Mycat-server-1.6.7.3-release-20190828135747-linux.tar.gz -C /usr/local/
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 启动(控制台)、停止、重启等&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ mycat &amp;lt;console | start | stop | restart | status | dump&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 登录Mycat (默认端口号为：8066)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ mysql -uroot -p123456 -P8066 -h192.168.1.100&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;br/&gt;
+&lt;h2 id="二-mycat-web"&gt;二. Mycat-Web&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 下载安装Mycat-Web&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Mysql分表分库2 - Mycat实战演练</title><link>https://hollson.github.io/post/764b54a6a71aaf8e5ed30fbcd4200351/</link><pubDate>Sat, 13 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/764b54a6a71aaf8e5ed30fbcd4200351/</guid><description>&lt;h2 id="一-配置规则"&gt;一. 配置规则&lt;/h2&gt;
+&lt;h3 id="1-分片方式"&gt;1. 分片方式&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;分片&lt;/th&gt;
+&lt;th&gt;连续分片&lt;/th&gt;
+&lt;th&gt;离散分片&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;优点&lt;/td&gt;
+&lt;td&gt;扩容无需迁移数据&lt;br/&gt;范围条件查询消耗资源少&lt;/td&gt;
+&lt;td&gt;并发访问能力增强&lt;br/&gt;范围条件查询性能提升&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;缺点&lt;/td&gt;
+&lt;td&gt;存在数据热点的可能性&lt;br/&gt;并发访问能力受限于单一或少量DataNode&lt;/td&gt;
+&lt;td&gt;数据扩容比较困难，涉及到数据迁移问题&lt;br/&gt;数据库连接消耗比较多&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="2-配置规则"&gt;2. 配置规则&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;TableRule :&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>分布式理论(一) - CAP定理</title><link>https://hollson.github.io/post/48237dc7c387c9e069b292fef329b8e4/</link><pubDate>Sat, 06 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/48237dc7c387c9e069b292fef329b8e4/</guid><description>&lt;h1 id="前言"&gt;前言&lt;/h1&gt;
+&lt;p&gt;CAP原则又称CAP定理，指的是在一个分布式系统中，Consistency（一致性）、 Availability（可用性）、Partition tolerance（分区容错性）这三个基本需求，最多只能同时满足其中的2个。&lt;/p&gt;</description></item><item><title>分布式理论(二) - BASE理论</title><link>https://hollson.github.io/post/11181231fa232050a401474591550256/</link><pubDate>Fri, 05 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/11181231fa232050a401474591550256/</guid><description>&lt;h1 id="前言"&gt;前言&lt;/h1&gt;
+&lt;p&gt;BASE理论是由eBay架构师提出的。BASE是对CAP中一致性和可用性权衡的结果，其来源于对大规模互联网分布式系统实践的总结，是基于CAP定律逐步演化而来。其核心思想是即使无法做到强一致性，但每个应用都可以根据自身业务特点，才用适当的方式来使系统打到最终一致性。&lt;/p&gt;</description></item><item><title>分布式理论(三) - 2PC协议</title><link>https://hollson.github.io/post/91a38df2d3ae3a19bf78a3d60c6df6a3/</link><pubDate>Thu, 04 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/91a38df2d3ae3a19bf78a3d60c6df6a3/</guid><description>&lt;h1 id="前言"&gt;前言&lt;/h1&gt;
+&lt;p&gt;由于BASE理论需要在一致性和可用性方面做出权衡，因此涌现了很多关于一致性的算法和协议。其中比较著名的有二阶提交协议（2 Phase Commitment Protocol），三阶提交协议（3 Phase Commitment Protocol）和Paxos算法。&lt;/p&gt;</description></item><item><title>分布式理论(四) - 3PC协议</title><link>https://hollson.github.io/post/f983f0d6e9b4d0f99777f38ca733a82d/</link><pubDate>Wed, 03 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/f983f0d6e9b4d0f99777f38ca733a82d/</guid><description>&lt;h1 id="分布式理论四---3pc协议"&gt;分布式理论(四) - 3PC协议&lt;/h1&gt;
+&lt;h1 id="前言"&gt;前言&lt;/h1&gt;
+&lt;p&gt;由于二阶段提交存在着诸如同步阻塞、单点问题、脑裂等缺陷。所以，研究者们在二阶段提交的基础上做了改进，提出了三阶段提交。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://user-gold-cdn.xitu.io/2018/6/17/1640df8c8350c673?imageView2/0/w/1280/h/960/format/webp/ignore-error/1" alt="img" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;
+&lt;p&gt;与两阶段提交不同的是，三阶段提交有两个改动点。&lt;/p&gt;</description></item><item><title>分布式理论(五) 一致性算法Paxos</title><link>https://hollson.github.io/post/97547256d5a04fe7b4b5e343848794bf/</link><pubDate>Tue, 02 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/97547256d5a04fe7b4b5e343848794bf/</guid><description>&lt;h1 id="前言"&gt;前言&lt;/h1&gt;
+&lt;p&gt;世界上只有一种一致性算法，就是 &lt;code&gt;Paxos&lt;/code&gt;。出自一位 &lt;code&gt;Google&lt;/code&gt; 大神之口。&lt;code&gt;Paxos&lt;/code&gt; 也是出名的 &lt;strong&gt;晦涩难懂&lt;/strong&gt;，推理过程极其复杂。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;Paxos&lt;/code&gt; 有点类似之前说的 &lt;code&gt;2PC&lt;/code&gt;，&lt;code&gt;3PC&lt;/code&gt;，但是解决了这两种算法各种硬伤。该算法在很多大厂都得到了工程实践，比如阿里的 &lt;code&gt;OceanBase&lt;/code&gt; 的 &lt;strong&gt;分布式数据库&lt;/strong&gt;，底层就是使用的 &lt;code&gt;Paxos&lt;/code&gt; 算法。再比如 &lt;code&gt;Google&lt;/code&gt; 的 &lt;code&gt;chubby&lt;/code&gt; &lt;strong&gt;分布式锁&lt;/strong&gt; 也是用的这个算法。可见该算法在分布式系统中的地位，甚至于，&lt;code&gt;Paxos&lt;/code&gt; 就是 &lt;strong&gt;分布式一致性&lt;/strong&gt; 的代名词。&lt;/p&gt;</description></item><item><title>分布式理论(六) - 一致性协议Raft</title><link>https://hollson.github.io/post/be3a4c393c57d27a299d0e6bf141c87f/</link><pubDate>Mon, 01 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/be3a4c393c57d27a299d0e6bf141c87f/</guid><description>&lt;h1 id="分布式理论六---一致性协议raft"&gt;分布式理论(六) - 一致性协议Raft&lt;/h1&gt;
+&lt;h1 id="前言"&gt;前言&lt;/h1&gt;
+&lt;p&gt;&lt;code&gt;Raft&lt;/code&gt; 也是一个 &lt;strong&gt;一致性算法&lt;/strong&gt;，和 &lt;code&gt;Paxos&lt;/code&gt; 目标相同。但它还有另一个名字 - &lt;strong&gt;易于理解的一致性算法&lt;/strong&gt;。&lt;code&gt;Paxos&lt;/code&gt; 和 &lt;code&gt;Raft&lt;/code&gt; 都是为了实现 &lt;strong&gt;一致性&lt;/strong&gt; 产生的。这个过程如同选举一样，&lt;strong&gt;参选者&lt;/strong&gt; 需要说服 &lt;strong&gt;大多数选民&lt;/strong&gt; (服务器) 投票给他，一旦选定后就跟随其操作。&lt;code&gt;Paxos&lt;/code&gt; 和 &lt;code&gt;Raft&lt;/code&gt; 的区别在于选举的 &lt;strong&gt;具体过程&lt;/strong&gt; 不同。&lt;/p&gt;</description></item><item><title>Kafka面试自测系列1</title><link>https://hollson.github.io/post/e4befd0ec7b82c01b8cae69157e1a867/</link><pubDate>Wed, 08 May 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/e4befd0ec7b82c01b8cae69157e1a867/</guid><description>&lt;blockquote&gt;&lt;p&gt;面试题，不仅是面试指南，更是自我知识检测手段&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h2 id="1什么是kafka"&gt;1.什么是kafka&lt;/h2&gt;
+&lt;p&gt;Kafka是分布式发布-订阅消息系统，它最初是由LinkedIn公司开发的，之后成为Apache项目的一部分，Kafka是一个分布式，可划分的，冗余备份的持久性的日志服务，它主要用于处理流式数据。&lt;/p&gt;</description></item><item><title>Kafka面试自测系列2</title><link>https://hollson.github.io/post/597cb4df69587d250fc17445a5dd39f6/</link><pubDate>Wed, 08 May 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/597cb4df69587d250fc17445a5dd39f6/</guid><description>&lt;blockquote&gt;&lt;p&gt;面试题，不仅是面试指南，更是自我知识检测手段&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h2 id="1kafka-的设计时什么样的呢"&gt;1.Kafka 的设计时什么样的呢？&lt;/h2&gt;
+&lt;p&gt;Kafka 将消息以 topic 为单位进行归纳&lt;/p&gt;
+&lt;p&gt;将向 Kafka topic 发布消息的程序成为 producers.&lt;/p&gt;
+&lt;p&gt;将预订 topics 并消费消息的程序成为 consumer.&lt;/p&gt;</description></item><item><title>Kafka面试自测系列3</title><link>https://hollson.github.io/post/68a52cfc6b7914caff157c1aa60a9268/</link><pubDate>Wed, 08 May 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/68a52cfc6b7914caff157c1aa60a9268/</guid><description>&lt;blockquote&gt;&lt;p&gt;面试题，不仅是面试指南，更是自我知识检测手段&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h2 id="问题1什么是apache-kafka"&gt;问题1：什么是Apache Kafka?&lt;/h2&gt;
+&lt;p&gt;答：Apache Kafka是一个发布 - 订阅开源消息代理应用程序。这个消息传递应用程序是用“scala”编码的。基本上，这个项目是由Apache软件启动的。Kafka的设计模式主要基于事务日志设计。&lt;/p&gt;</description></item><item><title>Nginx面试自测系列3</title><link>https://hollson.github.io/post/468e03bfa52ab3de370967518e9872de/</link><pubDate>Wed, 08 May 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/468e03bfa52ab3de370967518e9872de/</guid><description>&lt;h2 id="nginx有哪些功能"&gt;Nginx有哪些功能&lt;/h2&gt;
+&lt;p&gt;http代理和反向代理、负载均衡、web缓存。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;1、负载均衡主要有&lt;code&gt;轮询&lt;/code&gt;、&lt;code&gt;加权轮询&lt;/code&gt;和&lt;code&gt;IP Hash&lt;/code&gt;三种策略，扩展策略主要是通过第三方模块来实现，有url_hash fair等。&lt;/li&gt;
+&lt;li&gt;2、web缓存主要由proxy_cache和fastcgi_cache相关指令集构成。再由ngx_cache_purge模块已经完全实现了缓存技术。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="nginx的配置有哪些模块"&gt;Nginx的配置有哪些模块&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;全局参数、events、http这三大块组成。http包含一个或多个&lt;code&gt;server&lt;/code&gt;，每个server下又可以包含多个&lt;code&gt;loation&lt;/code&gt;。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Nginx自测 - 课后练习题</title><link>https://hollson.github.io/post/cff3a28120d38f52adf64e8816da4853/</link><pubDate>Wed, 08 May 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/cff3a28120d38f52adf64e8816da4853/</guid><description>&lt;h2 id="1什么是nginx"&gt;1、什么是Nginx?&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;Nginx是一款开源的、高性能的&lt;code&gt;HTTP服务器&lt;/code&gt;、&lt;code&gt;反向代理服务器&lt;/code&gt;和&lt;code&gt;邮件代理服务器&lt;/code&gt;,具有&lt;code&gt;负载均衡器&lt;/code&gt;和&lt;code&gt;HTTP缓存&lt;/code&gt;的能力。&lt;br&gt;
+Nginx使用&lt;code&gt;Epoll&lt;/code&gt;作为&lt;code&gt;IO多路复用机制&lt;/code&gt;，它是一种异步、非阻塞的事件驱动机制，很好的解决了C10K问题。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Gomock单元测试</title><link>https://hollson.github.io/post/3fd978cdcee64a355bc7145351890ff7/</link><pubDate>Sat, 13 Apr 2019 00:31:46 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/3fd978cdcee64a355bc7145351890ff7/</guid><description>&lt;h1 id="使用-gomock-进行单元测试"&gt;使用 Gomock 进行单元测试&lt;/h1&gt;
+&lt;p&gt;在实际项目中，需要进行单元测试的时候。却往往发现有一大堆依赖项。这时候就是 &lt;a href="https://github.com/golang/mock"&gt;Gomock&lt;/a&gt; 大显身手的时候了&lt;/p&gt;
+&lt;p&gt;Gomock 是 Go 语言的一个 mock 框架，官方的那种 🤪&lt;/p&gt;
+&lt;h1 id="安装"&gt;&lt;strong&gt;安装&lt;/strong&gt;&lt;/h1&gt;
+&lt;div class="code-block" data-lang="text"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;text&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ go get -u github.com/golang/mock/gomock
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ go install github.com/golang/mock/mockgen&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ol&gt;
+&lt;li&gt;第一步：我们将安装 gomock 第三方库和 mock 代码的生成工具 mockgen。而后者可以大大的节省我们的工作量。只需要了解其使用方式就可以&lt;/li&gt;
+&lt;li&gt;第二步：输入 &lt;code&gt;mockgen&lt;/code&gt; 验证代码生成工具是否安装正确。若无法正常响应，请检查 &lt;code&gt;bin&lt;/code&gt; 目录下是否包含该二进制文件&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="用法"&gt;&lt;strong&gt;用法&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;在 &lt;code&gt;mockgen&lt;/code&gt; 命令中，支持两种生成模式：&lt;/p&gt;</description></item><item><title>Linux - 实现免密登录</title><link>https://hollson.github.io/post/de29b66c499196e9100175948aa52ebf/</link><pubDate>Thu, 11 Apr 2019 13:19:13 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/de29b66c499196e9100175948aa52ebf/</guid><description>&lt;h2 id="一-生成密钥对"&gt;一. 生成密钥对&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;如果本地已存在密钥文件，则可跳过该步骤（可与&lt;code&gt;git&lt;/code&gt;等工具共享密钥文件）。&lt;/li&gt;
+&lt;li&gt;在本地生成&lt;code&gt;~/.ssh/id_rsa(密钥)&lt;/code&gt;和&lt;code&gt;~/.ssh/id_rsa.pub(公钥)&lt;/code&gt;两个文件。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;19
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;20
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;21
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;22
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;23
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;24
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;25
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 查看是否存在密钥文件&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ ls ~/.ssh
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 生成公钥私钥(可连续回车，忽略填写密码等步骤)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ ssh-keygen -t rsa
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Generating public/private rsa key pair.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Enter file in which to save the key &lt;span style="color:#ff79c6"&gt;(&lt;/span&gt;/home/fdipzone/.ssh/id_rsa&lt;span style="color:#ff79c6"&gt;)&lt;/span&gt;: &lt;span style="color:#6272a4"&gt;#输入要生成的文件名&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Enter passphrase &lt;span style="color:#ff79c6"&gt;(&lt;/span&gt;empty &lt;span style="color:#ff79c6"&gt;for&lt;/span&gt; no passphrase&lt;span style="color:#ff79c6"&gt;)&lt;/span&gt;: &lt;span style="color:#6272a4"&gt;#输入密码 &lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Enter same passphrase again: &lt;span style="color:#6272a4"&gt;#重复输入密码&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Your identification has been saved in /home/fdipzone/.ssh/id_rsa.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Your public key has been saved in /home/fdipzone/.ssh/id_rsa.pub.
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;The key fingerprint is:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;f2:76:c3:6b:26:10:14:fc:43:e0:0c:4d:51:c9:a2:b0 fdipzone@ubuntu
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;The key&amp;#39;s randomart image is:
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;+--&lt;span style="color:#ff79c6"&gt;[&lt;/span&gt; RSA 2048&lt;span style="color:#ff79c6"&gt;]&lt;/span&gt;----+
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| .+&lt;span style="color:#ff79c6"&gt;=&lt;/span&gt;*.. |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| . +&lt;span style="color:#ff79c6"&gt;=&lt;/span&gt; + |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| o oo+ |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| E . . o |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| ..S. |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| .o . |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| .o + |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| ...oo |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;| +. |
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;+-----------------+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;br/&gt;
+&lt;h2 id="二-上传本地公钥"&gt;二. 上传本地公钥&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;可以到服务端直接编辑用户授权文件，即把公钥内容追加到&lt;code&gt;authorized_keys&lt;/code&gt;文件末尾；也可以使用&lt;code&gt;ssh-copy-id&lt;/code&gt;命令拷贝到远程服务端。&lt;/li&gt;
+&lt;li&gt;root用户对应服务端的&lt;code&gt;/root/.ssh/authorized_keys&lt;/code&gt;文件；&lt;/li&gt;
+&lt;li&gt;普通用户对应服务端的&lt;code&gt;/home/用户名/.ssh/authorized_keys&lt;/code&gt;文件；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 上传公钥，f表示强制追加(多次执行，会生成多条同样的信息)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ ssh-copy-id -f user@hostname
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;#指定本地identity文件&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ ssh-copy-id -i ~/.ssh/id_rsa.pub user@hostname &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;br/&gt;
+&lt;h2 id="三-团队成员授权"&gt;三. 团队成员授权&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;作为服务器管理人员，我们经常需要创建团队成员账号，如开发人员账号。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;1. 设定成员信息&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Redis实现主从复制</title><link>https://hollson.github.io/post/e9390cabe3a8367a0e6b2df06a952c67/</link><pubDate>Wed, 10 Apr 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/e9390cabe3a8367a0e6b2df06a952c67/</guid><description>&lt;h2 id="一-配置主从概述"&gt;一. 配置主从概述&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;主从复制(Replication)&lt;/strong&gt;：也叫&lt;code&gt;主从同步&lt;/code&gt;，它是将Redis&lt;strong&gt;主服务器&lt;/strong&gt;的数据同步到任意数量的&lt;strong&gt;从服务器&lt;/strong&gt;上，同步使用的是&lt;code&gt;发布/订阅机制&lt;/code&gt;。Redis的&lt;code&gt;持久化功能&lt;/code&gt;，只能保障在宕机等情况下恢复大部分数据 ，但在&lt;code&gt;硬盘故障&lt;/code&gt;、&lt;code&gt;系统崩溃&lt;/code&gt;等&lt;code&gt;单点故障&lt;/code&gt;情况下，仍可能引发灾难性后果。而主从复制可以更好的解决这一问题，达到&lt;code&gt;故障转移&lt;/code&gt;的目的。&lt;/p&gt;</description></item><item><title>Go精编100道题</title><link>https://hollson.github.io/post/0efc3efd174d98ccce3be1375c2e57cb/</link><pubDate>Tue, 09 Apr 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/0efc3efd174d98ccce3be1375c2e57cb/</guid><description>&lt;p&gt;Golang精编100题&lt;/p&gt;
+&lt;p&gt;能力模型&lt;/p&gt;
+&lt;p&gt;级别&lt;/p&gt;
+&lt;p&gt;模型&lt;/p&gt;
+&lt;p&gt;初级&lt;br&gt;
+primary&lt;/p&gt;
+&lt;p&gt;熟悉基本语法，能够看懂代码的意图；&lt;br&gt;
+在他人指导下能够完成用户故事的开发，编写的代码符合CleanCode规范；&lt;/p&gt;</description></item><item><title>Go面试自测系列</title><link>https://hollson.github.io/post/b4f2148c2c7633da45a995c921fd27bb/</link><pubDate>Tue, 09 Apr 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/b4f2148c2c7633da45a995c921fd27bb/</guid><description>&lt;h2 id="2struct能不能比较"&gt;2、struct能不能比较&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;因为是强类型语言，所以不同类型的结构不能作比较，但是同一类型的实例值是可以比较的，实例不可以比较，因为是指针类型&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h2 id="4-select可以用于什么常用语gorotine的完美退出"&gt;4、 select可以用于什么，常用语gorotine的完美退出&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;golang 的 select 就是监听 IO 操作，当 IO 操作发生时，触发相应的动作&lt;br&gt;
+每个case语句里必须是一个IO操作，确切的说，应该是一个面向channel的IO操作&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Mysql面试题收录</title><link>https://hollson.github.io/post/437638dd68c82050eb4e9ffc65d1a957/</link><pubDate>Tue, 09 Apr 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/437638dd68c82050eb4e9ffc65d1a957/</guid><description>&lt;h2 id="事务四大特性"&gt;事务四大特性&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;原子性(Atomicity)&lt;/strong&gt; ：一个事务中的所有操作，要么全部完成，要么全部不完成。事务在执行过程中发生错误，会被回滚（Rollback）到事务开始前的状态，就像这个事务从来没有执行过一样。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;一致性(Consistency)&lt;/strong&gt; ：在事务开始之前和事务结束以后，数据库的完整性没有被破坏。也就是事务必须达到预期的结果。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;隔离性(Isolation)&lt;/strong&gt; ：隔离性可以防止多个事务并发执行时由于交叉执行而导致数据的不一致。事务隔离分为&lt;a href="#%E4%BA%8B%E5%8A%A1%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB"&gt;四个隔离级别&lt;/a&gt;。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;持久性(Durability)&lt;/strong&gt; ：事务处理结束后，对数据的修改就是永久的，即便系统故障也不会丢失。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="四个隔离级别"&gt;四个隔离级别&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;1.&lt;code&gt;Read uncommitted (读未提交)&lt;/code&gt;：最低级别，这个级别可读到别人未提交的脏数据，即&lt;code&gt;脏读&lt;/code&gt;，。&lt;/li&gt;
+&lt;li&gt;2.&lt;code&gt;Read committed (读已提交)&lt;/code&gt;：&lt;code&gt;不可重复读&lt;/code&gt;，可避免脏读的发生。&lt;/li&gt;
+&lt;li&gt;3.&lt;code&gt;Repeatable read (可重复读)&lt;/code&gt;：&lt;code&gt;幻读&lt;/code&gt;，可避免脏读、不可重复读的发生（默认级别）。&lt;/li&gt;
+&lt;li&gt;4.&lt;code&gt;Serializable (串行化)&lt;/code&gt;：可避免脏读、不可重复读、幻读的发生。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;未提交|&amp;mdash;&amp;gt; 已提交 &amp;mdash;-&amp;gt;&lt;/p&gt;</description></item><item><title>Go汇编笔记 - 3.9 Delve调试器</title><link>https://hollson.github.io/post/c2f5085a7d10b8038fc89f8b88af7752/</link><pubDate>Mon, 08 Apr 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/c2f5085a7d10b8038fc89f8b88af7752/</guid><description>&lt;h1 id="39-delve调试器"&gt;3.9 Delve调试器&lt;/h1&gt;
+&lt;p&gt;目前Go语言支持GDB、LLDB和Delve几种调试器。其中GDB是最早支持的调试工具，LLDB是macOS系统推荐的标准调试工具。但是GDB和LLDB对Go语言的专有特性都缺乏很大支持，而只有Delve是专门为Go语言设计开发的调试工具。而且Delve本身也是采用Go语言开发，对Windows平台也提供了一样的支持。本节我们基于Delve简单解释如何调试Go汇编程序。&lt;/p&gt;</description></item><item><title>Go汇编笔记 - 3.8 例子：Goroutine ID</title><link>https://hollson.github.io/post/a2ef768dbf5730a6778cd53101b59bda/</link><pubDate>Mon, 01 Apr 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/a2ef768dbf5730a6778cd53101b59bda/</guid><description>&lt;h1 id="38-例子goroutine-id"&gt;3.8 例子：Goroutine ID&lt;/h1&gt;
+&lt;p&gt;在操作系统中，每个进程都会有一个唯一的进程编号，每个线程也有自己唯一的线程编号。同样在Go语言中，每个Goroutine也有自己唯一的Go程编号，这个编号在panic等场景下经常遇到。虽然Goroutine有内在的编号，但是Go语言却刻意没有提供获取该编号的接口。本节我们尝试通过Go汇编语言获取Goroutine ID。&lt;/p&gt;</description></item><item><title>区块链分布式存储：生态大数据的存储新模式</title><link>https://hollson.github.io/post/4f7d23e0b580b6b6557a1e1cddf72755/</link><pubDate>Tue, 26 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/4f7d23e0b580b6b6557a1e1cddf72755/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;p&gt;区块链，当之无愧的2019最靓的词，在科技领域闪闪发亮，在实体行业星光熠熠。&lt;/p&gt;
+&lt;p&gt;2019年的1024讲话，让区块链这个词焕然一新，以前它总是和传销和诈骗联系在一起，“区块链”这个词总是蒙上一层灰色。但是如今，区块链则是和实体经济融合紧密相连，成为国家的战略技术，&lt;strong&gt;这个词瞬间闪耀着热情的红色和生意盎然的绿色&lt;/strong&gt;。&lt;/p&gt;</description></item><item><title>Go汇编笔记 - 3.7 汇编语言的威力</title><link>https://hollson.github.io/post/c5d21211dffa91bbaa7124f6f3cb9387/</link><pubDate>Mon, 25 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/c5d21211dffa91bbaa7124f6f3cb9387/</guid><description>&lt;h1 id="37-汇编语言的威力"&gt;3.7 汇编语言的威力&lt;/h1&gt;
+&lt;p&gt;汇编语言的真正威力来自两个维度：一是突破框架限制，实现看似不可能的任务；二是突破指令限制，通过高级指令挖掘极致的性能。对于第一个问题，我们将演示如何通过Go汇编语言直接访问系统调用，和直接调用C语言函数。对于第二个问题，我们将演示X64指令中AVX等高级指令的简单用法。&lt;/p&gt;</description></item><item><title>Go汇编笔记 - 3.6 再论函数</title><link>https://hollson.github.io/post/9c39daa6a91c619941e29b725d220175/</link><pubDate>Mon, 18 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/9c39daa6a91c619941e29b725d220175/</guid><description>&lt;h1 id="36-再论函数"&gt;3.6 再论函数&lt;/h1&gt;
+&lt;p&gt;在前面的章节中我们已经简单讨论过Go的汇编函数，但是那些主要是叶子函数。叶子函数的最大特点是不会调用其他函数，也就是栈的大小是可以预期的，叶子函数也就是可以基本忽略爆栈的问题（如果已经爆了，那也是上级函数的问题）。如果没有爆栈问题，那么也就是不会有栈的分裂问题；如果没有栈的分裂也就不需要移动栈上的指针，也就不会有栈上指针管理的问题。但是是现实中Go语言的函数是可以任意深度调用的，永远不用担心爆栈的风险。那么这些近似黑科技的特性是如何通过低级的汇编语言实现的呢？这些都是本节尝试讨论的问题。&lt;/p&gt;</description></item><item><title>「转」iface 和 eface 的区别是什么</title><link>https://hollson.github.io/post/b2d5ad40e142ca377508b5f48566c29c/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/b2d5ad40e142ca377508b5f48566c29c/</guid><description>&lt;p&gt;&lt;code&gt;iface&lt;/code&gt; 和 &lt;code&gt;eface&lt;/code&gt; 都是 Go 中描述接口的底层结构体，区别在于 &lt;code&gt;iface&lt;/code&gt; 描述的接口包含方法，而 &lt;code&gt;eface&lt;/code&gt; 则是不包含任何方法的空接口：&lt;code&gt;interface{}&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;从源码层面看一下：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; iface &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; tab &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;itab
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; data unsafe.Pointer
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; itab &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inter &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;interfacetype
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; _type &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;_type
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; link &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;itab
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; hash &lt;span style="color:#8be9fd"&gt;uint32&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// copy of _type.hash. Used for type switches.&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; bad &lt;span style="color:#8be9fd"&gt;bool&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// type does not implement interface&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inhash &lt;span style="color:#8be9fd"&gt;bool&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// has this itab been added to hash?&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; unused [&lt;span style="color:#bd93f9"&gt;2&lt;/span&gt;]&lt;span style="color:#8be9fd"&gt;byte&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fun [&lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;]&lt;span style="color:#8be9fd"&gt;uintptr&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// variable sized&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;code&gt;iface&lt;/code&gt; 内部维护两个指针，&lt;code&gt;tab&lt;/code&gt; 指向一个 &lt;code&gt;itab&lt;/code&gt; 实体， 它表示接口的类型以及赋给这个接口的实体类型。&lt;code&gt;data&lt;/code&gt; 则指向接口具体的值，一般而言是一个指向堆内存的指针。&lt;/p&gt;</description></item><item><title>「转」接口的动态类型和动态值</title><link>https://hollson.github.io/post/779482bd7368d236ac2ed2a8940d5aca/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/779482bd7368d236ac2ed2a8940d5aca/</guid><description>&lt;p&gt;从源码里可以看到：&lt;code&gt;iface&lt;/code&gt;包含两个字段：&lt;code&gt;tab&lt;/code&gt; 是接口表指针，指向类型信息；&lt;code&gt;data&lt;/code&gt; 是数据指针，则指向具体的数据。它们分别被称为&lt;code&gt;动态类型&lt;/code&gt;和&lt;code&gt;动态值&lt;/code&gt;。而接口值包括&lt;code&gt;动态类型&lt;/code&gt;和&lt;code&gt;动态值&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>「转」接口的构造过程是怎样的</title><link>https://hollson.github.io/post/fdfa26ac37eac9ba18492780a04e9d06/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/fdfa26ac37eac9ba18492780a04e9d06/</guid><description>&lt;p&gt;我们已经看过了 &lt;code&gt;iface&lt;/code&gt; 和 &lt;code&gt;eface&lt;/code&gt; 的源码，知道 &lt;code&gt;iface&lt;/code&gt; 最重要的是 &lt;code&gt;itab&lt;/code&gt; 和 &lt;code&gt;_type&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;为了研究清楚接口是如何构造的，接下来我会拿起汇编的武器，还原背后的真相。&lt;/p&gt;
+&lt;p&gt;来看一个示例代码：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;19
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;20
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;21
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;22
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;package&lt;/span&gt; main
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;import&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;fmt&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; Person &lt;span style="color:#8be9fd;font-style:italic"&gt;interface&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#50fa7b"&gt;growUp&lt;/span&gt;()
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; Student &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; age &lt;span style="color:#8be9fd"&gt;int&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; (p Student) &lt;span style="color:#50fa7b"&gt;growUp&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; p.age &lt;span style="color:#ff79c6"&gt;+=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;return&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;main&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;var&lt;/span&gt; qcrao = &lt;span style="color:#50fa7b"&gt;Person&lt;/span&gt;(Student{age: &lt;span style="color:#bd93f9"&gt;18&lt;/span&gt;})
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(qcrao)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;执行命令：&lt;/p&gt;</description></item><item><title>「转」如何用 interface 实现多态</title><link>https://hollson.github.io/post/fc760d27aa1eeb0f6a4a846e3063dfa1/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/fc760d27aa1eeb0f6a4a846e3063dfa1/</guid><description>&lt;p&gt;&lt;code&gt;Go&lt;/code&gt; 语言并没有设计诸如虚函数、纯虚函数、继承、多重继承等概念，但它通过接口却非常优雅地支持了面向对象的特性。&lt;/p&gt;
+&lt;p&gt;多态是一种运行期的行为，它有以下几个特点：&lt;/p&gt;</description></item><item><title>值接收者和指针接收者的区别</title><link>https://hollson.github.io/post/084653880902630925658f4774972945/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/084653880902630925658f4774972945/</guid><description>&lt;h2 id="方法"&gt;方法&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;结构体变量和结构体对象，可以任意调用结构体(值接受者或指针接受者)方法。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;div class="code-block" data-lang="go"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;go&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; demo &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt;{}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;// 值接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; (demo) &lt;span style="color:#50fa7b"&gt;foo&lt;/span&gt;() { fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;FOO&amp;#34;&lt;/span&gt;) }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;// 指针接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; (&lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;demo) &lt;span style="color:#50fa7b"&gt;bar&lt;/span&gt;() { fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;BAR&amp;#34;&lt;/span&gt;) }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;main&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;var&lt;/span&gt; f = demo{} &lt;span style="color:#ff79c6"&gt;//值类型&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; f.&lt;span style="color:#50fa7b"&gt;foo&lt;/span&gt;() &lt;span style="color:#ff79c6"&gt;//值接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; f.&lt;span style="color:#50fa7b"&gt;bar&lt;/span&gt;() &lt;span style="color:#ff79c6"&gt;//指针接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;var&lt;/span&gt; b = &lt;span style="color:#8be9fd;font-style:italic"&gt;new&lt;/span&gt;(demo) &lt;span style="color:#ff79c6"&gt;//指针类型&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; b.&lt;span style="color:#50fa7b"&gt;foo&lt;/span&gt;() &lt;span style="color:#ff79c6"&gt;//值接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; b.&lt;span style="color:#50fa7b"&gt;bar&lt;/span&gt;() &lt;span style="color:#ff79c6"&gt;//指针接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;在编译过程中，编译器使用了语法糖做了一些调整：&lt;/p&gt;</description></item><item><title>Go语言变量逃逸分析</title><link>https://hollson.github.io/post/65dfd0bd42331572422253091ea4c0ab/</link><pubDate>Fri, 15 Mar 2019 00:59:07 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/65dfd0bd42331572422253091ea4c0ab/</guid><description>&lt;h1 id="go-内存逃逸详细分析"&gt;Go 内存逃逸详细分析&lt;/h1&gt;
+&lt;h2 id="slice-怪异现象分析实例"&gt;Slice 怪异现象分析实例&lt;/h2&gt;
+&lt;div class="code-block" data-lang="go"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;go&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;package&lt;/span&gt; main
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;import&lt;/span&gt; (
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;fmt&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;main&lt;/span&gt;(){
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; s &lt;span style="color:#ff79c6"&gt;:=&lt;/span&gt; []&lt;span style="color:#8be9fd;font-style:italic"&gt;byte&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;&amp;#34;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; s1 &lt;span style="color:#ff79c6"&gt;:=&lt;/span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;append&lt;/span&gt;(s, &lt;span style="color:#f1fa8c"&gt;&amp;#39;a&amp;#39;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; s2 &lt;span style="color:#ff79c6"&gt;:=&lt;/span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;append&lt;/span&gt;(s, &lt;span style="color:#f1fa8c"&gt;&amp;#39;b&amp;#39;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;// 如果有此行，打印的结果是 a b，否则打印的结果是b b&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;// fmt.Println(s1, &amp;#34;===&amp;#34;, s2)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(&lt;span style="color:#8be9fd;font-style:italic"&gt;string&lt;/span&gt;(s1), &lt;span style="color:#8be9fd;font-style:italic"&gt;string&lt;/span&gt;(s2))
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;诡异的现象：如果有行 14 的代码，则行 15 打印的结果为 &lt;code&gt;a b&lt;/code&gt;， 否则打印的结果为&lt;code&gt;b b&lt;/code&gt; ，本文分析的go版本：&lt;/p&gt;</description></item><item><title>Go汇编笔记 - 3.5 控制流</title><link>https://hollson.github.io/post/91bcb4f34a23499ffa272385a1425666/</link><pubDate>Mon, 11 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/91bcb4f34a23499ffa272385a1425666/</guid><description>&lt;h1 id="35-控制流"&gt;3.5 控制流&lt;/h1&gt;
+&lt;p&gt;程序主要有顺序、分支和循环几种执行流程。本节主要讨论如何将Go语言的控制流比较直观地转译为汇编程序，或者说如何以汇编思维来编写Go语言代码。&lt;/p&gt;</description></item><item><title>Go汇编笔记 - 3.3 常量和全局变量</title><link>https://hollson.github.io/post/43871fa8a3218adc2ca27625cfaf3d8d/</link><pubDate>Mon, 04 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/43871fa8a3218adc2ca27625cfaf3d8d/</guid><description>&lt;h1 id="33-常量和全局变量"&gt;3.3 常量和全局变量&lt;/h1&gt;
+&lt;p&gt;程序中的一切变量的初始值都直接或间接地依赖常量或常量表达式生成。在Go语言中很多变量是默认零值初始化的，但是Go汇编中定义的变量最好还是手工通过常量初始化。有了常量之后，就可以衍生定义全局变量，并使用常量组成的表达式初始化其它各种变量。本节将简单讨论Go汇编语言中常量和全局变量的用法。&lt;/p&gt;</description></item><item><title>Golang TOML 配置文件管理</title><link>https://hollson.github.io/post/646a377cf9b79f84eb475efad500a6aa/</link><pubDate>Fri, 15 Feb 2019 01:07:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/646a377cf9b79f84eb475efad500a6aa/</guid><description>&lt;h2 id="配置工具的选择"&gt;配置工具的选择&lt;/h2&gt;
+&lt;p&gt;一个项目通常是有很多配置的，比如PHP的php.ini文件、Nginx的server.conf文件，那么Golang的项目又适合使用怎样的配置文件呢？&lt;/p&gt;</description></item><item><title>Mysql配置文件管理</title><link>https://hollson.github.io/post/3a7d393e250e72548cf9bf25571376e8/</link><pubDate>Sun, 03 Feb 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/3a7d393e250e72548cf9bf25571376e8/</guid><description>&lt;h2 id="一--配置管理"&gt;一. 配置管理&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 查看配置文件路径：&lt;/strong&gt; &lt;code&gt;mysql会使用以下优先级去加载配置文件&lt;/code&gt;。&lt;/p&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ mysql --help|grep my.cnf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;2.查看启动配置项：&lt;/strong&gt; &lt;code&gt;包含服务目录、插件、数据、日志目录和进程号等&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Nginx笔记 - URL重写</title><link>https://hollson.github.io/post/93e4b03d53c88a57384fd20821710be5/</link><pubDate>Sun, 13 Jan 2019 14:34:59 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/93e4b03d53c88a57384fd20821710be5/</guid><description>&lt;h2 id="url重写"&gt;URL重写&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;URL重写是指将一个URL请求重新写成网站可以处理的另一个URL的过程&lt;/strong&gt;。如将&lt;code&gt;http://www.demo.com/product?id=1&lt;/code&gt;重写成&lt;code&gt;http://www.demo.com/product/1&lt;/code&gt;的样式，以便SEO更好的收录。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="1-指令语法"&gt;1. 指令语法&lt;/h2&gt;
+&lt;div class="code-block" data-lang="conf"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;conf&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;server {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; rewrite 规则 定向路径 重写类型;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;规则&lt;/strong&gt; ：可以使用正则或者字符串来表示相匹配的地址。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;定向路径&lt;/strong&gt; ：表示匹配到规则后要定向的路径，如果规则里有正则，则可以使用$index来表示正则里的捕获分组&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;重写类型&lt;/strong&gt; ：
+&lt;ul&gt;
+&lt;li&gt;last：停止处理当前的rewrite指令集，而后通过重写后的规则重新发起请求，浏览器地址栏URL地址不变。&lt;/li&gt;
+&lt;li&gt;break：停止处理当前上下文中的其他重写模块指令 (直接生效并停止后续的匹配location)。&lt;/li&gt;
+&lt;li&gt;redirect：如果替换字符串不以“ http://”，“ https://”或“ $scheme” 开头，返回带有302代码的临时重定向，浏览器地址会显示跳转后的URL地址。&lt;/li&gt;
+&lt;li&gt;permanent：返回301代码的永久重定向，浏览器地址栏会显示跳转后的URL地址。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;示例：&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Nginx笔记 - 反向代理</title><link>https://hollson.github.io/post/6fe9f95f32d2930154b139d9f0c7ada0/</link><pubDate>Sun, 13 Jan 2019 14:34:59 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/6fe9f95f32d2930154b139d9f0c7ada0/</guid><description>&lt;h2 id="一-正向代理"&gt;一. 正向代理&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;正向代理是一种&lt;code&gt;客户端代理&lt;/code&gt;，即代理完成&lt;code&gt;客户端请求的工作&lt;/code&gt;，如使用V P N科学上网，访问Google，就是正向代理，&lt;em&gt;正向代理不是本文的重点。&lt;/em&gt;&lt;br&gt;
+&lt;img src="https://img-blog.csdnimg.cn/202001150155069.png" alt="在这里插入图片描述" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Nginx笔记 - 基础配置</title><link>https://hollson.github.io/post/22356bd65a4f59c5fbdd806eb9a24da6/</link><pubDate>Sun, 13 Jan 2019 14:34:59 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/22356bd65a4f59c5fbdd806eb9a24da6/</guid><description>&lt;h2 id="一-基本模块"&gt;一. 基本模块&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;全局块：&lt;/code&gt;&lt;/strong&gt; 配置影响nginx全局的指令。一般有运行nginx服务器的用户组，nginx进程pid存放路径，日志存放路径，配置文件引入，允许生成worker process数等。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;events块：&lt;/code&gt;&lt;/strong&gt; 配置影响nginx服务器或与用户的网络连接。有每个进程的最大连接数，选取哪种事件驱动模型处理连接请求，是否允许同时接受多个网路连接，开启多个网络连接序列化等。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;http块：&lt;/code&gt;&lt;/strong&gt; 可以嵌套多个server，配置代理，缓存，日志定义等绝大多数功能和第三方模块的配置。如文件引入，mime-type定义，日志自定义，是否使用sendfile传输文件，连接超时时间，单连接请求数等。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;server块：&lt;/code&gt;&lt;/strong&gt; 配置虚拟主机的相关参数，一个http中可以有多个server。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;location块：&lt;/code&gt;&lt;/strong&gt; 配置请求的路由，以及各种页面的处理情况。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="nginx"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;nginx&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;19
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;20
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;21
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;22
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;23
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;24
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;25
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;26
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;27
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;28
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;29
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-nginx" data-lang="nginx"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;#全局块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;worker_processes&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;error_log&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;log/error.log&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;debug&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;#events块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;events&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;worker_connections&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1024&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;#http块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;http&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;include&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;mime.types&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;default_type&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;application/octet-stream&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;sendfile&lt;/span&gt; on;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;keepalive_timeout&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;65&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;#server块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;server&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;listen&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;8080&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;server_name&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;localhost&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;#location块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;location&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;/&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;root&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;/data/www/demo&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;index&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;index.html&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;error_page&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;404&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;/error.html&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="二-服务配置"&gt;二. 服务配置&lt;/h2&gt;
+&lt;h3 id="1-配置监听"&gt;1. 配置监听&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;监听IP地址&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Nginx笔记 - 数据压缩</title><link>https://hollson.github.io/post/7757bb5a12e09bbf2b0928d6715fddb7/</link><pubDate>Sun, 13 Jan 2019 14:34:59 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/7757bb5a12e09bbf2b0928d6715fddb7/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;p&gt;gzip是nginx服务器的ngx_http_gzip_module模块提供的在线实时数据压缩功能。通过开启gzip功能，可对服务器响应的数据进行压缩处理，变成体积更小的二进制文件。在高PV的网站应用中，可以节省海量的带宽。&lt;/p&gt;</description></item></channel></rss>

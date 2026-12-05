@@ -1,0 +1,8 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>2020年3月 on 码夫庄园</title><link>https://hollson.github.io/archives/2020%E5%B9%B43%E6%9C%88/</link><description>Recent content in 2020年3月 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Mon, 30 Mar 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://hollson.github.io/archives/2020%E5%B9%B43%E6%9C%88/index.xml" rel="self" type="application/rss+xml"/><item><title>Nginx实现301重定向</title><link>https://hollson.github.io/post/a8bd1d38664ec74559040e723bb4b22d/</link><pubDate>Mon, 30 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://hollson.github.io/post/a8bd1d38664ec74559040e723bb4b22d/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;p&gt;在企业网站运维的过程中，如果遇到以下等情况，网站就需要做URL重定向了：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;网站有&lt;code&gt;www.ABC.com&lt;/code&gt;和&lt;code&gt;ABC.com&lt;/code&gt;域名，为了SEO优化，需要将&lt;code&gt;ABC.com&lt;/code&gt;域名统一到&lt;code&gt;www.ABC.com&lt;/code&gt;，咋整？&lt;/li&gt;
+&lt;li&gt;公司花钱买了个精简域名，怎么把老域名解析到新域名，让老域名继续沿用呢？&lt;/li&gt;
+&lt;li&gt;公司产品有Web端和移动端两种，如何根据用户设备类型自动跳转Web站点和移动站点呢？&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;常用的重定向方式有：&lt;code&gt;301 redirect&lt;/code&gt;、&lt;code&gt;302 redirect与meta fresh&lt;/code&gt;。&lt;/p&gt;</description></item></channel></rss>
