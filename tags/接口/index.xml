@@ -1,0 +1,394 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>接口 on 码夫庄园</title><link>https://mafool.com/tags/%E6%8E%A5%E5%8F%A3/</link><description>Recent content in 接口 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Thu, 18 Apr 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://mafool.com/tags/%E6%8E%A5%E5%8F%A3/index.xml" rel="self" type="application/rss+xml"/><item><title>编译器自动检测类型是否实现接口</title><link>https://mafool.com/post/f89b1913a450702928b9e55e90773aa1/</link><pubDate>Thu, 18 Apr 2024 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/f89b1913a450702928b9e55e90773aa1/</guid><description>&lt;p&gt;经常看到一些开源库里会有一些类似下面这种奇怪的用法：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;var&lt;/span&gt; _ io.Writer = (&lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;myWriter)(&lt;span style="color:#ff79c6"&gt;nil&lt;/span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;这时候会有点懵，不知道作者想要干什么，实际上这就是此问题的答案。编译器会由此检查 &lt;code&gt;*myWriter&lt;/code&gt; 类型是否实现了 &lt;code&gt;io.Writer&lt;/code&gt; 接口。&lt;/p&gt;</description></item><item><title>类型转换和断言的区别</title><link>https://mafool.com/post/1b93da908f7a9aed3079c55581f0fedd/</link><pubDate>Sat, 13 Apr 2024 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/1b93da908f7a9aed3079c55581f0fedd/</guid><description>&lt;p&gt;我们知道，Go 语言中不允许隐式类型转换，也就是说 &lt;code&gt;=&lt;/code&gt; 两边，不允许出现类型不相同的变量。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;类型转换&lt;/code&gt;、&lt;code&gt;类型断言&lt;/code&gt;本质都是把一个类型转换成另外一个类型。不同之处在于，类型断言是对接口变量进行的操作。&lt;/p&gt;</description></item><item><title>接口转换的原理</title><link>https://mafool.com/post/55b8b4ab16a36027c20e3b498486a6f4/</link><pubDate>Mon, 08 Apr 2024 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/55b8b4ab16a36027c20e3b498486a6f4/</guid><description>&lt;p&gt;通过前面提到的 &lt;code&gt;iface&lt;/code&gt; 的源码可以看到，实际上它包含接口的类型 &lt;code&gt;interfacetype&lt;/code&gt; 和 实体类型的类型 &lt;code&gt;_type&lt;/code&gt;，这两者都是 &lt;code&gt;iface&lt;/code&gt; 的字段 &lt;code&gt;itab&lt;/code&gt; 的成员。也就是说生成一个 &lt;code&gt;itab&lt;/code&gt; 同时需要接口的类型和实体的类型。&lt;/p&gt;</description></item><item><title>接口的构造过程是怎样的</title><link>https://mafool.com/post/17f3b1bb3eb285bfe6b23011e125e6bf/</link><pubDate>Wed, 03 Apr 2024 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/17f3b1bb3eb285bfe6b23011e125e6bf/</guid><description>&lt;p&gt;我们已经看过了 &lt;code&gt;iface&lt;/code&gt; 和 &lt;code&gt;eface&lt;/code&gt; 的源码，知道 &lt;code&gt;iface&lt;/code&gt; 最重要的是 &lt;code&gt;itab&lt;/code&gt; 和 &lt;code&gt;_type&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;为了研究清楚接口是如何构造的，接下来我会拿起汇编的武器，还原背后的真相。&lt;/p&gt;
+&lt;p&gt;来看一个示例代码：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;19
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;20
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;21
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;22
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;package&lt;/span&gt; main
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;import&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;fmt&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; Person &lt;span style="color:#8be9fd;font-style:italic"&gt;interface&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#50fa7b"&gt;growUp&lt;/span&gt;()
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; Student &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; age &lt;span style="color:#8be9fd"&gt;int&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; (p Student) &lt;span style="color:#50fa7b"&gt;growUp&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; p.age &lt;span style="color:#ff79c6"&gt;+=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;return&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;main&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;var&lt;/span&gt; qcrao = &lt;span style="color:#50fa7b"&gt;Person&lt;/span&gt;(Student{age: &lt;span style="color:#bd93f9"&gt;18&lt;/span&gt;})
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(qcrao)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;执行命令：&lt;/p&gt;</description></item><item><title>接口的动态类型和动态值</title><link>https://mafool.com/post/b687f260cf1d6c1e9a9c0a14588379ee/</link><pubDate>Fri, 29 Mar 2024 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/b687f260cf1d6c1e9a9c0a14588379ee/</guid><description>&lt;p&gt;从源码里可以看到：&lt;code&gt;iface&lt;/code&gt;包含两个字段：&lt;code&gt;tab&lt;/code&gt; 是接口表指针，指向类型信息；&lt;code&gt;data&lt;/code&gt; 是数据指针，则指向具体的数据。它们分别被称为&lt;code&gt;动态类型&lt;/code&gt;和&lt;code&gt;动态值&lt;/code&gt;。而接口值包括&lt;code&gt;动态类型&lt;/code&gt;和&lt;code&gt;动态值&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>如何用 interface 实现多态</title><link>https://mafool.com/post/6bde7a5e43c9c53a103532ae593caac3/</link><pubDate>Sun, 24 Mar 2024 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/6bde7a5e43c9c53a103532ae593caac3/</guid><description>&lt;p&gt;&lt;code&gt;Go&lt;/code&gt; 语言并没有设计诸如虚函数、纯虚函数、继承、多重继承等概念，但它通过接口却非常优雅地支持了面向对象的特性。&lt;/p&gt;
+&lt;p&gt;多态是一种运行期的行为，它有以下几个特点：&lt;/p&gt;</description></item><item><title>Go 值接收者与指针接收者的区别</title><link>https://mafool.com/post/49b6a63f8b414a30a87067a87f54fb61/</link><pubDate>Tue, 19 Mar 2024 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/49b6a63f8b414a30a87067a87f54fb61/</guid><description>&lt;h1 id="方法"&gt;方法&lt;/h1&gt;
+&lt;p&gt;方法能给用户自定义的类型添加新的行为。它和函数的区别在于方法有一个接收者，给一个函数添加一个接收者，那么它就变成了方法。接收者可以是&lt;code&gt;值接收者&lt;/code&gt;，也可以是&lt;code&gt;指针接收者&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>iface 和 eface 的区别是什么</title><link>https://mafool.com/post/9feb11945ee302f924496dcf6ac3e7b1/</link><pubDate>Thu, 14 Mar 2024 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/9feb11945ee302f924496dcf6ac3e7b1/</guid><description>&lt;p&gt;&lt;code&gt;iface&lt;/code&gt; 和 &lt;code&gt;eface&lt;/code&gt; 都是 Go 中描述接口的底层结构体，区别在于 &lt;code&gt;iface&lt;/code&gt; 描述的接口包含方法，而 &lt;code&gt;eface&lt;/code&gt; 则是不包含任何方法的空接口：&lt;code&gt;interface{}&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;从源码层面看一下：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; iface &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; tab &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;itab
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; data unsafe.Pointer
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; itab &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inter &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;interfacetype
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; _type &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;_type
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; link &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;itab
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; hash &lt;span style="color:#8be9fd"&gt;uint32&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// copy of _type.hash. Used for type switches.&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; bad &lt;span style="color:#8be9fd"&gt;bool&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// type does not implement interface&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inhash &lt;span style="color:#8be9fd"&gt;bool&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// has this itab been added to hash?&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; unused [&lt;span style="color:#bd93f9"&gt;2&lt;/span&gt;]&lt;span style="color:#8be9fd"&gt;byte&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fun [&lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;]&lt;span style="color:#8be9fd"&gt;uintptr&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// variable sized&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;code&gt;iface&lt;/code&gt; 内部维护两个指针，&lt;code&gt;tab&lt;/code&gt; 指向一个 &lt;code&gt;itab&lt;/code&gt; 实体， 它表示接口的类型以及赋给这个接口的实体类型。&lt;code&gt;data&lt;/code&gt; 则指向接口具体的值，一般而言是一个指向堆内存的指针。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.8 接口和表驱动开发</title><link>https://mafool.com/post/1cc3b9747f90d62b9eaff78ff58bc0b1/</link><pubDate>Mon, 19 Apr 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/1cc3b9747f90d62b9eaff78ff58bc0b1/</guid><description>&lt;h1 id="58-接口和表驱动开发"&gt;5.8 接口和表驱动开发&lt;/h1&gt;
+&lt;p&gt;在Web项目中经常会遇到外部依赖环境的变化，比如：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;公司的老存储系统年久失修，现在已经没有人维护了，新的系统上线也没有考虑平滑迁移，但最后通牒已下，要求N天之内迁移完毕。&lt;/li&gt;
+&lt;li&gt;平台部门的老用户系统年久失修，现在已经没有人维护了，真是悲伤的故事。新系统上线没有考虑兼容老接口，但最后通牒已下，要求N个月之内迁移完毕。&lt;/li&gt;
+&lt;li&gt;公司的老消息队列人走茶凉，年久失修，新来的技术精英们没有考虑向前兼容，但最后通牒已下，要求半年之内迁移完毕。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;嗯，所以你看到了，我们的外部依赖总是为了自己爽而不断地做升级，且不想做向前兼容，然后来给我们下最后通牒。如果我们的部门工作饱和，领导强势，那么有时候也可以倒逼依赖方来做兼容。但世事不一定如人愿，即使我们的领导强势，读者朋友的领导也还是可能认怂的。&lt;/p&gt;</description></item><item><title>Go之接口解读</title><link>https://mafool.com/post/f0519b23c9705116053819b66ba6af1d/</link><pubDate>Sat, 07 Mar 2020 23:26:48 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/f0519b23c9705116053819b66ba6af1d/</guid><description>&lt;h1 id="12-接口"&gt;1.2 接口&lt;/h1&gt;
+&lt;p&gt;Go 语言中的接口就是一组方法的签名，它是 Go 语言的重要组成部分。使用接口能够让我们更好地组织并写出易于测试的代码，然而很多工程师对 Go 的接口了解都非常有限，也不清楚其底层的实现原理，这成为了开发高性能服务的最大阻碍。&lt;/p&gt;</description></item><item><title>「转」iface 和 eface 的区别是什么</title><link>https://mafool.com/post/b2d5ad40e142ca377508b5f48566c29c/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/b2d5ad40e142ca377508b5f48566c29c/</guid><description>&lt;p&gt;&lt;code&gt;iface&lt;/code&gt; 和 &lt;code&gt;eface&lt;/code&gt; 都是 Go 中描述接口的底层结构体，区别在于 &lt;code&gt;iface&lt;/code&gt; 描述的接口包含方法，而 &lt;code&gt;eface&lt;/code&gt; 则是不包含任何方法的空接口：&lt;code&gt;interface{}&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;从源码层面看一下：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; iface &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; tab &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;itab
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; data unsafe.Pointer
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; itab &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inter &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;interfacetype
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; _type &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;_type
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; link &lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;itab
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; hash &lt;span style="color:#8be9fd"&gt;uint32&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// copy of _type.hash. Used for type switches.&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; bad &lt;span style="color:#8be9fd"&gt;bool&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// type does not implement interface&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; inhash &lt;span style="color:#8be9fd"&gt;bool&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// has this itab been added to hash?&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; unused [&lt;span style="color:#bd93f9"&gt;2&lt;/span&gt;]&lt;span style="color:#8be9fd"&gt;byte&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fun [&lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;]&lt;span style="color:#8be9fd"&gt;uintptr&lt;/span&gt; &lt;span style="color:#6272a4"&gt;// variable sized&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;code&gt;iface&lt;/code&gt; 内部维护两个指针，&lt;code&gt;tab&lt;/code&gt; 指向一个 &lt;code&gt;itab&lt;/code&gt; 实体， 它表示接口的类型以及赋给这个接口的实体类型。&lt;code&gt;data&lt;/code&gt; 则指向接口具体的值，一般而言是一个指向堆内存的指针。&lt;/p&gt;</description></item><item><title>「转」接口的动态类型和动态值</title><link>https://mafool.com/post/779482bd7368d236ac2ed2a8940d5aca/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/779482bd7368d236ac2ed2a8940d5aca/</guid><description>&lt;p&gt;从源码里可以看到：&lt;code&gt;iface&lt;/code&gt;包含两个字段：&lt;code&gt;tab&lt;/code&gt; 是接口表指针，指向类型信息；&lt;code&gt;data&lt;/code&gt; 是数据指针，则指向具体的数据。它们分别被称为&lt;code&gt;动态类型&lt;/code&gt;和&lt;code&gt;动态值&lt;/code&gt;。而接口值包括&lt;code&gt;动态类型&lt;/code&gt;和&lt;code&gt;动态值&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>「转」接口的构造过程是怎样的</title><link>https://mafool.com/post/fdfa26ac37eac9ba18492780a04e9d06/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/fdfa26ac37eac9ba18492780a04e9d06/</guid><description>&lt;p&gt;我们已经看过了 &lt;code&gt;iface&lt;/code&gt; 和 &lt;code&gt;eface&lt;/code&gt; 的源码，知道 &lt;code&gt;iface&lt;/code&gt; 最重要的是 &lt;code&gt;itab&lt;/code&gt; 和 &lt;code&gt;_type&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;为了研究清楚接口是如何构造的，接下来我会拿起汇编的武器，还原背后的真相。&lt;/p&gt;
+&lt;p&gt;来看一个示例代码：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;19
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;20
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;21
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;22
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;package&lt;/span&gt; main
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;import&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;&amp;#34;fmt&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; Person &lt;span style="color:#8be9fd;font-style:italic"&gt;interface&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#50fa7b"&gt;growUp&lt;/span&gt;()
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; Student &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; age &lt;span style="color:#8be9fd"&gt;int&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; (p Student) &lt;span style="color:#50fa7b"&gt;growUp&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; p.age &lt;span style="color:#ff79c6"&gt;+=&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;return&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;main&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;var&lt;/span&gt; qcrao = &lt;span style="color:#50fa7b"&gt;Person&lt;/span&gt;(Student{age: &lt;span style="color:#bd93f9"&gt;18&lt;/span&gt;})
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(qcrao)
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;执行命令：&lt;/p&gt;</description></item><item><title>「转」如何用 interface 实现多态</title><link>https://mafool.com/post/fc760d27aa1eeb0f6a4a846e3063dfa1/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/fc760d27aa1eeb0f6a4a846e3063dfa1/</guid><description>&lt;p&gt;&lt;code&gt;Go&lt;/code&gt; 语言并没有设计诸如虚函数、纯虚函数、继承、多重继承等概念，但它通过接口却非常优雅地支持了面向对象的特性。&lt;/p&gt;
+&lt;p&gt;多态是一种运行期的行为，它有以下几个特点：&lt;/p&gt;</description></item><item><title>值接收者和指针接收者的区别</title><link>https://mafool.com/post/084653880902630925658f4774972945/</link><pubDate>Sat, 16 Mar 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/084653880902630925658f4774972945/</guid><description>&lt;h2 id="方法"&gt;方法&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;结构体变量和结构体对象，可以任意调用结构体(值接受者或指针接受者)方法。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;div class="code-block" data-lang="go"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;go&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; demo &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt;{}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;// 值接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; (demo) &lt;span style="color:#50fa7b"&gt;foo&lt;/span&gt;() { fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;FOO&amp;#34;&lt;/span&gt;) }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;// 指针接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; (&lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;demo) &lt;span style="color:#50fa7b"&gt;bar&lt;/span&gt;() { fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;BAR&amp;#34;&lt;/span&gt;) }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;main&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;var&lt;/span&gt; f = demo{} &lt;span style="color:#ff79c6"&gt;//值类型&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; f.&lt;span style="color:#50fa7b"&gt;foo&lt;/span&gt;() &lt;span style="color:#ff79c6"&gt;//值接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; f.&lt;span style="color:#50fa7b"&gt;bar&lt;/span&gt;() &lt;span style="color:#ff79c6"&gt;//指针接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;var&lt;/span&gt; b = &lt;span style="color:#8be9fd;font-style:italic"&gt;new&lt;/span&gt;(demo) &lt;span style="color:#ff79c6"&gt;//指针类型&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; b.&lt;span style="color:#50fa7b"&gt;foo&lt;/span&gt;() &lt;span style="color:#ff79c6"&gt;//值接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; b.&lt;span style="color:#50fa7b"&gt;bar&lt;/span&gt;() &lt;span style="color:#ff79c6"&gt;//指针接受&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;在编译过程中，编译器使用了语法糖做了一些调整：&lt;/p&gt;</description></item><item><title>编译器自动检测类型是否实现接口</title><link>https://mafool.com/post/91676ebcf156abeba4a803fe6fbd1e82/</link><pubDate>Mon, 31 Dec 2018 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/91676ebcf156abeba4a803fe6fbd1e82/</guid><description>&lt;p&gt;经常看到一些开源库里会有一些类似下面这种奇怪的用法：&lt;/p&gt;
+&lt;div class="code-block" data-lang="golang"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;golang&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-golang" data-lang="golang"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;var&lt;/span&gt; _ io.Writer = (&lt;span style="color:#ff79c6"&gt;*&lt;/span&gt;myWriter)(&lt;span style="color:#ff79c6"&gt;nil&lt;/span&gt;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;这时候会有点懵，不知道作者想要干什么，实际上这就是此问题的答案。编译器会由此检查 &lt;code&gt;*myWriter&lt;/code&gt; 类型是否实现了 &lt;code&gt;io.Writer&lt;/code&gt; 接口。&lt;/p&gt;</description></item><item><title>接口转换的原理</title><link>https://mafool.com/post/badd90ddc2a45770e7a401f3dc2b2791/</link><pubDate>Mon, 31 Dec 2018 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/badd90ddc2a45770e7a401f3dc2b2791/</guid><description>&lt;p&gt;通过前面提到的 &lt;code&gt;iface&lt;/code&gt; 的源码可以看到，实际上它包含接口的类型 &lt;code&gt;interfacetype&lt;/code&gt; 和 实体类型的类型 &lt;code&gt;_type&lt;/code&gt;，这两者都是 &lt;code&gt;iface&lt;/code&gt; 的字段 &lt;code&gt;itab&lt;/code&gt; 的成员。也就是说生成一个 &lt;code&gt;itab&lt;/code&gt; 同时需要接口的类型和实体的类型。&lt;/p&gt;</description></item><item><title>类型转换和断言的区别</title><link>https://mafool.com/post/da04e883356b3b9d80214b61fa023ef4/</link><pubDate>Mon, 31 Dec 2018 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/da04e883356b3b9d80214b61fa023ef4/</guid><description>&lt;ul&gt;
+&lt;li&gt;Go 语言中不允许隐式类型转换，也就是说 &lt;code&gt;=&lt;/code&gt; 两边，不允许出现类型不相同的变量。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;类型转换&lt;/code&gt;、&lt;code&gt;类型断言&lt;/code&gt;本质都是把一个类型转换成另外一个类型。不同之处在于，类型断言是对接口变量进行的操作。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id="类型转换"&gt;类型转换&lt;/h1&gt;
+&lt;p&gt;对于&lt;code&gt;类型转换&lt;/code&gt;而言，转换前后的两个类型要相互兼容才行。类型转换的语法为：&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 1.4 函数、方法和接口</title><link>https://mafool.com/post/1525892dc766b80b246541b3c5213241/</link><pubDate>Mon, 26 Feb 2018 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/1525892dc766b80b246541b3c5213241/</guid><description>&lt;h1 id="14-函数方法和接口"&gt;1.4 函数、方法和接口&lt;/h1&gt;
+&lt;p&gt;函数对应操作序列，是程序的基本组成元素。Go语言中的函数有具名和匿名之分：具名函数一般对应于包级的函数，是匿名函数的一种特例，当匿名函数引用了外部作用域中的变量时就成了闭包函数，闭包函数是函数式编程语言的核心。方法是绑定到一个具体类型的特殊函数，Go语言中的方法是依托于类型的，必须在编译时静态绑定。接口定义了方法的集合，这些方法依托于运行时的接口对象，因此接口对应的方法是在运行时动态绑定的。Go语言通过隐式接口机制实现了鸭子面向对象模型。&lt;/p&gt;</description></item></channel></rss>

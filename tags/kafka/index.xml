@@ -1,0 +1,41 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kafka on 码夫庄园</title><link>https://mafool.com/tags/kafka/</link><description>Recent content in Kafka on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Mon, 03 Feb 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://mafool.com/tags/kafka/index.xml" rel="self" type="application/rss+xml"/><item><title>Kafka环境部署</title><link>https://mafool.com/post/b4052142af45312169690e6aa4c6b8c0/</link><pubDate>Mon, 03 Feb 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/b4052142af45312169690e6aa4c6b8c0/</guid><description>&lt;h2 id="一-搭建zookeeper"&gt;一. 搭建Zookeeper&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;参考&lt;a href="https://blog.csdn.net/Gusand/article/details/104336646"&gt;Zookeeper安装教程&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="code-block" data-lang="py"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;py&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-py" data-lang="py"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ jps
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#bd93f9"&gt;1699&lt;/span&gt; QuorumPeerMain &lt;span style="color:#6272a4"&gt;# zookeeper进程&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#bd93f9"&gt;1702&lt;/span&gt; Jps&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;br/&gt;
+&lt;h2 id="二-搭建单机kafka"&gt;二. 搭建单机Kafka&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 下载Kafka：&lt;/strong&gt; 参考&lt;a href="http://kafka.apache.org/downloads"&gt;官网下载地址&lt;/a&gt;。&lt;/p&gt;</description></item><item><title>Kafka知识QA</title><link>https://mafool.com/post/kafka-knowledge-qa/</link><pubDate>Wed, 08 May 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/kafka-knowledge-qa/</guid><description>&lt;p&gt;Kafka 的核心是把消息按分区顺序追加进磁盘日志，用多副本换容错、用消费者位点换可重放；代价是放弃分区间的全局顺序，也换不来低延迟的单条投递。&lt;/p&gt;
+&lt;h2 id="-一基本概念"&gt;🧱 一、基本概念&lt;/h2&gt;
+&lt;h3 id="kafka-是什么"&gt;Kafka 是什么&lt;/h3&gt;
+&lt;p&gt;分布式发布订阅消息系统，同时是流处理平台。消息按 topic 分区后顺序写入日志，多副本容错，消费者按位点自行重放。&lt;/p&gt;</description></item></channel></rss>
