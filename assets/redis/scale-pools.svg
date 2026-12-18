@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">
+  <text x="44" y="26" font-size="12" fill="#6b7774">分池先按“丢了要不要紧”切一刀，再按业务线切第二刀</text>
+
+  <rect x="44" y="48" width="380" height="168" rx="10" fill="#ffffff" stroke="#e4eae8"/>
+  <text x="60" y="74" font-size="12" fill="#0f766e">缓存池 · 纯缓存</text>
+  <text x="60" y="94" font-size="10" fill="#8a9591">丢了大不了回源，不做持久化，可整池重建</text>
+  <g font-size="10" fill="#4a5654">
+    <rect x="60" y="108" width="76" height="24" rx="12" fill="#0f766e" opacity=".1"/>
+    <text x="98" y="124" text-anchor="middle">商品详情</text>
+    <rect x="144" y="108" width="76" height="24" rx="12" fill="#0f766e" opacity=".1"/>
+    <text x="182" y="124" text-anchor="middle">页面片段</text>
+    <rect x="228" y="108" width="66" height="24" rx="12" fill="#0f766e" opacity=".1"/>
+    <text x="261" y="124" text-anchor="middle">列表页</text>
+    <rect x="302" y="108" width="66" height="24" rx="12" fill="#0f766e" opacity=".1"/>
+    <text x="335" y="124" text-anchor="middle">热搜词</text>
+    <rect x="60" y="142" width="86" height="24" rx="12" fill="#0f766e" opacity=".1"/>
+    <text x="103" y="158" text-anchor="middle">商品计数</text>
+    <rect x="154" y="142" width="76" height="24" rx="12" fill="#0f766e" opacity=".1"/>
+    <text x="192" y="158" text-anchor="middle">推荐结果</text>
+  </g>
+  <text x="60" y="196" font-size="10" fill="#8a9591">内存吃紧可淘汰，命中率跌了也只是慢一点</text>
+
+  <rect x="436" y="48" width="380" height="168" rx="10" fill="#ffffff" stroke="#e4eae8"/>
+  <text x="452" y="74" font-size="12" fill="#b45309">状态池 · 有状态</text>
+  <text x="452" y="94" font-size="10" fill="#8a9591">丢了要人工核对，必须能恢复</text>
+  <g font-size="10" fill="#4a5654">
+    <rect x="452" y="108" width="50" height="24" rx="12" fill="#b45309" opacity=".12"/>
+    <text x="477" y="124" text-anchor="middle">会话</text>
+    <rect x="510" y="108" width="58" height="24" rx="12" fill="#b45309" opacity=".12"/>
+    <text x="539" y="124" text-anchor="middle">验证码</text>
+    <rect x="576" y="108" width="46" height="24" rx="12" fill="#b45309" opacity=".12"/>
+    <text x="599" y="124" text-anchor="middle">库存</text>
+    <rect x="630" y="108" width="58" height="24" rx="12" fill="#b45309" opacity=".12"/>
+    <text x="659" y="124" text-anchor="middle">计数器</text>
+    <rect x="696" y="108" width="70" height="24" rx="12" fill="#b45309" opacity=".12"/>
+    <text x="731" y="124" text-anchor="middle">分布式锁</text>
+    <rect x="452" y="142" width="70" height="24" rx="12" fill="#b45309" opacity=".12"/>
+    <text x="487" y="158" text-anchor="middle">订单排队</text>
+    <rect x="530" y="142" width="80" height="24" rx="12" fill="#b45309" opacity=".12"/>
+    <text x="570" y="158" text-anchor="middle">幂等标记</text>
+  </g>
+  <text x="452" y="196" font-size="10" fill="#8a9591">不能靠淘汰顶上，内存打满就是事故</text>
+
+  <g font-size="10" fill="#4a5654">
+    <rect x="44" y="234" width="120" height="30" rx="8" fill="#fbfbf9" stroke="#e4eae8"/>
+    <text x="104" y="253" text-anchor="middle">核心交易池</text>
+    <rect x="176" y="234" width="120" height="30" rx="8" fill="#fbfbf9" stroke="#e4eae8"/>
+    <text x="236" y="253" text-anchor="middle">运营后台池</text>
+    <rect x="308" y="234" width="120" height="30" rx="8" fill="#fbfbf9" stroke="#e4eae8"/>
+    <text x="368" y="253" text-anchor="middle">压测独立池</text>
+    <text x="444" y="253" font-size="10" fill="#8a9591">按重要性再切第二刀：一次大 key 扫描或一波热点流量，只影响一个池</text>
+  </g>
+</svg>

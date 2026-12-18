@@ -1,0 +1,165 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Nginx on 码夫庄园</title><link>https://mafool.com/tags/nginx/</link><description>Recent content in Nginx on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Mon, 30 Mar 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://mafool.com/tags/nginx/index.xml" rel="self" type="application/rss+xml"/><item><title>Nginx实现301重定向</title><link>https://mafool.com/post/a8bd1d38664ec74559040e723bb4b22d/</link><pubDate>Mon, 30 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/a8bd1d38664ec74559040e723bb4b22d/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;p&gt;在企业网站运维的过程中，如果遇到以下等情况，网站就需要做URL重定向了：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;网站有&lt;code&gt;www.ABC.com&lt;/code&gt;和&lt;code&gt;ABC.com&lt;/code&gt;域名，为了SEO优化，需要将&lt;code&gt;ABC.com&lt;/code&gt;域名统一到&lt;code&gt;www.ABC.com&lt;/code&gt;，咋整？&lt;/li&gt;
+&lt;li&gt;公司花钱买了个精简域名，怎么把老域名解析到新域名，让老域名继续沿用呢？&lt;/li&gt;
+&lt;li&gt;公司产品有Web端和移动端两种，如何根据用户设备类型自动跳转Web站点和移动站点呢？&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;常用的重定向方式有：&lt;code&gt;301 redirect&lt;/code&gt;、&lt;code&gt;302 redirect与meta fresh&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Nginx面试自测系列3</title><link>https://mafool.com/post/468e03bfa52ab3de370967518e9872de/</link><pubDate>Wed, 08 May 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/468e03bfa52ab3de370967518e9872de/</guid><description>&lt;h2 id="nginx有哪些功能"&gt;Nginx有哪些功能&lt;/h2&gt;
+&lt;p&gt;http代理和反向代理、负载均衡、web缓存。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;1、负载均衡主要有&lt;code&gt;轮询&lt;/code&gt;、&lt;code&gt;加权轮询&lt;/code&gt;和&lt;code&gt;IP Hash&lt;/code&gt;三种策略，扩展策略主要是通过第三方模块来实现，有url_hash fair等。&lt;/li&gt;
+&lt;li&gt;2、web缓存主要由proxy_cache和fastcgi_cache相关指令集构成。再由ngx_cache_purge模块已经完全实现了缓存技术。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="nginx的配置有哪些模块"&gt;Nginx的配置有哪些模块&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;全局参数、events、http这三大块组成。http包含一个或多个&lt;code&gt;server&lt;/code&gt;，每个server下又可以包含多个&lt;code&gt;loation&lt;/code&gt;。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Nginx自测 - 课后练习题</title><link>https://mafool.com/post/cff3a28120d38f52adf64e8816da4853/</link><pubDate>Wed, 08 May 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/cff3a28120d38f52adf64e8816da4853/</guid><description>&lt;h2 id="1什么是nginx"&gt;1、什么是Nginx?&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;Nginx是一款开源的、高性能的&lt;code&gt;HTTP服务器&lt;/code&gt;、&lt;code&gt;反向代理服务器&lt;/code&gt;和&lt;code&gt;邮件代理服务器&lt;/code&gt;,具有&lt;code&gt;负载均衡器&lt;/code&gt;和&lt;code&gt;HTTP缓存&lt;/code&gt;的能力。&lt;br&gt;
+Nginx使用&lt;code&gt;Epoll&lt;/code&gt;作为&lt;code&gt;IO多路复用机制&lt;/code&gt;，它是一种异步、非阻塞的事件驱动机制，很好的解决了C10K问题。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Nginx笔记 - URL重写</title><link>https://mafool.com/post/93e4b03d53c88a57384fd20821710be5/</link><pubDate>Sun, 13 Jan 2019 14:34:59 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/93e4b03d53c88a57384fd20821710be5/</guid><description>&lt;h2 id="url重写"&gt;URL重写&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;URL重写是指将一个URL请求重新写成网站可以处理的另一个URL的过程&lt;/strong&gt;。如将&lt;code&gt;http://www.demo.com/product?id=1&lt;/code&gt;重写成&lt;code&gt;http://www.demo.com/product/1&lt;/code&gt;的样式，以便SEO更好的收录。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="1-指令语法"&gt;1. 指令语法&lt;/h2&gt;
+&lt;div class="code-block" data-lang="conf"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;conf&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;server {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; rewrite 规则 定向路径 重写类型;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;规则&lt;/strong&gt; ：可以使用正则或者字符串来表示相匹配的地址。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;定向路径&lt;/strong&gt; ：表示匹配到规则后要定向的路径，如果规则里有正则，则可以使用$index来表示正则里的捕获分组&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;重写类型&lt;/strong&gt; ：
+&lt;ul&gt;
+&lt;li&gt;last：停止处理当前的rewrite指令集，而后通过重写后的规则重新发起请求，浏览器地址栏URL地址不变。&lt;/li&gt;
+&lt;li&gt;break：停止处理当前上下文中的其他重写模块指令 (直接生效并停止后续的匹配location)。&lt;/li&gt;
+&lt;li&gt;redirect：如果替换字符串不以“ http://”，“ https://”或“ $scheme” 开头，返回带有302代码的临时重定向，浏览器地址会显示跳转后的URL地址。&lt;/li&gt;
+&lt;li&gt;permanent：返回301代码的永久重定向，浏览器地址栏会显示跳转后的URL地址。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;示例：&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Nginx笔记 - 反向代理</title><link>https://mafool.com/post/6fe9f95f32d2930154b139d9f0c7ada0/</link><pubDate>Sun, 13 Jan 2019 14:34:59 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/6fe9f95f32d2930154b139d9f0c7ada0/</guid><description>&lt;h2 id="一-正向代理"&gt;一. 正向代理&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;正向代理是一种&lt;code&gt;客户端代理&lt;/code&gt;，即代理完成&lt;code&gt;客户端请求的工作&lt;/code&gt;，如使用V P N科学上网，访问Google，就是正向代理，&lt;em&gt;正向代理不是本文的重点。&lt;/em&gt;&lt;br&gt;
+&lt;img src="https://img-blog.csdnimg.cn/202001150155069.png" alt="在这里插入图片描述" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Nginx笔记 - 基础配置</title><link>https://mafool.com/post/22356bd65a4f59c5fbdd806eb9a24da6/</link><pubDate>Sun, 13 Jan 2019 14:34:59 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/22356bd65a4f59c5fbdd806eb9a24da6/</guid><description>&lt;h2 id="一-基本模块"&gt;一. 基本模块&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;全局块：&lt;/code&gt;&lt;/strong&gt; 配置影响nginx全局的指令。一般有运行nginx服务器的用户组，nginx进程pid存放路径，日志存放路径，配置文件引入，允许生成worker process数等。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;events块：&lt;/code&gt;&lt;/strong&gt; 配置影响nginx服务器或与用户的网络连接。有每个进程的最大连接数，选取哪种事件驱动模型处理连接请求，是否允许同时接受多个网路连接，开启多个网络连接序列化等。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;http块：&lt;/code&gt;&lt;/strong&gt; 可以嵌套多个server，配置代理，缓存，日志定义等绝大多数功能和第三方模块的配置。如文件引入，mime-type定义，日志自定义，是否使用sendfile传输文件，连接超时时间，单连接请求数等。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;server块：&lt;/code&gt;&lt;/strong&gt; 配置虚拟主机的相关参数，一个http中可以有多个server。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;location块：&lt;/code&gt;&lt;/strong&gt; 配置请求的路由，以及各种页面的处理情况。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="nginx"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;nginx&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;19
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;20
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;21
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;22
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;23
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;24
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;25
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;26
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;27
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;28
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;29
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-nginx" data-lang="nginx"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;#全局块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;worker_processes&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;error_log&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;log/error.log&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;debug&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;#events块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;events&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;worker_connections&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;1024&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;#http块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#ff79c6"&gt;http&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;include&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;mime.types&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;default_type&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;application/octet-stream&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;sendfile&lt;/span&gt; on;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;keepalive_timeout&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;65&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;#server块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;server&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;listen&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;8080&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;server_name&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;localhost&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#6272a4"&gt;#location块
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;location&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;/&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;root&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;/data/www/demo&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;index&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;index.html&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;error_page&lt;/span&gt; &lt;span style="color:#bd93f9"&gt;404&lt;/span&gt; &lt;span style="color:#f1fa8c"&gt;/error.html&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="二-服务配置"&gt;二. 服务配置&lt;/h2&gt;
+&lt;h3 id="1-配置监听"&gt;1. 配置监听&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;监听IP地址&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Nginx笔记 - 数据压缩</title><link>https://mafool.com/post/7757bb5a12e09bbf2b0928d6715fddb7/</link><pubDate>Sun, 13 Jan 2019 14:34:59 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/7757bb5a12e09bbf2b0928d6715fddb7/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;p&gt;gzip是nginx服务器的ngx_http_gzip_module模块提供的在线实时数据压缩功能。通过开启gzip功能，可对服务器响应的数据进行压缩处理，变成体积更小的二进制文件。在高PV的网站应用中，可以节省海量的带宽。&lt;/p&gt;</description></item></channel></rss>

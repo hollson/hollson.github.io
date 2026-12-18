@@ -1,0 +1,7 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Docker on 码夫庄园</title><link>https://mafool.com/post/%E4%BA%91%E5%8E%9F%E7%94%9F/docker/</link><description>Recent content in Docker on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Sun, 08 Sep 2019 00:00:00 +0000</lastBuildDate><atom:link href="https://mafool.com/post/%E4%BA%91%E5%8E%9F%E7%94%9F/docker/index.xml" rel="self" type="application/rss+xml"/><item><title>Docker搭建Harbor私有仓库</title><link>https://mafool.com/post/188044bf7879154ea41216cafc70cfec/</link><pubDate>Sun, 08 Sep 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/188044bf7879154ea41216cafc70cfec/</guid><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Harbor是由&lt;a href="https://goharbor.io/"&gt;&lt;strong&gt;VMware&lt;/strong&gt;&lt;/a&gt;公司开源的企业级的&lt;code&gt;Docker Registry&lt;/code&gt;管理项目，它包括权限管理(RBAC)、LDAP、日志审核、管理界面、镜像复制等功能。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;br/&gt;
+&lt;h2 id="安装harbor"&gt;安装Harbor&lt;/h2&gt;
+&lt;p&gt;Harbor提供了&lt;code&gt;离线安装&lt;/code&gt;和&lt;code&gt;在线安装&lt;/code&gt;(推荐)两种方式，具体安装过程可参考&lt;a href="https://github.com/goharbor/harbor/blob/master/docs/installation_guide.md"&gt;&lt;strong&gt;官方安装向导&lt;/strong&gt;&lt;/a&gt;。&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="268" viewBox="0 0 860 268" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">
+  <text x="44" y="34" font-size="13" fill="#6b7774">score 越高越靠前，写入后立即重排</text>
+  <g>
+    <circle cx="56" cy="76" r="9" fill="#0f766e" opacity=".9"/>
+    <text x="74" y="81" font-size="13" fill="#33393d">alice</text>
+    <rect x="126" y="62" width="392" height="28" rx="6" fill="#0f766e"/>
+    <text x="530" y="81" font-size="13" fill="#33393d">9800</text>
+  </g>
+  <g>
+    <circle cx="56" cy="120" r="9" fill="#0f766e" opacity=".66"/>
+    <text x="74" y="125" font-size="13" fill="#33393d">bob</text>
+    <rect x="126" y="106" width="344" height="28" rx="6" fill="#0f766e" opacity=".66"/>
+    <text x="482" y="125" font-size="13" fill="#33393d">8600</text>
+  </g>
+  <g>
+    <circle cx="56" cy="164" r="9" fill="#0f766e" opacity=".42"/>
+    <text x="74" y="169" font-size="13" fill="#33393d">carol</text>
+    <rect x="126" y="150" width="288" height="28" rx="6" fill="#0f766e" opacity=".42"/>
+    <text x="426" y="169" font-size="13" fill="#33393d">7200</text>
+  </g>
+  <text x="44" y="218" font-size="12" fill="#6b7774">同分时按成员字典序；ZREVRANGE hot 0 9 即今日 Top10</text>
+
+  <rect x="600" y="48" width="220" height="184" rx="10" fill="#fbfbf9" stroke="#e4eae8"/>
+  <text x="616" y="80" font-size="12" fill="#33393d">ZINCRBY hot:1 1 post:88</text>
+  <text x="616" y="100" font-size="11" fill="#6b7774">一次浏览 +1 分</text>
+  <line x1="616" y1="116" x2="804" y2="116" stroke="#e4eae8"/>
+  <text x="616" y="142" font-size="11" fill="#b45309">分数变化后立即重排</text>
+  <text x="616" y="170" font-size="11" fill="#6b7774">取榜：ZREVRANGE 0 9</text>
+  <text x="616" y="198" font-size="11" fill="#6b7774">排序在服务端完成</text>
+</svg>

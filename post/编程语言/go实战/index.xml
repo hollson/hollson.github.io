@@ -1,0 +1,234 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Go实战 on 码夫庄园</title><link>https://mafool.com/post/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/go%E5%AE%9E%E6%88%98/</link><description>Recent content in Go实战 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Tue, 16 Sep 2025 00:00:00 +0000</lastBuildDate><atom:link href="https://mafool.com/post/%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80/go%E5%AE%9E%E6%88%98/index.xml" rel="self" type="application/rss+xml"/><item><title>Golang 文件操作</title><link>https://mafool.com/post/92c469cc3b15e9ad6397132320e48e24/</link><pubDate>Tue, 16 Sep 2025 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/92c469cc3b15e9ad6397132320e48e24/</guid><description>&lt;h1 id="一-操作系统"&gt;一. 操作系统&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Unix中，&lt;code&gt;目录即文件&lt;/code&gt;，包括&lt;code&gt;存在、创建、读取(遍历)、修改、删除&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;1. 系统信息&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="code-block" data-lang="go"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;go&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;19
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;func&lt;/span&gt; &lt;span style="color:#50fa7b"&gt;SysInfo&lt;/span&gt;() {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;//机器信息&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Hostname&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//主机名&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;//用户信息&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getuid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//用户ID&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getgid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//组ID&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Geteuid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//有效用户&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getegid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//有效组&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;//进程信息&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getpid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//当前ID&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getppid&lt;/span&gt;()) &lt;span style="color:#ff79c6"&gt;//当前父ID&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; &lt;span style="color:#ff79c6"&gt;//环境变量&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Getenv&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;GOPATH&amp;#34;&lt;/span&gt;)) &lt;span style="color:#ff79c6"&gt;//获取环境变量的值&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; os.&lt;span style="color:#50fa7b"&gt;Setenv&lt;/span&gt;(&lt;span style="color:#f1fa8c"&gt;&amp;#34;TEST&amp;#34;&lt;/span&gt;, &lt;span style="color:#f1fa8c"&gt;&amp;#34;test&amp;#34;&lt;/span&gt;) &lt;span style="color:#ff79c6"&gt;//设置环境变量的值&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; fmt.&lt;span style="color:#50fa7b"&gt;Println&lt;/span&gt;(strings.&lt;span style="color:#50fa7b"&gt;Join&lt;/span&gt;(os.&lt;span style="color:#50fa7b"&gt;Environ&lt;/span&gt;(), &lt;span style="color:#f1fa8c"&gt;&amp;#34;\r\n&amp;#34;&lt;/span&gt;)) &lt;span style="color:#ff79c6"&gt;//获取所有环境变量&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;2. 目录操作&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Golang 单元测试</title><link>https://mafool.com/post/950ee11ede9f1648a7d64cf401dbfca0/</link><pubDate>Thu, 11 Sep 2025 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/950ee11ede9f1648a7d64cf401dbfca0/</guid><description>&lt;h1 id="一-关于测试"&gt;一. 关于测试&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;测试文件以&lt;code&gt;_test.go&lt;/code&gt;结尾&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;功能测试&lt;/code&gt;的方法名以&lt;code&gt;Test&lt;/code&gt;开头&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;基准测试&lt;/code&gt;的方法名以&lt;code&gt;Benchmark&lt;/code&gt;开头&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;testing&lt;/code&gt;库包含&lt;code&gt;T、B、M&lt;/code&gt;，T是功能测试，B是基准测试、M是主函数&lt;/li&gt;
+&lt;li&gt;基准测试主要包含：覆盖率、CPU分析、内存分析、块分析、并发测试&lt;/li&gt;
+&lt;li&gt;测试命令：&lt;code&gt;go test [-c] [-i] [build flags] [packages] [flags for test binary]&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;br/&gt;
+&lt;h1 id="go-test-常用参数"&gt;go test 常用参数&lt;/h1&gt;
+&lt;pre&gt;&lt;code&gt;-cpu: 设置测试最大 cpu 逻辑数(也就是 GPM 中 P, 最大并行执行的 gorouting 数量, 默认等于 cpu 核数)
+-count: 设置执行测试函数的次数, 默认为 1
+-run: 执行功能测试函数, 支持正则匹配, 可以选择测试函数或者测试文件来仅测试单个函数或者单个文件
+-bench: 执行基准测试函数, 支持正在匹配
+-benchtime: 基准测试最大探索时间上限
+-parallel: 设置同一个被测试代码包中的功能测试函数的最大并发执行数
+-v: 是展示测试过程信息
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h1 id="一-功能测试"&gt;一. 功能测试&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;测试命令：&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.9 灰度发布和 A/B test</title><link>https://mafool.com/post/de1132916558f1e7dd3b497bcb085b74/</link><pubDate>Mon, 26 Apr 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/de1132916558f1e7dd3b497bcb085b74/</guid><description>&lt;h1 id="59-灰度发布和-ab-test"&gt;5.9 灰度发布和 A/B test&lt;/h1&gt;
+&lt;p&gt;中型的互联网公司往往有着以百万计的用户，而大型互联网公司的系统则可能要服务千万级甚至亿级的用户需求。大型系统的请求流入往往是源源不断的，任何风吹草动，都一定会有最终用户感受得到。例如你的系统在上线途中会拒绝一些上游过来的请求，而这时候依赖你的系统没有做任何容错，那么这个错误就会一直向上抛出，直到触达最终用户。形成一次对用户切切实实的伤害。这种伤害可能是在用户的APP上弹出一个让用户摸不着头脑的诡异字符串，用户只要刷新一下页面就可以忘记这件事。但也可能会让正在心急如焚地和几万竞争对手同时抢夺秒杀商品的用户，因为代码上的小问题，丧失掉了先发优势，与自己蹲了几个月的心仪产品失之交臂。对用户的伤害有多大，取决于你的系统对于你的用户来说有多重要。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.8 接口和表驱动开发</title><link>https://mafool.com/post/1cc3b9747f90d62b9eaff78ff58bc0b1/</link><pubDate>Mon, 19 Apr 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/1cc3b9747f90d62b9eaff78ff58bc0b1/</guid><description>&lt;h1 id="58-接口和表驱动开发"&gt;5.8 接口和表驱动开发&lt;/h1&gt;
+&lt;p&gt;在Web项目中经常会遇到外部依赖环境的变化，比如：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;公司的老存储系统年久失修，现在已经没有人维护了，新的系统上线也没有考虑平滑迁移，但最后通牒已下，要求N天之内迁移完毕。&lt;/li&gt;
+&lt;li&gt;平台部门的老用户系统年久失修，现在已经没有人维护了，真是悲伤的故事。新系统上线没有考虑兼容老接口，但最后通牒已下，要求N个月之内迁移完毕。&lt;/li&gt;
+&lt;li&gt;公司的老消息队列人走茶凉，年久失修，新来的技术精英们没有考虑向前兼容，但最后通牒已下，要求半年之内迁移完毕。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;嗯，所以你看到了，我们的外部依赖总是为了自己爽而不断地做升级，且不想做向前兼容，然后来给我们下最后通牒。如果我们的部门工作饱和，领导强势，那么有时候也可以倒逼依赖方来做兼容。但世事不一定如人愿，即使我们的领导强势，读者朋友的领导也还是可能认怂的。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.7 layout 常见大型 Web 项目分层</title><link>https://mafool.com/post/62b5cec4bcf14ea4bfd3dbeceb238361/</link><pubDate>Mon, 12 Apr 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/62b5cec4bcf14ea4bfd3dbeceb238361/</guid><description>&lt;h1 id="57-layout-常见大型-web-项目分层"&gt;5.7 layout 常见大型 Web 项目分层&lt;/h1&gt;
+&lt;p&gt;流行的Web框架大多数是MVC框架，MVC这个概念最早由Trygve Reenskaug在1978年提出，为了能够对GUI类型的应用进行方便扩展，将程序划分为：&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.6 Ratelimit 服务流量限制</title><link>https://mafool.com/post/dca02a517362d602f32d6fd3b14cbf53/</link><pubDate>Mon, 05 Apr 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/dca02a517362d602f32d6fd3b14cbf53/</guid><description>&lt;h1 id="56-ratelimit-服务流量限制"&gt;5.6 Ratelimit 服务流量限制&lt;/h1&gt;
+&lt;p&gt;计算机程序可依据其瓶颈分为磁盘IO瓶颈型，CPU计算瓶颈型，网络带宽瓶颈型，分布式场景下有时候也会外部系统而导致自身瓶颈。&lt;/p&gt;
+&lt;p&gt;Web系统打交道最多的是网络，无论是接收，解析用户请求，访问存储，还是把响应数据返回给用户，都是要走网络的。在没有&lt;code&gt;epoll/kqueue&lt;/code&gt;之类的系统提供的IO多路复用接口之前，多个核心的现代计算机最头痛的是C10k问题，C10k问题会导致计算机没有办法充分利用CPU来处理更多的用户连接，进而没有办法通过优化程序提升CPU利用率来处理更多的请求。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.5 Database 和数据库打交道</title><link>https://mafool.com/post/fc511ee7a9ae859c6c2c8816acf08124/</link><pubDate>Mon, 29 Mar 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/fc511ee7a9ae859c6c2c8816acf08124/</guid><description>&lt;h1 id="55-database-和数据库打交道"&gt;5.5 Database 和数据库打交道&lt;/h1&gt;
+&lt;p&gt;本节将对&lt;code&gt;db/sql&lt;/code&gt;官方标准库作一些简单分析，并介绍一些应用比较广泛的开源ORM和SQL Builder。并从企业级应用开发和公司架构的角度来分析哪种技术栈对于现代的企业级应用更为合适。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.4 validator请求校验</title><link>https://mafool.com/post/4e01bb2a2384bfcee7a5269bb9d0d690/</link><pubDate>Mon, 22 Mar 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/4e01bb2a2384bfcee7a5269bb9d0d690/</guid><description>&lt;h1 id="54-validator请求校验"&gt;5.4 validator请求校验&lt;/h1&gt;
+&lt;p&gt;社区里曾经有人用&lt;em&gt;图 5-10&lt;/em&gt;来嘲笑PHP：&lt;/p&gt;
+&lt;p&gt;&lt;img src="../images/ch6-04-validate.jpg" alt="validate 流程" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;图 5-10 validator流程&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;这其实是一个语言无关的场景，需要进行字段校验的情况有很多，Web系统的Form或JSON提交只是一个典型的例子。我们用Go来写一个类似上图的校验示例。然后研究怎么一步步对其进行改进。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.3 中间件</title><link>https://mafool.com/post/0c3604e7d756ed6bd19eeb4d04afdaa4/</link><pubDate>Mon, 15 Mar 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/0c3604e7d756ed6bd19eeb4d04afdaa4/</guid><description>&lt;h1 id="53-中间件"&gt;5.3 中间件&lt;/h1&gt;
+&lt;p&gt;本章将对现在流行的Web框架中的中间件(middleware)技术原理进行分析，并介绍如何使用中间件技术将业务和非业务代码功能进行解耦。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.2 router 请求路由</title><link>https://mafool.com/post/41d289dab85ec0f3869c55a78560b8e0/</link><pubDate>Mon, 08 Mar 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/41d289dab85ec0f3869c55a78560b8e0/</guid><description>&lt;h1 id="52-router-请求路由"&gt;5.2 router 请求路由&lt;/h1&gt;
+&lt;p&gt;在常见的Web框架中，router是必备的组件。Go语言圈子里router也时常被称为&lt;code&gt;http&lt;/code&gt;的multiplexer。在上一节中我们通过对Burrow代码的简单学习，已经知道如何用&lt;code&gt;http&lt;/code&gt;标准库中内置的mux来完成简单的路由功能了。如果开发Web系统对路径中带参数没什么兴趣的话，用&lt;code&gt;http&lt;/code&gt;标准库中的&lt;code&gt;mux&lt;/code&gt;就可以。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 5.1 Web 开发简介</title><link>https://mafool.com/post/6c8a923f0b1b7eaad3351f7a150816b4/</link><pubDate>Mon, 01 Mar 2021 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/6c8a923f0b1b7eaad3351f7a150816b4/</guid><description>&lt;h1 id="51-web-开发简介"&gt;5.1 Web 开发简介&lt;/h1&gt;
+&lt;p&gt;因为Go的&lt;code&gt;net/http&lt;/code&gt;包提供了基础的路由函数组合与丰富的功能函数。所以在社区里流行一种用Go编写API不需要框架的观点，在我们看来，如果你的项目的路由在个位数、URI固定且不通过URI来传递参数，那么确实使用官方库也就足够。但在复杂场景下，官方的http库还是有些力有不逮。例如下面这样的路由：&lt;/p&gt;</description></item><item><title>Go - Gin框架快速入门</title><link>https://mafool.com/post/94920cdcade35cab1c837d8ac11823c8/</link><pubDate>Wed, 09 Sep 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/94920cdcade35cab1c837d8ac11823c8/</guid><description>&lt;h1 id="一-路由"&gt;一. 路由&lt;/h1&gt;
+&lt;h3 id="单路由"&gt;单路由&lt;/h3&gt;
+&lt;h3 id="分组路由"&gt;分组路由&lt;/h3&gt;
+&lt;h3 id="自定义路由"&gt;自定义路由&lt;/h3&gt;
+&lt;h1 id="二-请求"&gt;二. 请求&lt;/h1&gt;
+&lt;h3 id="query参数"&gt;Query参数&lt;/h3&gt;
+&lt;h3 id="body参数"&gt;Body参数&lt;/h3&gt;
+&lt;h3 id="method"&gt;Method&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;方法&lt;/th&gt;
+&lt;th&gt;安全性&lt;/th&gt;
+&lt;th&gt;说明&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;GET&lt;/td&gt;
+&lt;td&gt;安全、幂等&lt;/td&gt;
+&lt;td&gt;用于获取资源&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;HEAD&lt;/td&gt;
+&lt;td&gt;安全、幂等&lt;/td&gt;
+&lt;td&gt;只返回头部信息&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;POST&lt;/td&gt;
+&lt;td&gt;非安全、非幂等&lt;/td&gt;
+&lt;td&gt;用于创建子资源&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PUT&lt;/td&gt;
+&lt;td&gt;非安全、非幂等&lt;/td&gt;
+&lt;td&gt;用于创建/更新资源；&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;PATCH&lt;/td&gt;
+&lt;td&gt;非安全、非幂等&lt;/td&gt;
+&lt;td&gt;用于部分创建/更新&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DELETE&lt;/td&gt;
+&lt;td&gt;非安全、非幂等&lt;/td&gt;
+&lt;td&gt;删除资源&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OPTIONS&lt;/td&gt;
+&lt;td&gt;安全、幂等&lt;/td&gt;
+&lt;td&gt;用于url验证，验证接口服务是否正常；&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;TRACE&lt;/td&gt;
+&lt;td&gt;安全、幂等&lt;/td&gt;
+&lt;td&gt;回显服务器收到的请求&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="参数绑定"&gt;参数绑定&lt;/h3&gt;
+&lt;h3 id="参数验证"&gt;参数验证&lt;/h3&gt;
+&lt;h3 id="文件上传"&gt;文件上传&lt;/h3&gt;
+&lt;h3 id="多文件上传"&gt;多文件上传&lt;/h3&gt;
+&lt;h3 id="表单上传"&gt;表单上传&lt;/h3&gt;
+&lt;h1 id="三-响应"&gt;三. 响应&lt;/h1&gt;
+&lt;h3 id="多格式渲染"&gt;多格式渲染&lt;/h3&gt;
+&lt;h3 id="重定向"&gt;重定向&lt;/h3&gt;
+&lt;h1 id="四-中间件"&gt;四. 中间件&lt;/h1&gt;
+&lt;h1 id="五-项目"&gt;五. 项目&lt;/h1&gt;
+&lt;h3 id="异步协程"&gt;异步协程&lt;/h3&gt;
+&lt;h3 id="自动加载"&gt;自动加载&lt;/h3&gt;
+&lt;h1 id="参考链接"&gt;参考链接&lt;/h1&gt;
+&lt;blockquote&gt;&lt;p&gt;&lt;a href="https://www.jianshu.com/p/a31e4ee25305"&gt;https://www.jianshu.com/p/a31e4ee25305&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Go高级编程笔记 - 4.8 grpcurl工具</title><link>https://mafool.com/post/97a482c6af3aa1d312ed19dc94b48169/</link><pubDate>Mon, 20 Apr 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/97a482c6af3aa1d312ed19dc94b48169/</guid><description>&lt;h1 id="48-grpcurl工具"&gt;4.8 grpcurl工具&lt;/h1&gt;
+&lt;p&gt;Protobuf本身具有反射功能，可以在运行时获取对象的Proto文件。gRPC同样也提供了一个名为reflection的反射包，用于为gRPC服务提供查询。gRPC官方提供了一个C++实现的grpc_cli工具，可以用于查询gRPC列表或调用gRPC方法。但是C++版本的grpc_cli安装比较复杂，我们推荐用纯Go语言实现的grpcurl工具。本节将简要介绍grpcurl工具的用法。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 4.7 pbgo: 基于Protobuf的框架</title><link>https://mafool.com/post/0abfb7b7b57337530f40cdb4b5ac5e1a/</link><pubDate>Mon, 13 Apr 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/0abfb7b7b57337530f40cdb4b5ac5e1a/</guid><description>&lt;h1 id="47-pbgo-基于protobuf的框架"&gt;4.7 pbgo: 基于Protobuf的框架&lt;/h1&gt;
+&lt;p&gt;pbgo是我们专门针对本节内容设计的较为完整的迷你框架，它基于Protobuf的扩展语法，通过插件自动生成rpc和rest相关代码。在本章第二节我们已经展示过如何定制一个Protobuf代码生成插件，并生成了rpc部分的代码。在本节我们将重点讲述pbgo中和Protobuf扩展语法相关的rest部分的工作原理。&lt;/p&gt;</description></item><item><title>Go - 实现布隆过滤器</title><link>https://mafool.com/post/57f0679068feb14da70951c5e683de55/</link><pubDate>Mon, 13 Apr 2020 00:49:27 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/57f0679068feb14da70951c5e683de55/</guid><description>&lt;h2 id="1-概念"&gt;1. 概念&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;布隆过滤器（Bloom Filter）&lt;/strong&gt; 是由 Howard Bloom在1970年提出的&lt;code&gt;二进制向量数据结构&lt;/code&gt;，它具有很好的&lt;code&gt;空间和时间效率&lt;/code&gt;，被用来&lt;code&gt;检测一个元素是不是集合中的一个成员&lt;/code&gt;，即判定 &lt;strong&gt;&lt;code&gt;“可能已存在和绝对不存在”&lt;/code&gt;&lt;/strong&gt; 两种情况。如果检测结果为是，该元素不一定在集合中；但如果检测结果为否，该元素一定不在集合中,因此Bloom filter&lt;code&gt;具有100%的召回率&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 4.6 gRPC和Protobuf扩展</title><link>https://mafool.com/post/376ed3650b0c612482526211d1787ab3/</link><pubDate>Mon, 06 Apr 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/376ed3650b0c612482526211d1787ab3/</guid><description>&lt;h1 id="46-grpc和protobuf扩展"&gt;4.6 gRPC和Protobuf扩展&lt;/h1&gt;
+&lt;p&gt;目前开源社区已经围绕Protobuf和gRPC开发出众多扩展，形成了庞大的生态。本节我们将简单介绍验证器和REST接口扩展。&lt;/p&gt;</description></item><item><title>Go中的正则表达式</title><link>https://mafool.com/post/1dd8ddcfcad1281429a8073c9975790b/</link><pubDate>Wed, 01 Apr 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/1dd8ddcfcad1281429a8073c9975790b/</guid><description>&lt;h2 id="一-正则规范"&gt;一. 正则规范&lt;/h2&gt;
+&lt;p&gt;&lt;a href="http://docscn.studygolang.com/pkg/regexp/"&gt;&lt;strong&gt;Go正则表达式&lt;/strong&gt;&lt;/a&gt;语法与Perl、Python等语言一样，都采用了&lt;a href="https://github.com/google/re2/wiki/Syntax"&gt;RE2语法规范&lt;/a&gt;。RE2的目标是能够处理来自不受信任用户的正则表达式，而不存在风险。它的特点是&lt;code&gt;匹配时间与输入字符串的长度呈线性关系&lt;/code&gt;。考虑到生产方面，&lt;strong&gt;解析器、编译器和执行引擎通过在可配置的预算内工作来限制内存使用量（耗尽时会优雅地失败），并且通过避免递归来避免堆栈溢出&lt;/strong&gt; 。&lt;br&gt;
+实现Perl，PCRE等引擎提供的所有功能不是Golang的目标，它在某些方面也进行了一些取舍，如Go正则&lt;code&gt;不支持反向引用和环顾断言&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 4.5 gRPC进阶</title><link>https://mafool.com/post/214c4d06946192d7f7d89d76cb23de49/</link><pubDate>Mon, 30 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/214c4d06946192d7f7d89d76cb23de49/</guid><description>&lt;h1 id="45-grpc进阶"&gt;4.5 gRPC进阶&lt;/h1&gt;
+&lt;p&gt;作为一个基础的RPC框架，安全和扩展是经常遇到的问题。本节将简单介绍如何对gRPC进行安全认证。然后介绍通过gRPC的截取器特性，以及如何通过截取器优雅地实现Token认证、调用跟踪以及Panic捕获等特性。最后介绍了gRPC服务如何和其他Web服务共存。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 4.4 gRPC入门</title><link>https://mafool.com/post/acc17a029a344d47e36b238730f9022b/</link><pubDate>Mon, 23 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/acc17a029a344d47e36b238730f9022b/</guid><description>&lt;h1 id="44-grpc入门"&gt;4.4 gRPC入门&lt;/h1&gt;
+&lt;p&gt;gRPC是Google公司基于Protobuf开发的跨语言的开源RPC框架。gRPC基于HTTP/2协议设计，可以基于一个HTTP/2链接提供多个服务，对于移动设备更加友好。本节将讲述gRPC的简单用法。&lt;/p&gt;</description></item><item><title>Go之Logrus日志框架</title><link>https://mafool.com/post/b5d765869ef8c55b6c0ee07cf99e0521/</link><pubDate>Thu, 19 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/b5d765869ef8c55b6c0ee07cf99e0521/</guid><description>&lt;h1 id="logrus介绍"&gt;logrus介绍&lt;/h1&gt;
+&lt;p&gt;golang标准库的日志框架非常简单，仅仅提供了print，panic和fatal三个函数。对于更精细的日志级别、日志文件分割，以及日志分发等方面，并没有提供支持。在golang的世界，流行的日志框架包括logrus、zap、zerolog、seelog等。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 4.3 玩转RPC</title><link>https://mafool.com/post/d7a70ecb8e5d6744f4d94be2b98058a1/</link><pubDate>Mon, 16 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/d7a70ecb8e5d6744f4d94be2b98058a1/</guid><description>&lt;h1 id="43-玩转rpc"&gt;4.3 玩转RPC&lt;/h1&gt;
+&lt;p&gt;在不同的场景中RPC有着不同的需求，因此开源的社区就诞生了各种RPC框架。本节我们将尝试Go内置RPC框架在一些比较特殊场景的用法。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 4.2 Protobuf</title><link>https://mafool.com/post/d559c14a11b31346615e959bf53eccca/</link><pubDate>Mon, 09 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/d559c14a11b31346615e959bf53eccca/</guid><description>&lt;h1 id="42-protobuf"&gt;4.2 Protobuf&lt;/h1&gt;
+&lt;p&gt;Protobuf是Protocol Buffers的简称，它是Google公司开发的一种数据描述语言，并于2008年对外开源。Protobuf刚开源时的定位类似于XML、JSON等数据描述语言，通过附带工具生成代码并实现将结构化数据序列化的功能。但是我们更关注的是Protobuf作为接口规范的描述语言，可以作为设计安全的跨语言PRC接口的基础工具。&lt;/p&gt;</description></item><item><title>Go高级编程笔记 - 4.1 RPC入门</title><link>https://mafool.com/post/e78b6e1978ca4da880e338c04afd562e/</link><pubDate>Mon, 02 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/e78b6e1978ca4da880e338c04afd562e/</guid><description>&lt;h1 id="41-rpc入门"&gt;4.1 RPC入门&lt;/h1&gt;
+&lt;p&gt;RPC是远程过程调用的简称，是分布式系统中不同节点间流行的通信方式。在互联网时代，RPC已经和IPC一样成为一个不可或缺的基础构件。因此Go语言的标准库也提供了一个简单的RPC实现，我们将以此为入口学习RPC的各种用法。&lt;/p&gt;</description></item><item><title>Golang JWT 实现认证授权</title><link>https://mafool.com/post/e2d8e81e2d6e242567f97a9333cb2ecd/</link><pubDate>Thu, 02 Jan 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/e2d8e81e2d6e242567f97a9333cb2ecd/</guid><description>&lt;h1 id="一-jwt是什么"&gt;一. JWT是什么&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="http://www.rfcreader.com/#rfc6749"&gt;JSON Web Token&lt;/a&gt;&lt;/strong&gt;（JWT）是目前最流行的跨域身份验证解决方案。&lt;strong&gt;简单说，OAuth 就是一种授权机制, 数据的所有者告诉系统，同意授权第三方应用进入系统，获取这些数据, 系统从而产生一个短期的进入令(token)，用来代替密码，供第三方应用使用。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Gomock单元测试</title><link>https://mafool.com/post/3fd978cdcee64a355bc7145351890ff7/</link><pubDate>Sat, 13 Apr 2019 00:31:46 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/3fd978cdcee64a355bc7145351890ff7/</guid><description>&lt;h1 id="使用-gomock-进行单元测试"&gt;使用 Gomock 进行单元测试&lt;/h1&gt;
+&lt;p&gt;在实际项目中，需要进行单元测试的时候。却往往发现有一大堆依赖项。这时候就是 &lt;a href="https://github.com/golang/mock"&gt;Gomock&lt;/a&gt; 大显身手的时候了&lt;/p&gt;
+&lt;p&gt;Gomock 是 Go 语言的一个 mock 框架，官方的那种 🤪&lt;/p&gt;
+&lt;h1 id="安装"&gt;&lt;strong&gt;安装&lt;/strong&gt;&lt;/h1&gt;
+&lt;div class="code-block" data-lang="text"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;text&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;div style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;
+&lt;table style="border-spacing:0;padding:0;margin:0;border:0;"&gt;&lt;tr&gt;&lt;td style="vertical-align:top;padding:0;margin:0;border:0;"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1
+&lt;/span&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td style="vertical-align:top;padding:0;margin:0;border:0;;width:100%"&gt;
+&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ go get -u github.com/golang/mock/gomock
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;$ go install github.com/golang/mock/mockgen&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ol&gt;
+&lt;li&gt;第一步：我们将安装 gomock 第三方库和 mock 代码的生成工具 mockgen。而后者可以大大的节省我们的工作量。只需要了解其使用方式就可以&lt;/li&gt;
+&lt;li&gt;第二步：输入 &lt;code&gt;mockgen&lt;/code&gt; 验证代码生成工具是否安装正确。若无法正常响应，请检查 &lt;code&gt;bin&lt;/code&gt; 目录下是否包含该二进制文件&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id="用法"&gt;&lt;strong&gt;用法&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;在 &lt;code&gt;mockgen&lt;/code&gt; 命令中，支持两种生成模式：&lt;/p&gt;</description></item><item><title>Golang TOML 配置文件管理</title><link>https://mafool.com/post/646a377cf9b79f84eb475efad500a6aa/</link><pubDate>Fri, 15 Feb 2019 01:07:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/646a377cf9b79f84eb475efad500a6aa/</guid><description>&lt;h2 id="配置工具的选择"&gt;配置工具的选择&lt;/h2&gt;
+&lt;p&gt;一个项目通常是有很多配置的，比如PHP的php.ini文件、Nginx的server.conf文件，那么Golang的项目又适合使用怎样的配置文件呢？&lt;/p&gt;</description></item></channel></rss>
