@@ -1,0 +1,46 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Go 理论篇 on 码夫庄园</title><link>https://mafool.com/post/languages/go-internals/</link><description>Recent content in Go 理论篇 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://mafool.com/post/languages/go-internals/index.xml" rel="self" type="application/rss+xml"/><item><title>Go 并发与 Channel 常见问题</title><link>https://mafool.com/post/89977a40a4502140c639135dbd431991/</link><pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/89977a40a4502140c639135dbd431991/</guid><category>编程语言</category><category>Go</category><description>&lt;h2 id="channel-机制"&gt;Channel 机制&lt;/h2&gt;&lt;h3 id="什么是-cspgo-为什么用它"&gt;什么是 CSP，Go 为什么用它？&lt;/h3&gt;&lt;p&gt;CSP 是「通过通信共享内存」的并发模型，goroutine 之间只靠 channel 传递数据。相比共享内存加锁，它把同步点收敛到 channel 上，少了一堆散落的锁。&lt;/p&gt;</description></item><item><title>Go 接口与方法常见问题</title><link>https://mafool.com/post/b2d5ad40e142ca377508b5f48566c29c/</link><pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/b2d5ad40e142ca377508b5f48566c29c/</guid><category>编程语言</category><category>Go</category><description>&lt;h2 id="接口内部表示"&gt;接口内部表示&lt;/h2&gt;&lt;h3 id="iface-和-eface-有什么区别"&gt;iface 和 eface 有什么区别？&lt;/h3&gt;&lt;p&gt;&lt;code&gt;iface&lt;/code&gt; 带方法集，是 &lt;code&gt;itab&lt;/code&gt; 指针 + 数据指针，对应有方法的接口；&lt;code&gt;eface&lt;/code&gt; 只有 &lt;code&gt;_type&lt;/code&gt; + 数据指针，对应 &lt;code&gt;interface{}&lt;/code&gt;。断言时前者走 &lt;code&gt;itab&lt;/code&gt; 里的函数表，后者要比较具体类型。&lt;/p&gt;</description></item><item><title>Go 语言基础常见问题</title><link>https://mafool.com/post/41c184242f52cee1da7978648b4f5d93/</link><pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/41c184242f52cee1da7978648b4f5d93/</guid><category>编程语言</category><category>Go</category><description>&lt;h2 id="数据结构"&gt;数据结构&lt;/h2&gt;&lt;h3 id="new-和-make-有什么区别"&gt;new 和 make 有什么区别？&lt;/h3&gt;&lt;p&gt;&lt;code&gt;new(T)&lt;/code&gt; 返回 &lt;code&gt;*T&lt;/code&gt;，指向零值，什么类型都能用；&lt;code&gt;make&lt;/code&gt; 只用于 slice、map、channel，返回的是初始化好的值本身。&lt;/p&gt;</description></item><item><title>Go 运行时 1-内存分配与逃逸</title><link>https://mafool.com/post/0089e403953dcdb3df8b6b0a57d29714/</link><pubDate>Tue, 14 Apr 2020 16:53:27 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/0089e403953dcdb3df8b6b0a57d29714/</guid><category>编程语言</category><category>Go</category><category>内存</category><description>&lt;h2 id="一-前言"&gt;一. 前言&lt;/h2&gt;&lt;p&gt;Go语言内置运行时（就是runtime），抛弃了传统的内存分配方式，改为自主管理。这样可以自主地实现更好的内存使用模式，比如内存池、预分配等等。这样，不会每次内存分配都需要进行系统调用。&lt;/p&gt;</description></item><item><title>Go 运行时 2-map 的实现</title><link>https://mafool.com/post/5e1de37a5981bd7b16c6b64372934ccf/</link><pubDate>Mon, 30 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/5e1de37a5981bd7b16c6b64372934ccf/</guid><category>编程语言</category><category>Go</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;&lt;code&gt;Hash table&lt;/code&gt; 是计算机数据结构中一个最重要的设计。大部分&lt;code&gt;hash table&lt;/code&gt;都实现了快速查找、添加、删除的功能，Go 语言内置的 map 实现了上述所有功能。&lt;/p&gt;
+&lt;p&gt;map的任务是设计一种数据结构用来维护一个集合的数据，并且可以同时对集合进行增删查改的操作。最主要的数据结构有两种：&lt;code&gt;哈希查找表（Hash table）&lt;/code&gt;、&lt;code&gt;搜索树（Search tree）&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Go 运行时 3-slice 的实现</title><link>https://mafool.com/post/f54c0b562b8f9f2930e1121fca816781/</link><pubDate>Mon, 30 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/f54c0b562b8f9f2930e1121fca816781/</guid><category>编程语言</category><category>Go</category><description>&lt;h2 id="源码"&gt;源码&lt;/h2&gt;&lt;div class="code-block" data-lang="js"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;js&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-js" data-lang="js"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1&lt;/span&gt;&lt;span&gt;open &lt;span style="color:#ff79c6"&gt;-&lt;/span&gt;a goland $GOROOT&lt;span style="color:#ff79c6"&gt;/&lt;/span&gt;src&lt;span style="color:#ff79c6"&gt;/&lt;/span&gt;runtime&lt;span style="color:#ff79c6"&gt;/&lt;/span&gt;slice.go&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="源码简读"&gt;源码简读&lt;/h2&gt;&lt;h3 id="原型"&gt;原型&lt;/h3&gt;&lt;div class="code-block" data-lang="go"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;go&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-go" data-lang="go"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1&lt;/span&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;type&lt;/span&gt; slice &lt;span style="color:#8be9fd;font-style:italic"&gt;struct&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2&lt;/span&gt;&lt;span&gt; array unsafe.Pointer
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3&lt;/span&gt;&lt;span&gt; len &lt;span style="color:#8be9fd"&gt;int&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4&lt;/span&gt;&lt;span&gt; cap &lt;span style="color:#8be9fd"&gt;int&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;5&lt;/span&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h3 id="make操作"&gt;make操作&lt;/h3&gt;&lt;p&gt;经常被问到new和make读区别，来看一看到底干来啥&lt;/p&gt;</description></item></channel></rss>

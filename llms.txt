@@ -1,0 +1,27 @@
+# 码夫庄园 · mafool.com
+
+> 一个写云原生、Redis、K8s、Go 与前端工具链的中文技术博客，同时维护开源 Hugo 主题 Dooz。
+> 文章原创，代码与配置都可直接复用；主题细节见仓库。
+
+## 站点
+
+- [首页](https://mafool.com/)：最新文章与分类入口
+- [关于](https://mafool.com/about/)：作者与站点说明
+- [文章列表](https://mafool.com/post/)：全部文章
+- [RSS](https://mafool.com/index.xml)：订阅源
+- [站点地图](https://mafool.com/sitemap.xml)
+
+## 开源项目
+
+- [hugo-theme-dooz](https://github.com/hollson/hugo-theme-dooz)：Hugo 博客主题，八套配色预设、主题切换器、内置搜索与多语言
+- [主题使用文档](https://mafool.com/post/how-to-use-hugo-theme-dooz/)：安装、配置、配色与排版切换
+
+## 主题内容方向
+
+- 中间件与云原生：Redis 主从/哨兵/集群、Kafka、RocketMQ、Kubernetes
+- 开发语言与工程实践：Go、Python、Shell、CI/CD
+- 前端与工具链：Web GIS、Hugo 主题开发、静态站点部署
+
+## 引用约定
+
+引用文章请保留原文链接；翻译或改编请注明来源 mafool.com。

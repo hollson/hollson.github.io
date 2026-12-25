@@ -1,0 +1,10 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Etcd on 码夫庄园</title><link>https://mafool.com/post/architecture/etcd/</link><description>Recent content in Etcd on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Fri, 13 Mar 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://mafool.com/post/architecture/etcd/index.xml" rel="self" type="application/rss+xml"/><item><title>Etcd - 搭建伪集群</title><link>https://mafool.com/post/0ceabe1012f273765424beed53f5731b/</link><pubDate>Fri, 13 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/0ceabe1012f273765424beed53f5731b/</guid><category>架构理论</category><category>分布式</category><description>&lt;h2 id="一-etcd简介"&gt;一. ETCD简介&lt;/h2&gt;&lt;p&gt;&lt;a href="https://etcd.io"&gt;&lt;strong&gt;Etcd&lt;/strong&gt;&lt;/a&gt;是CoreOS团队于2013年6月发起的开源项目，它的目标是构建一个高可用的&lt;code&gt;分布式键值(key-value)数据库&lt;/code&gt;。etcd内部采用&lt;code&gt;raft协议&lt;/code&gt;作为一致性算法，etcd基于&lt;a href="https://github.com/coreos/etcd/"&gt;Go语言实现&lt;/a&gt;。详细可查看&lt;a href="https://etcd.io/docs/v3.4.0/"&gt;ETCD官方文档&lt;/a&gt;。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;A distributed, reliable key-value store for the most critical data of a distributed system&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;strong&gt;ETCD的特点：&lt;/strong&gt; &lt;code&gt;交互简单&lt;/code&gt;、&lt;code&gt;键值存储&lt;/code&gt;、&lt;code&gt;数据监控&lt;/code&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;支持SSL客户端证书认证&lt;/li&gt;
+&lt;li&gt;每秒1000秒的基准写入速度&lt;/li&gt;
+&lt;li&gt;支持TTL密钥过期功能&lt;/li&gt;
+&lt;li&gt;采用Raft算法实现分布式一致性；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="二-单机安装"&gt;二. 单机安装&lt;/h2&gt;&lt;h3 id="linux安装etcd"&gt;Linux安装Etcd&lt;/h3&gt;&lt;p&gt;&lt;em&gt;&lt;strong&gt;Github官方链接：&lt;/strong&gt;&lt;/em&gt; &lt;a href="https://github.com/etcd-io/etcd/releases"&gt;https://github.com/etcd-io/etcd/releases&lt;/a&gt;&lt;/p&gt;</description></item></channel></rss>

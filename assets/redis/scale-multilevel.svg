@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="288" viewBox="0 0 860 288" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif">
+  <text x="44" y="26" font-size="12" fill="#6b7774">同一个请求，越靠前命中越便宜；层数不是关键，职责是否清楚才是</text>
+
+  <rect x="44" y="52" width="64" height="36" rx="6" fill="#ffffff" stroke="#c9d2cf"/>
+  <text x="76" y="75" font-size="11" fill="#33393d" text-anchor="middle">请求</text>
+
+  <rect x="128" y="52" width="150" height="36" rx="6" fill="#fbfbf9" stroke="#e4eae8"/>
+  <text x="203" y="70" font-size="11" fill="#0f766e" text-anchor="middle">本地缓存</text>
+  <text x="203" y="82" font-size="9" fill="#8a9591" text-anchor="middle">挡最热的一小撮</text>
+
+  <rect x="298" y="52" width="96" height="36" rx="6" fill="#0f766e"/>
+  <text x="346" y="75" font-size="11" fill="#ffffff" text-anchor="middle">分片 1</text>
+  <rect x="404" y="52" width="96" height="36" rx="6" fill="#0f766e"/>
+  <text x="452" y="75" font-size="11" fill="#ffffff" text-anchor="middle">分片 2</text>
+  <rect x="510" y="52" width="96" height="36" rx="6" fill="#0f766e"/>
+  <text x="558" y="75" font-size="11" fill="#ffffff" text-anchor="middle">分片 3</text>
+
+  <rect x="646" y="52" width="170" height="36" rx="6" fill="#ffffff" stroke="#c9d2cf"/>
+  <text x="731" y="70" font-size="11" fill="#33393d" text-anchor="middle">存储与数据库</text>
+  <text x="731" y="82" font-size="9" fill="#8a9591" text-anchor="middle">只承接回源</text>
+
+  <g stroke="#c9d2cf" stroke-width="1.4">
+    <line x1="108" y1="70" x2="124" y2="70"/>
+    <line x1="278" y1="70" x2="294" y2="70"/>
+    <line x1="606" y1="70" x2="642" y2="70"/>
+  </g>
+
+  <line x1="44" y1="118" x2="816" y2="118" stroke="#e4eae8"/>
+  <text x="44" y="140" font-size="10" fill="#b45309">未命中时逐层回填：存储 → Redis（带 TTL）→ 进程内（只放最热的那一小撮）</text>
+
+  <text x="44" y="196" font-size="11" fill="#4a5654">本地缓存解决的是“同一个热 key 被打一百万次”，它省掉的是网络往返，不是内存。</text>
+  <text x="44" y="220" font-size="11" fill="#4a5654">分片解决的是“一台机器装不下”，它不解决单 key 热点——单个 key 再大也只落在一个分片上。</text>
+  <text x="44" y="244" font-size="11" fill="#4a5654">存储层的水位，是判断上面两层有没有干活的最直接指标。</text>
+  <text x="44" y="272" font-size="10" fill="#8a9591">热 key 的三种解法：进程内缓存、key 分桶、副本读；加机器对单 key 无效。</text>
+</svg>

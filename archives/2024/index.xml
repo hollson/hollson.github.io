@@ -1,0 +1,93 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>2024 on 码夫庄园</title><link>https://mafool.com/archives/2024/</link><description>Recent content in 2024 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Mon, 02 Sep 2024 09:00:00 +0800</lastBuildDate><atom:link href="https://mafool.com/archives/2024/index.xml" rel="self" type="application/rss+xml"/><item><title>K8s 入门（一）核心概念与本地集群 — 从一个 Pod 到一套集群的最小闭环</title><link>https://mafool.com/post/kubernetes-core-concepts/</link><pubDate>Mon, 02 Sep 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/kubernetes-core-concepts/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;Kubernetes 是容器编排平台，机制可以概括成一句话：一个声明式 API 加一组控制器。你把期望状态写进 YAML 交给它，控制器持续比对实际状态，差多少就补多少。&lt;/p&gt;</description></item><item><title>K8s 入门（二）工作负载与调度 — 控制器选型、健康检查、资源配额与节点亲和</title><link>https://mafool.com/post/kubernetes-workloads-scheduling/</link><pubDate>Mon, 09 Sep 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/kubernetes-workloads-scheduling/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;工作负载这一层只回答两个问题：用哪种控制器管副本，Pod 落到哪个节点。前者决定升级与扩缩的行为，后者决定稳定性和成本。&lt;/p&gt;
+&lt;div class="code-block" data-lang="mermaid"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;mermaid&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;flowchart LR
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; D[Deployment] --&amp;gt; RS[ReplicaSet]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; RS --&amp;gt; P1[Pod]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; RS --&amp;gt; P2[Pod]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; S[StatefulSet] --&amp;gt; P3[&amp;#34;Pod-0 固定身份&amp;#34;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; S --&amp;gt; P4[&amp;#34;Pod-1 固定身份&amp;#34;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; DS[DaemonSet] --&amp;gt; P5[每节点一个 Pod]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; J[Job] --&amp;gt; P6[跑完即结束]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;控制器不同，Pod 的身份、启动顺序和结束方式就不同，选错会在升级或扩容时才暴露。&lt;/p&gt;</description></item><item><title>K8s 入门（三）网络与服务暴露 — Service、DNS、七层入口与网络策略</title><link>https://mafool.com/post/kubernetes-networking/</link><pubDate>Mon, 16 Sep 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/kubernetes-networking/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;Pod 的 IP 随重建而变，直接访问 Pod IP 等于把地址写死在一个随时会消失的东西上。Service 给一组 Pod 一个固定虚拟 IP，七层入口再把集群外的流量引到 Service 上。&lt;/p&gt;</description></item><item><title>K8s 入门（四）可观测与排障 — 从现象直接跳到命令的定位路径</title><link>https://mafool.com/post/kubernetes-observability-troubleshooting/</link><pubDate>Mon, 23 Sep 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/kubernetes-observability-troubleshooting/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;Kubernetes 的排障不是猜，而是分层定位：先判断对象有没有被调度，再看容器有没有起来，最后才看应用自己的逻辑。每一层都有对应的信号，跳层看只会浪费时间。&lt;/p&gt;</description></item><item><title>K8s 入门（五）生产落地 — 高可用、版本升级、发布回滚与租户隔离</title><link>https://mafool.com/post/kubernetes-production/</link><pubDate>Mon, 30 Sep 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/kubernetes-production/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;前四篇解决&amp;quot;能不能跑&amp;quot;，这一篇解决&amp;quot;能不能长期跑&amp;quot;。判断标准就四条：控制面挂一台会不会停服、版本能不能在线升、发布出问题多久能回滚、租户之间会不会互相踩。&lt;/p&gt;</description></item><item><title>Hugo 静态博客指南</title><link>https://mafool.com/post/hugo-static-blog-guide/</link><pubDate>Sun, 18 Aug 2024 00:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/hugo-static-blog-guide/</guid><category>效率工具</category><category>Hugo</category><description>&lt;br/&gt;
+&lt;h2 id="-一-hugo概述"&gt;📖 一. Hugo概述&lt;/h2&gt;&lt;p&gt;&lt;a href="https://gohugo.io"&gt;Hugo&lt;/a&gt; 是 Go 语言开发、速度极快的开源静态网站生成器，用 Markdown 写内容即可直接生成静态网页。&lt;/p&gt;
+&lt;br/&gt;
+&lt;h2 id="-二-安装hugo"&gt;⚙️ 二. 安装Hugo&lt;/h2&gt;&lt;blockquote&gt;&lt;p&gt;最新版安装包统一在 &lt;a href="https://github.com/gohugoio/hugo/releases"&gt;Hugo Releases&lt;/a&gt; 下载，选 &lt;strong&gt;extended&lt;/strong&gt; 版。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Istio 系列（五）生产落地 — 资源规划、版本升级、ambient 迁移与 GitOps</title><link>https://mafool.com/post/istio-production/</link><pubDate>Mon, 11 Nov 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/istio-production/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;把 Istio 从能跑推到敢跑，只取决于三件事：升级会不会断、出事能不能回滚、配置改动有没有记录。&lt;/p&gt;
+&lt;div class="code-block" data-lang="mermaid"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;mermaid&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;flowchart LR
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; A[现行控制面 1.31] --&amp;gt; B[并行装 1.32&amp;lt;br/&amp;gt;revision 灰度]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; B --&amp;gt; C[命名空间逐个切 revision]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; C --&amp;gt; D[数据面分批升级]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; D --&amp;gt; E{指标正常?}
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; E --&amp;gt;|是| F[收尾: 清理旧 revision]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; E --&amp;gt;|否| G[切回旧 revision]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;前四篇解决&amp;quot;能不能用&amp;quot;，这一篇解决&amp;quot;敢不敢上&amp;quot;。判断标准很朴素：升级会不会中断业务、出事能不能十分钟内回滚、配置改动有没有记录。&lt;/p&gt;</description></item><item><title>Istio 系列（四）可观测与排障 — 指标、日志、链路与 istioctl 诊断路径</title><link>https://mafool.com/post/istio-observability/</link><pubDate>Mon, 04 Nov 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/istio-observability/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;Istio 自带三类可观测数据：指标、访问日志、链路。它们回答不同问题，混着看只会更慢。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://mafool.com/post/istio/istio-04-observability.webp" alt="可观测数据流：ztunnel 与 waypoint 的指标日志链路汇入 Prometheus、日志系统与 Jaeger，再由 Kiali 汇总" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;</description></item><item><title>Istio 系列（三）安全基线 — 双向加密、工作负载身份与分级授权</title><link>https://mafool.com/post/istio-security-baseline/</link><pubDate>Mon, 28 Oct 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/istio-security-baseline/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;Istio 的安全分两层：L4 由 ztunnel 自动加密并校验身份，L7 由 waypoint 按路径、方法、令牌决定放不放行。ambient 下加密默认开启，真正要写的是授权策略。&lt;/p&gt;</description></item><item><title>Nextcloud 部署私有网盘</title><link>https://mafool.com/post/d07a4f4de56adf92937cb64e2582471c/</link><pubDate>Sun, 27 Oct 2024 21:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/d07a4f4de56adf92937cb64e2582471c/</guid><category>云原生</category><category>Docker</category><description>&lt;p&gt;用一条命令把 Nextcloud 跑起来。数据库、缓存、HTTPS 证书都由官方 All-in-One 镜像自动配好，适合个人和小团队自建网盘。&lt;/p&gt;
+&lt;h2 id="-一方案选型"&gt;🧭 一、方案选型&lt;/h2&gt;&lt;p&gt;Nextcloud 有两种装法：All-in-One 和 Docker Compose。&lt;/p&gt;</description></item><item><title>上位机与下位机 — 从职责划分到 Modbus 闭环</title><link>https://mafool.com/post/host-pc-architecture/</link><pubDate>Tue, 22 Oct 2024 22:40:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/host-pc-architecture/</guid><category>架构理论</category><category>嵌入式</category><description>&lt;p&gt;一个房间要自动控温控湿：温湿度传感器负责采集，电脑负责判断，空调和加湿器负责执行。这三者不是平级的，谁做决策、谁做动作，决定了系统怎么分层。&lt;/p&gt;
+&lt;p&gt;上位机和下位机就是描述这个分工的两个词。看起来是常识，实际项目里最常见的返工，恰恰是这条边界没划清。&lt;/p&gt;</description></item><item><title>Istio 系列（二）流量治理 — 权重灰度、定向分流、超时与熔断的配置写法</title><link>https://mafool.com/post/istio-traffic-management/</link><pubDate>Mon, 21 Oct 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/istio-traffic-management/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;流量治理就是在请求路径上加几个判断：给谁、给多少、最多等多久、失败了怎么办。Istio 把这些判断写成配置，不改业务代码。&lt;/p&gt;
+&lt;div class="code-block" data-lang="mermaid"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;mermaid&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;flowchart LR
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; REQ[请求] --&amp;gt; GW[Gateway 入口]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; GW --&amp;gt; MATCH[HTTPRoute&amp;lt;br/&amp;gt;matches 匹配条件]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; MATCH --&amp;gt; WEIGHT[backendRefs&amp;lt;br/&amp;gt;weight 比例分流]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; WEIGHT --&amp;gt; WP[waypoint 执行]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; WP --&amp;gt; TIME[timeouts 超时&amp;lt;br/&amp;gt;默认失败重试两次]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; TIME --&amp;gt; DR[DestinationRule&amp;lt;br/&amp;gt;outlierDetection 摘坏实例]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; DR --&amp;gt; POD[目标 Pod]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;图上每个环节对应一种资源，改哪一格就动哪份配置。&lt;/p&gt;</description></item><item><title>Istio 系列（一）快速上手 — 一小时搭好环境并跑通第一条受控流量</title><link>https://mafool.com/post/istio-quickstart/</link><pubDate>Mon, 14 Oct 2024 09:00:00 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/istio-quickstart/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="-一概要"&gt;📖 一、概要&lt;/h2&gt;&lt;p&gt;Istio 是 Kubernetes 上的服务网格：它在 Pod 之外铺一层网络，把服务之间的通信接管过来，统一加密、路由、观测与授权，业务代码不用改。&lt;/p&gt;
+&lt;p&gt;它解决四件事：服务间默认加密、按版本或用户分流、给每个请求留指标与日志、限定谁能调用谁。这一篇把最小闭环跑通，后面四篇逐个展开。&lt;/p&gt;</description></item></channel></rss>

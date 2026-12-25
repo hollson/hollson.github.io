@@ -1,0 +1,291 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>2020 on 码夫庄园</title><link>https://mafool.com/archives/2020/</link><description>Recent content in 2020 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Tue, 23 Jun 2020 00:52:31 +0800</lastBuildDate><atom:link href="https://mafool.com/archives/2020/index.xml" rel="self" type="application/rss+xml"/><item><title>kubectl 命令速查 — 按“我要干什么”分组，而不是按命令字母序</title><link>https://mafool.com/post/kubectl-cheatsheet/</link><pubDate>Tue, 23 Jun 2020 00:52:31 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/kubectl-cheatsheet/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;p&gt;命令会随版本变。下面按「我要做什么」分组，都是还在维护的用法；&lt;code&gt;kubectl rollout&lt;/code&gt; 早就取代了 &lt;code&gt;rolling-update&lt;/code&gt;，&lt;code&gt;--include-uninitialized&lt;/code&gt; 这类参数也已经不存在。&lt;/p&gt;</description></item><item><title>Helm 包管理：从 chart 到发布</title><link>https://mafool.com/post/helm-package-manager/</link><pubDate>Sun, 28 Jun 2020 10:12:31 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/helm-package-manager/</guid><category>云原生</category><category>Kubernetes</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;hr&gt;
+&lt;p&gt;Helm是Kubernetes生态系统中的一个软件包管理工具。本文将介绍为何要使用Helm进行Kubernetes软件包管理，澄清Helm中使用到的相关概念，并通过一个具体的示例学习如何使用Helm打包，分发，安装，升级及回退Kubernetes应用。&lt;/p&gt;</description></item><item><title>安装Postgresql数据库</title><link>https://mafool.com/post/b0ff16280682fbfc59486450f5e28c3d/</link><pubDate>Mon, 06 Jul 2020 16:35:12 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/b0ff16280682fbfc59486450f5e28c3d/</guid><category>数据存储</category><category>PostgreSQL</category><description>&lt;h2 id="1-yum安装"&gt;1. Yum安装&lt;/h2&gt;&lt;p&gt;参考&lt;a href="https://www.postgresql.org/download/linux/redhat/"&gt;官方安装向导&lt;/a&gt; 。&lt;/p&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 安装服务(CENTOS7)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2&lt;/span&gt;&lt;span&gt;yum install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-7-x86_64/pgdg-redhat-repo-latest.noarch.rpm
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3&lt;/span&gt;&lt;span&gt;yum install -y postgresql96-server
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4&lt;/span&gt;&lt;span&gt;/usr/pgsql-9.6/bin/postgresql96-setup initdb
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5&lt;/span&gt;&lt;span&gt;systemctl &lt;span style="color:#8be9fd;font-style:italic"&gt;enable&lt;/span&gt; postgresql-9.6
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6&lt;/span&gt;&lt;span&gt;systemctl start postgresql-9.6
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7&lt;/span&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;#查看服务&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9&lt;/span&gt;&lt;span&gt;psql --version
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10&lt;/span&gt;&lt;span&gt;ps -ef|grep postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11&lt;/span&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 卸载服务&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13&lt;/span&gt;&lt;span&gt;yum -y remove postgresql*&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="2-编译安装"&gt;2. 编译安装&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;安装依赖项&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1&lt;/span&gt;&lt;span&gt;yum install -y readline readline-devel
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2&lt;/span&gt;&lt;span&gt;yum install -y gcc-c++
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3&lt;/span&gt;&lt;span&gt;yum install -y pcre pcre-devel
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4&lt;/span&gt;&lt;span&gt;yum install -y zlib zlib-devel
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;5&lt;/span&gt;&lt;span&gt;yum install -y openssl openssl-devel&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ol start="2"&gt;
+&lt;li&gt;编译安装&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 下载解压（https://www.postgresql.org/ftp/source）&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2&lt;/span&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#ff79c6"&gt;=&lt;/span&gt;12.3
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3&lt;/span&gt;&lt;span&gt;wget https://ftp.postgresql.org/pub/source/v&lt;span style="color:#f1fa8c"&gt;${&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;/postgresql-&lt;span style="color:#f1fa8c"&gt;${&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;.tar.gz
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4&lt;/span&gt;&lt;span&gt;tar -zxvf postgresql-&lt;span style="color:#f1fa8c"&gt;${&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;.tar.gz &lt;span style="color:#ff79c6"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span style="color:#8be9fd;font-style:italic"&gt;cd&lt;/span&gt; postgresql-&lt;span style="color:#f1fa8c"&gt;${&lt;/span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;PGVERSION&lt;/span&gt;&lt;span style="color:#f1fa8c"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5&lt;/span&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 编译安装&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7&lt;/span&gt;&lt;span&gt;./configure --prefix&lt;span style="color:#ff79c6"&gt;=&lt;/span&gt;/usr/local/pgsql
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8&lt;/span&gt;&lt;span&gt;make &lt;span style="color:#ff79c6"&gt;&amp;amp;&amp;amp;&lt;/span&gt; make install
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9&lt;/span&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 设置环境变量&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11&lt;/span&gt;&lt;span&gt;cat &amp;gt;&amp;gt; /etc/profile &lt;span style="color:#f1fa8c"&gt;&amp;lt;&amp;lt;EOF
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12&lt;/span&gt;&lt;span&gt;&lt;span style="color:#f1fa8c"&gt;export PGHOME=/usr/local/pgsql
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13&lt;/span&gt;&lt;span&gt;&lt;span style="color:#f1fa8c"&gt;export PGDATA=\$PGHOME/data
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14&lt;/span&gt;&lt;span&gt;&lt;span style="color:#f1fa8c"&gt;export PATH=\$PGHOME/bin:\$PATH
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15&lt;/span&gt;&lt;span&gt;&lt;span style="color:#f1fa8c"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16&lt;/span&gt;&lt;span&gt;&lt;span style="color:#8be9fd;font-style:italic"&gt;source&lt;/span&gt; /etc/profile&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ol start="3"&gt;
+&lt;li&gt;设置开机自启&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 在刚才解压的源码包内操作，编辑linux&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2&lt;/span&gt;&lt;span&gt;vim ./contrib/start-scripts/linux&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-block" data-lang="conf"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;conf&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1&lt;/span&gt;&lt;span&gt;# Installation prefix
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2&lt;/span&gt;&lt;span&gt;prefix=/usr/local/pgsql
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3&lt;/span&gt;&lt;span&gt;# Data directory
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4&lt;/span&gt;&lt;span&gt;PGDATA=&amp;#34;/usr/local/pgsql/data&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 设置权限，并设置开机启动&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2&lt;/span&gt;&lt;span&gt;chmod a+x ./contrib/start-scripts/linux
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3&lt;/span&gt;&lt;span&gt;cp ./contrib/start-scripts/linux /etc/init.d/postgresql
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;4&lt;/span&gt;&lt;span&gt;chkconfig --add postgresql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ol start="4"&gt;
+&lt;li&gt;初始化并启动数据库&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="code-block" data-lang="shell"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;shell&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 1&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 创建postgres系统用户(可忽略8位密码提示,强制设置为123456)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 2&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 注意：这是Linux系统用户，不是PG用户&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 3&lt;/span&gt;&lt;span&gt;adduser postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 4&lt;/span&gt;&lt;span&gt;passwd postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 5&lt;/span&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 6&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 为postgres用户创建数据目录&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 7&lt;/span&gt;&lt;span&gt;mkdir -p &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGHOME&lt;/span&gt;/data
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 8&lt;/span&gt;&lt;span&gt;mkdir -p &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGHOME&lt;/span&gt;/logs
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt; 9&lt;/span&gt;&lt;span&gt;chown -R postgres &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGHOME&lt;/span&gt;/*
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;10&lt;/span&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;11&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 切换用户，并初始化数据库&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;12&lt;/span&gt;&lt;span&gt;su - postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;13&lt;/span&gt;&lt;span&gt;initdb -D &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGDATA&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;14&lt;/span&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;15&lt;/span&gt;&lt;span&gt;&lt;span style="color:#6272a4"&gt;# 启动数据库服务&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;16&lt;/span&gt;&lt;span&gt;pg_ctl -D &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGDATA&lt;/span&gt; -l &lt;span style="color:#8be9fd;font-style:italic"&gt;$PGHOME&lt;/span&gt;/logs/postgres.log start
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;17&lt;/span&gt;&lt;span&gt;ps -ef | grep postgres
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;18&lt;/span&gt;&lt;span&gt;psql --version&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;h2 id="3-访问授权"&gt;3. 访问授权&lt;/h2&gt;&lt;blockquote&gt;&lt;p&gt;PG默认会创建一个&lt;code&gt;postgres(密码为空)&lt;/code&gt;的数据库用户作为管理员。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Linux - 四种IO模型简介</title><link>https://mafool.com/post/fcc8bb2fa9483e1333f728aea077ef2d/</link><pubDate>Sat, 11 Apr 2020 17:22:24 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/fcc8bb2fa9483e1333f728aea077ef2d/</guid><category>操作系统</category><category>Linux</category><description>&lt;h2 id="io模型"&gt;IO模型&lt;/h2&gt;&lt;p&gt;服务器端编程经常需要构造高性能的IO模型，常见的IO模型有四种：&lt;/p&gt;
+&lt;blockquote&gt;&lt;ol&gt;
+&lt;li&gt;同步阻塞IO（Blocking IO）：即传统的IO模型。&lt;/li&gt;
+&lt;li&gt;同步非阻塞IO（Non-blocking IO）：默认创建的socket都是阻塞的，非阻塞IO要求socket被设置为NONBLOCK。注意这里所说的NIO并非Java的NIO（New IO）库。&lt;/li&gt;
+&lt;li&gt;IO多路复用（IO Multiplexing）：即经典的Reactor设计模式，有时也称为异步阻塞IO，Java中的Selector和Linux中的epoll都是这种模型。&lt;/li&gt;
+&lt;li&gt;异步IO（Asynchronous IO）：即经典的Proactor设计模式，也称为异步非阻塞IO。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;strong&gt;同步和异步&lt;/strong&gt;的概念描述的是用户线程与内核的交互方式：同步是指用户线程发起IO请求后需要等待或者轮询内核IO操作完成后才能继续执行；而异步是指用户线程发起IO请求后仍继续执行，当内核IO操作完成后会通知用户线程，或者调用用户线程注册的回调函数。&lt;/p&gt;</description></item><item><title>POSIX - 可移植操作系统接口</title><link>https://mafool.com/post/378eaf6c32ff0144584564753aaaadb5/</link><pubDate>Sat, 11 Apr 2020 12:09:16 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/378eaf6c32ff0144584564753aaaadb5/</guid><category>操作系统</category><category>Linux</category><description>&lt;h2 id="什么是posix"&gt;什么是POSIX&lt;/h2&gt;&lt;blockquote&gt;&lt;p&gt;POSIX表示&lt;code&gt;可移植操作系统接口&lt;/code&gt;（Portable Operating System Interface of UNIX，缩写为 POSIX ），POSIX标准定义了操作系统应该为应用程序提供的接口标准，是IEEE为要在各种UNIX操作系统上运行的软件而定义的一系列API标准的总称，其正式称呼为IEEE 1003，而国际标准名称为ISO/IEC 9945。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>字典树详解与实现</title><link>https://mafool.com/post/3a7995aa119ce9b61787399813c44bbf/</link><pubDate>Fri, 10 Apr 2020 23:12:20 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/3a7995aa119ce9b61787399813c44bbf/</guid><category>数据结构</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;在计算机科学中，&lt;strong&gt;trie&lt;/strong&gt;又称&lt;code&gt;前缀树&lt;/code&gt;或&lt;code&gt;字典树&lt;/code&gt;，是一种有序树，用于保存关联数组，其中的键通常是字符串。与二叉查找树不同，键不是直接保存在节点中，而是由节点在树中的位置决定。一个节点的所有子孙都有相同的前缀，也就是这个节点对应的字符串，而根节点对应空字符串。一般情况下，不是所有的节点都有对应的值，只有叶子节点和部分内部节点所对应的键才有相关的值。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://mafool.com/post/algorithm/trie.png" alt="trie" loading="lazy" decoding="async"&gt;
+&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;一个保存了8个键的trie结构，&amp;ldquo;A&amp;rdquo;, &amp;ldquo;to&amp;rdquo;, &amp;ldquo;tea&amp;rdquo;, &amp;ldquo;ted&amp;rdquo;, &amp;ldquo;ten&amp;rdquo;, &amp;ldquo;i&amp;rdquo;, &amp;ldquo;in&amp;rdquo;, &amp;ldquo;inn&amp;rdquo;.&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;在图示中，键标注在节点中，值标注在节点之下。每一个完整的英文单词对应一个特定的整数。Trie可以看作是一个确定有限状态自动机，尽管边上的符号一般是隐含在分支的顺序中的。&lt;/p&gt;</description></item><item><title>分布式系统概述</title><link>https://mafool.com/post/2947d39f6322a6b96f766f6b660bb3b2/</link><pubDate>Wed, 08 Apr 2020 22:26:52 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/2947d39f6322a6b96f766f6b660bb3b2/</guid><category>架构理论</category><category>分布式</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;说起分布式系统，我们就不得不说下分布式系统的祖先——集中式系统。集中式系统跟分布式系统是完全相反的两个概念。集中式系统就是把所有的程序、功能都集中到一台主机上，从而往外提供服务的方式。&lt;/p&gt;
+&lt;p&gt;集中式系统很容易理解。比如，我们的PC电脑、手机或个人服务器，把各种软件、文件、数据库等都会安装到一台电脑上。好处是成本低、易维护。当然弊端也是显而易见的，&lt;code&gt;系统臃肿&lt;/code&gt;、&lt;code&gt;安全性低&lt;/code&gt;(系统奔溃、磁盘损坏、误操作、程序bug、病毒等原因，都容易造成不可恢复的损失)、&lt;code&gt;扩展性差&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Mysql的乐观锁与悲观锁</title><link>https://mafool.com/post/701e0115064689df79308baf58f9df53/</link><pubDate>Wed, 01 Apr 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/701e0115064689df79308baf58f9df53/</guid><category>数据存储</category><category>并发</category><category>MySQL</category><category>事务</category><description>&lt;h2 id="一-悲观锁pcc"&gt;一. 悲观锁(PCC)&lt;/h2&gt;&lt;h3 id="悲观锁概念"&gt;悲观锁概念&lt;/h3&gt;&lt;blockquote&gt;&lt;p&gt;在关系数据库管理系统里，悲观并发控制（又名“悲观锁”，&lt;code&gt;Pessimistic Concurrency Control&lt;/code&gt;，缩写“PCC”）是一种并发控制的方法。它可以阻止一个事务以影响其他用户的方式来修改数据。如果一个事务执行的操作都某行数据应用了锁，那只有当这个事务把锁释放，其他事务才能够执行与该锁冲突的操作。&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Nginx实现301重定向</title><link>https://mafool.com/post/a8bd1d38664ec74559040e723bb4b22d/</link><pubDate>Mon, 30 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/a8bd1d38664ec74559040e723bb4b22d/</guid><category>网络工程</category><category>Nginx</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;在企业网站运维的过程中，如果遇到以下等情况，网站就需要做URL重定向了：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;网站有&lt;code&gt;www.ABC.com&lt;/code&gt;和&lt;code&gt;ABC.com&lt;/code&gt;域名，为了SEO优化，需要将&lt;code&gt;ABC.com&lt;/code&gt;域名统一到&lt;code&gt;www.ABC.com&lt;/code&gt;，咋整？&lt;/li&gt;
+&lt;li&gt;公司花钱买了个精简域名，怎么把老域名解析到新域名，让老域名继续沿用呢？&lt;/li&gt;
+&lt;li&gt;公司产品有Web端和移动端两种，如何根据用户设备类型自动跳转Web站点和移动站点呢？&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;常用的重定向方式有：&lt;code&gt;301 redirect&lt;/code&gt;、&lt;code&gt;302 redirect与meta fresh&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Linux Bash终端设置代理访问</title><link>https://mafool.com/post/bb67796995b6c6604543eba96a79d1d8/</link><pubDate>Sat, 28 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/bb67796995b6c6604543eba96a79d1d8/</guid><category>操作系统</category><category>Linux</category><category>代理</category><description>&lt;p&gt;　　Linux是开源操作系统，有很多软件包需要从国外网站上下载，而其中大部分国外网站是被墙的，这时我们需要通过代理来访问这些网站。下面我们介绍Linux bash shell终端代理设置方法，包括socks代理，http代理。&lt;/p&gt;</description></item><item><title>Etcd - 搭建伪集群</title><link>https://mafool.com/post/0ceabe1012f273765424beed53f5731b/</link><pubDate>Fri, 13 Mar 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/0ceabe1012f273765424beed53f5731b/</guid><category>架构理论</category><category>分布式</category><description>&lt;h2 id="一-etcd简介"&gt;一. ETCD简介&lt;/h2&gt;&lt;p&gt;&lt;a href="https://etcd.io"&gt;&lt;strong&gt;Etcd&lt;/strong&gt;&lt;/a&gt;是CoreOS团队于2013年6月发起的开源项目，它的目标是构建一个高可用的&lt;code&gt;分布式键值(key-value)数据库&lt;/code&gt;。etcd内部采用&lt;code&gt;raft协议&lt;/code&gt;作为一致性算法，etcd基于&lt;a href="https://github.com/coreos/etcd/"&gt;Go语言实现&lt;/a&gt;。详细可查看&lt;a href="https://etcd.io/docs/v3.4.0/"&gt;ETCD官方文档&lt;/a&gt;。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;A distributed, reliable key-value store for the most critical data of a distributed system&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;strong&gt;ETCD的特点：&lt;/strong&gt; &lt;code&gt;交互简单&lt;/code&gt;、&lt;code&gt;键值存储&lt;/code&gt;、&lt;code&gt;数据监控&lt;/code&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;支持SSL客户端证书认证&lt;/li&gt;
+&lt;li&gt;每秒1000秒的基准写入速度&lt;/li&gt;
+&lt;li&gt;支持TTL密钥过期功能&lt;/li&gt;
+&lt;li&gt;采用Raft算法实现分布式一致性；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="二-单机安装"&gt;二. 单机安装&lt;/h2&gt;&lt;h3 id="linux安装etcd"&gt;Linux安装Etcd&lt;/h3&gt;&lt;p&gt;&lt;em&gt;&lt;strong&gt;Github官方链接：&lt;/strong&gt;&lt;/em&gt; &lt;a href="https://github.com/etcd-io/etcd/releases"&gt;https://github.com/etcd-io/etcd/releases&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Kafka环境部署</title><link>https://mafool.com/post/b4052142af45312169690e6aa4c6b8c0/</link><pubDate>Mon, 03 Feb 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/b4052142af45312169690e6aa4c6b8c0/</guid><category>架构理论</category><category>Kafka</category><description>&lt;h2 id="一-搭建zookeeper"&gt;一. 搭建Zookeeper&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;参考&lt;a href="https://blog.csdn.net/Gusand/article/details/104336646"&gt;Zookeeper安装教程&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="code-block" data-lang="py"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;py&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-py" data-lang="py"&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;1&lt;/span&gt;&lt;span&gt;$ jps
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;2&lt;/span&gt;&lt;span&gt;&lt;span style="color:#bd93f9"&gt;1699&lt;/span&gt; QuorumPeerMain &lt;span style="color:#6272a4"&gt;# zookeeper进程&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"&gt;3&lt;/span&gt;&lt;span&gt;&lt;span style="color:#bd93f9"&gt;1702&lt;/span&gt; Jps&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;br/&gt;
+&lt;h2 id="二-搭建单机kafka"&gt;二. 搭建单机Kafka&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;1. 下载Kafka：&lt;/strong&gt; 参考&lt;a href="http://kafka.apache.org/downloads"&gt;官网下载地址&lt;/a&gt;。&lt;/p&gt;</description></item><item><title>Go操作Zookeeper</title><link>https://mafool.com/post/5e4815e4aa8b38de22f0fd65729c58f7/</link><pubDate>Wed, 08 Jan 2020 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/5e4815e4aa8b38de22f0fd65729c58f7/</guid><category>架构理论</category><category>分布式</category><description>&lt;h2 id="一-zk集群连接对象"&gt;一. ZK集群连接对象&lt;/h2&gt;&lt;p&gt;可以使用&lt;code&gt;zk.WithXXX&lt;/code&gt;函数创建私有&lt;code&gt;Option闭包对象&lt;/code&gt;，然后以&lt;code&gt;回调函数&lt;/code&gt;的方式传递(注入)给ZK连接方法。&lt;br&gt;
+&lt;strong&gt;WithXXX原型：&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Redis 缓存穿透、击穿与雪崩</title><link>https://mafool.com/post/ec5081628142a68cc7a3f7b3d78cfd8d/</link><pubDate>Fri, 01 Nov 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/ec5081628142a68cc7a3f7b3d78cfd8d/</guid><category>数据存储</category><category>Redis</category><category>分布式</category><description>&lt;h2 id="缓存穿透"&gt;缓存穿透&lt;/h2&gt;&lt;blockquote&gt;&lt;p&gt;5000个请求，4000个黑客恶意攻击，只有1000个可以被有效缓存&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;strong&gt;解决方案&lt;/strong&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;鉴权&lt;/li&gt;
+&lt;li&gt;缓存空值(过期删除)&lt;/li&gt;
+&lt;li&gt;布隆过滤器( &lt;code&gt;大概率存在，允许有漏网之鱼&lt;/code&gt;)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;br/&gt;
+&lt;h2 id="缓存击穿"&gt;缓存击穿&lt;/h2&gt;&lt;blockquote&gt;&lt;p&gt;高并发的情况下，某个热点key在失效的瞬间，瞬间击穿了缓存（就像是在一道屏障上击穿了一个洞）。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;strong&gt;解决方案:&lt;/strong&gt;&lt;br&gt;
+1、加互斥锁。在并发的多个请求中，只有第一个请求线程能拿到锁并执行数据库查询操作，其他的线程拿不到锁就阻塞等着，等到第一个线程将数据写入缓存后，直接走缓存。&lt;br&gt;
+2、热点数据不过期。直接将缓存设置为不过期，然后由定时任务去异步加载数据，更新缓存。&lt;/p&gt;</description></item><item><title>「转」MySQL慢查询优化、索引优化、以及表等优化总结</title><link>https://mafool.com/post/c09c5a5b77b9e9e02613e462df23563a/</link><pubDate>Mon, 09 Sep 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/c09c5a5b77b9e9e02613e462df23563a/</guid><category>数据存储</category><category>MySQL</category><description>&lt;h2 id="mysql优化概述"&gt;MySQL优化概述&lt;/h2&gt;&lt;p&gt;MySQL数据库常见的两个瓶颈是：CPU和I/O的瓶颈。&lt;/p&gt;
+&lt;p&gt;CPU在饱和的时候一般发生在&lt;strong&gt;数据装入内存或从磁盘上读取数据时候&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;磁盘I/O瓶颈发生在装入数据远大于内存容量的时候，如果应用分布在网络上，&lt;strong&gt;那么查询量相当大的时候那么平瓶颈就会出现在网络上。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>Zookeeper集群部署</title><link>https://mafool.com/post/012a3e633a9615a825fa1b9578aeb4e2/</link><pubDate>Thu, 02 May 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/012a3e633a9615a825fa1b9578aeb4e2/</guid><category>架构理论</category><category>分布式</category><description>&lt;h2 id="一-zookeeper要点"&gt;一. Zookeeper要点&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;zookeeper开放源码的&lt;code&gt;分布式协调服务框架&lt;/code&gt; ；&lt;/li&gt;
+&lt;li&gt;zookeeper功能包括：&lt;code&gt;配置维护&lt;/code&gt;、&lt;code&gt;域名服务&lt;/code&gt;、&lt;code&gt;分布式锁&lt;/code&gt;、&lt;code&gt;组服务&lt;/code&gt;等；&lt;/li&gt;
+&lt;li&gt;zookeeper由java开发，需要有&lt;code&gt;Jdk 1.6&lt;/code&gt;以上的运行环境支持；&lt;/li&gt;
+&lt;li&gt;zookeeper集群一般需要一、三、五等&lt;code&gt;奇数台服务器&lt;/code&gt;（&lt;code&gt;2*n+1&lt;/code&gt;台）；&lt;/li&gt;
+&lt;li&gt;zookeeper核心功能有：&lt;code&gt;文件系统&lt;/code&gt;和&lt;code&gt;通知机制&lt;/code&gt;；&lt;/li&gt;
+&lt;/ul&gt;
+&lt;br/&gt;
+&lt;h2 id="二-安装java环境"&gt;二. 安装Java环境&lt;/h2&gt;&lt;p&gt;Zookeeper是用Java开发的，所以需要JDK的支持，这里安装JRE即可，&lt;a href="https://blog.csdn.net/gusand/article/details/99680190"&gt;JRE安装参考&lt;/a&gt;。&lt;/p&gt;</description></item><item><title>数据排序之TopK问题</title><link>https://mafool.com/post/171aca2a391953460db13471494ac4db/</link><pubDate>Mon, 10 Dec 2018 23:35:06 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/171aca2a391953460db13471494ac4db/</guid><category>数据结构</category><category>排序</category><description>&lt;p&gt;数据排序之TopK问题&lt;/p&gt;
+&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;在大规模数据处理中，常遇到的一类问题是，在海量数据中找出出现频率最高的前K个数，或者从海量数据中找出最大的前K个数，这类问题通常称为“topK”问题&lt;/p&gt;
+&lt;h2 id="解决思路"&gt;解决思路&lt;/h2&gt;&lt;p&gt;针对topK类问题，通常比较好的方案是【分治+trie树/hash+小顶堆】，即先将数据集按照hash算法分解成多个小数据集，然后使用trie树或者hash表统计每个小数据集中的query词频，之后用小顶堆求出每个数据集中出频率最高的前K个数，最后在所有top K中求出最终的top K。&lt;/p&gt;
+&lt;p&gt;实际上，最优的解决方案应该是最符合实际设计需求的方案，在实际应用中，可能有足够大的内存，那么直接将数据扔到内存中一次性处理即可，也可能机器有多个核，这样可以采用多线程处理整个数据集。&lt;/p&gt;</description></item></channel></rss>

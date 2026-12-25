@@ -1,0 +1,83 @@
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>分布式理论 on 码夫庄园</title><link>https://mafool.com/post/architecture/distributed-theory/</link><description>Recent content in 分布式理论 on 码夫庄园</description><generator>Hugo -- gohugo.io</generator><language>zh-CN</language><managingEditor>hollson@qq.com (Hollson)</managingEditor><webMaster>hollson@qq.com (Hollson)</webMaster><lastBuildDate>Wed, 08 Apr 2020 22:26:52 +0800</lastBuildDate><atom:link href="https://mafool.com/post/architecture/distributed-theory/index.xml" rel="self" type="application/rss+xml"/><item><title>分布式系统概述</title><link>https://mafool.com/post/2947d39f6322a6b96f766f6b660bb3b2/</link><pubDate>Wed, 08 Apr 2020 22:26:52 +0800</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/2947d39f6322a6b96f766f6b660bb3b2/</guid><category>架构理论</category><category>分布式</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;说起分布式系统，我们就不得不说下分布式系统的祖先——集中式系统。集中式系统跟分布式系统是完全相反的两个概念。集中式系统就是把所有的程序、功能都集中到一台主机上，从而往外提供服务的方式。&lt;/p&gt;
+&lt;p&gt;集中式系统很容易理解。比如，我们的PC电脑、手机或个人服务器，把各种软件、文件、数据库等都会安装到一台电脑上。好处是成本低、易维护。当然弊端也是显而易见的，&lt;code&gt;系统臃肿&lt;/code&gt;、&lt;code&gt;安全性低&lt;/code&gt;(系统奔溃、磁盘损坏、误操作、程序bug、病毒等原因，都容易造成不可恢复的损失)、&lt;code&gt;扩展性差&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>CAP定理和分布式数据库管理系统</title><link>https://mafool.com/post/c82accbb50e1bc624aaa9cc6dee4888f/</link><pubDate>Mon, 11 Nov 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/c82accbb50e1bc624aaa9cc6dee4888f/</guid><category>架构理论</category><category>一致性</category><category>分布式</category><description>&lt;p&gt;过去，当我们想存储更多数据或提高处理能力时，通常的选择是垂直扩展（获得功能更强大的计算机）或进一步优化现有代码库。但是，随着并行处理和分布式系统的进步，更常见的是水平扩展或具有更多机器并行执行相同任务。我们已经在Apache项目中看到了很多数据处理工具，例如Spark，Hadoop，Kafka，Zookeeper和Storm。但是，为了有效地选择工具，CAP定理的基本思想是必要的。CAP定理是一个概念分布式数据库系统只能具有3：一致性，可用性和分区容忍中的2个。&lt;/p&gt;</description></item><item><title>分布式理论(一) - CAP定理</title><link>https://mafool.com/post/48237dc7c387c9e069b292fef329b8e4/</link><pubDate>Sat, 06 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/48237dc7c387c9e069b292fef329b8e4/</guid><category>架构理论</category><category>一致性</category><category>分布式</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;CAP原则又称CAP定理，指的是在一个分布式系统中，Consistency（一致性）、 Availability（可用性）、Partition tolerance（分区容错性）这三个基本需求，最多只能同时满足其中的2个。&lt;/p&gt;
+&lt;svg viewBox="0 0 760 460" role="img" aria-label="CAP 三角：一致性、可用性、分区容错性三者最多同时满足两个" style="display:block;max-width:100%;height:auto;margin:1.25rem auto;font-family:inherit"&gt;
+&lt;defs&gt;
+&lt;marker id="capArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"&gt;
+&lt;path d="M0 0 L10 5 L0 10 z" fill="currentColor" opacity="0.55"/&gt;
+&lt;/marker&gt;
+&lt;/defs&gt;
+&lt;polygon points="380,60 130,380 630,380" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"/&gt;
+&lt;circle cx="380" cy="60" r="46" fill="#2f6fed" fill-opacity="0.12" stroke="#2f6fed" stroke-width="2"/&gt;
+&lt;text x="380" y="56" text-anchor="middle" font-size="20" font-weight="600" fill="currentColor"&gt;一致性&lt;/text&gt;
+&lt;text x="380" y="76" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7"&gt;Consistency&lt;/text&gt;
+&lt;circle cx="130" cy="380" r="46" fill="#0f9d58" fill-opacity="0.12" stroke="#0f9d58" stroke-width="2"/&gt;
+&lt;text x="130" y="376" text-anchor="middle" font-size="20" font-weight="600" fill="currentColor"&gt;可用性&lt;/text&gt;
+&lt;text x="130" y="396" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7"&gt;Availability&lt;/text&gt;
+&lt;circle cx="630" cy="380" r="46" fill="#f29900" fill-opacity="0.12" stroke="#f29900" stroke-width="2"/&gt;
+&lt;text x="630" y="376" text-anchor="middle" font-size="20" font-weight="600" fill="currentColor"&gt;分区容错&lt;/text&gt;
+&lt;text x="630" y="396" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.7"&gt;Partition tolerance&lt;/text&gt;
+&lt;text x="238" y="196" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor"&gt;CA&lt;/text&gt;
+&lt;text x="238" y="216" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.72"&gt;放弃分区容错&lt;/text&gt;
+&lt;text x="238" y="232" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.72"&gt;单机关系库&lt;/text&gt;
+&lt;text x="524" y="196" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor"&gt;CP&lt;/text&gt;
+&lt;text x="524" y="216" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.72"&gt;放弃可用性&lt;/text&gt;
+&lt;text x="524" y="232" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.72"&gt;etcd / ZooKeeper&lt;/text&gt;
+&lt;text x="380" y="430" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor"&gt;AP&lt;/text&gt;
+&lt;text x="380" y="450" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.72"&gt;放弃强一致 → 最终一致（Cassandra / Eureka）&lt;/text&gt;
+&lt;text x="380" y="300" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.8"&gt;网络分区一定发生，所以 P 必须留&lt;/text&gt;
+&lt;text x="380" y="320" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.8"&gt;真正的选择是：分区时保 C 还是保 A&lt;/text&gt;
+&lt;/svg&gt;
+&lt;h2 id="正文"&gt;正文&lt;/h2&gt;&lt;h3 id="1-cap原则简介"&gt;1. CAP原则简介&lt;/h3&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: left"&gt;选项&lt;/th&gt;
+&lt;th style="text-align: left"&gt;描述&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Consistency（一致性）&lt;/td&gt;
+&lt;td style="text-align: left"&gt;指数据在多个副本之间能够保持一致的特性（严格的一致性）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Availability（可用性）&lt;/td&gt;
+&lt;td style="text-align: left"&gt;指系统提供的服务必须一直处于可用的状态，每次请求都能获取到非错的响应（不保证获取的数据为最新数据）&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: left"&gt;Partition tolerance（分区容错性）&lt;/td&gt;
+&lt;td style="text-align: left"&gt;分布式系统在遇到任何网络分区故障的时候，仍然能够对外提供满足一致性和可用性的服务，除非整个网络环境都发生了故障&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;什么是分区？&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>分布式理论(二) - BASE理论</title><link>https://mafool.com/post/11181231fa232050a401474591550256/</link><pubDate>Fri, 05 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/11181231fa232050a401474591550256/</guid><category>架构理论</category><category>一致性</category><category>分布式</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;BASE理论是由eBay架构师提出的。BASE是对CAP中一致性和可用性权衡的结果，其来源于对大规模互联网分布式系统实践的总结，是基于CAP定律逐步演化而来。其核心思想是即使无法做到强一致性，但每个应用都可以根据自身业务特点，才用适当的方式来使系统打到最终一致性。&lt;/p&gt;
+&lt;h2 id="正文"&gt;正文&lt;/h2&gt;&lt;h3 id="1-cap的3选2伪命题"&gt;1. CAP的3选2伪命题&lt;/h3&gt;&lt;p&gt;实际上，不是为了P（分区容错性），必须在C（一致性）和A（可用性）之间任选其一。分区的情况很少出现，CAP在大多时间能够同时满足C和A。&lt;/p&gt;</description></item><item><title>分布式理论(三) - 2PC协议</title><link>https://mafool.com/post/91a38df2d3ae3a19bf78a3d60c6df6a3/</link><pubDate>Thu, 04 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/91a38df2d3ae3a19bf78a3d60c6df6a3/</guid><category>架构理论</category><category>一致性</category><category>分布式</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;由于BASE理论需要在一致性和可用性方面做出权衡，因此涌现了很多关于一致性的算法和协议。其中比较著名的有二阶提交协议（2 Phase Commitment Protocol），三阶提交协议（3 Phase Commitment Protocol）和Paxos算法。&lt;/p&gt;
+&lt;p&gt;本文要介绍的2PC协议，分为两个阶段提交一个事务。并通过协调者和各个参与者的配合，实现分布式一致性。&lt;/p&gt;</description></item><item><title>分布式理论(四) - 3PC协议</title><link>https://mafool.com/post/f983f0d6e9b4d0f99777f38ca733a82d/</link><pubDate>Wed, 03 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/f983f0d6e9b4d0f99777f38ca733a82d/</guid><category>架构理论</category><category>一致性</category><category>分布式</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;由于二阶段提交存在着诸如同步阻塞、单点问题、脑裂等缺陷。所以，研究者们在二阶段提交的基础上做了改进，提出了三阶段提交。&lt;/p&gt;
+&lt;div class="code-block" data-lang="mermaid"
+data-copy-label="复制"
+data-copy-copied="已复制"
+data-copy-failed="复制失败，请手动选择"
+data-expand-label="展开"
+data-collapse-label="收起"&gt;
+&lt;div class="code-head"&gt;
+&lt;span class="code-lang"&gt;&lt;span class="code-dot" aria-hidden="true"&gt;&lt;/span&gt;mermaid&lt;/span&gt;
+&lt;div class="code-actions"&gt;
+&lt;button type="button" class="code-copy" aria-label="复制" title="复制"&gt;
+&lt;svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;rect x="9" y="9" width="12" height="12" rx="2"&gt;&lt;/rect&gt;&lt;path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"&gt;&lt;/path&gt;&lt;/svg&gt;
+&lt;span class="code-copy-label"&gt;复制&lt;/span&gt;
+&lt;/button&gt;
+&lt;button type="button" class="code-expand" aria-expanded="false" hidden&gt;展开&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="code-body"&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;flowchart TD
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; A[&amp;#34;阶段一 CanCommit&amp;lt;br/&amp;gt;协调者：能不能提交？&amp;#34;] --&amp;gt;|&amp;#34;全体 Yes&amp;#34;| B[&amp;#34;阶段二 PreCommit&amp;lt;br/&amp;gt;参与者：执行事务，写 Undo / Redo，不提交&amp;#34;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; A --&amp;gt;|&amp;#34;任一 No 或超时&amp;#34;| E[&amp;#34;回滚，事务中止&amp;#34;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; B --&amp;gt;|&amp;#34;全体 ACK&amp;#34;| C[&amp;#34;阶段三 DoCommit&amp;lt;br/&amp;gt;参与者：正式提交，释放资源&amp;#34;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; B --&amp;gt;|&amp;#34;有参与者超时或未回 ACK&amp;#34;| E
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; C --&amp;gt; D[&amp;#34;全部 ACK，事务完成&amp;#34;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; C -.-&amp;gt;|&amp;#34;参与者等不到 doCommit&amp;lt;br/&amp;gt;超时后自动 commit&amp;#34;| F[&amp;#34;可能与其他回滚节点不一致&amp;#34;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt; E -.-&amp;gt;|&amp;#34;参与者等不到 abort&amp;lt;br/&amp;gt;超时后同样中止&amp;#34;| E&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;与两阶段提交不同的是，三阶段提交有两个改动点。&lt;/p&gt;</description></item><item><title>分布式理论(五) 一致性算法Paxos</title><link>https://mafool.com/post/97547256d5a04fe7b4b5e343848794bf/</link><pubDate>Tue, 02 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/97547256d5a04fe7b4b5e343848794bf/</guid><category>架构理论</category><category>一致性</category><category>分布式</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;世界上只有一种一致性算法，就是 &lt;code&gt;Paxos&lt;/code&gt;。出自一位 &lt;code&gt;Google&lt;/code&gt; 大神之口。&lt;code&gt;Paxos&lt;/code&gt; 也是出名的 &lt;strong&gt;晦涩难懂&lt;/strong&gt;，推理过程极其复杂。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;Paxos&lt;/code&gt; 有点类似之前说的 &lt;code&gt;2PC&lt;/code&gt;，&lt;code&gt;3PC&lt;/code&gt;，但是解决了这两种算法的各种硬伤。该算法在很多大厂都得到了工程实践，比如阿里的 &lt;code&gt;OceanBase&lt;/code&gt; 的 &lt;strong&gt;分布式数据库&lt;/strong&gt;，底层就是使用的 &lt;code&gt;Paxos&lt;/code&gt; 算法。再比如 &lt;code&gt;Google&lt;/code&gt; 的 &lt;code&gt;chubby&lt;/code&gt; &lt;strong&gt;分布式锁&lt;/strong&gt; 也是用的这个算法。可见该算法在分布式系统中的地位，甚至于，&lt;code&gt;Paxos&lt;/code&gt; 就是 &lt;strong&gt;分布式一致性&lt;/strong&gt; 的代名词。&lt;/p&gt;</description></item><item><title>分布式理论(六) - 一致性协议Raft</title><link>https://mafool.com/post/be3a4c393c57d27a299d0e6bf141c87f/</link><pubDate>Mon, 01 Jul 2019 00:00:00 +0000</pubDate><author>hollson@qq.com (Hollson)</author><guid>https://mafool.com/post/be3a4c393c57d27a299d0e6bf141c87f/</guid><category>架构理论</category><category>一致性</category><category>分布式</category><description>&lt;h2 id="前言"&gt;前言&lt;/h2&gt;&lt;p&gt;&lt;code&gt;Raft&lt;/code&gt; 也是一个 &lt;strong&gt;一致性算法&lt;/strong&gt;，和 &lt;code&gt;Paxos&lt;/code&gt; 目标相同。但它还有另一个名字 - &lt;strong&gt;易于理解的一致性算法&lt;/strong&gt;。&lt;code&gt;Paxos&lt;/code&gt; 和 &lt;code&gt;Raft&lt;/code&gt; 都是为了实现 &lt;strong&gt;一致性&lt;/strong&gt; 产生的。这个过程如同选举一样，&lt;strong&gt;参选者&lt;/strong&gt; 需要说服 &lt;strong&gt;大多数选民&lt;/strong&gt; (服务器) 投票给他，一旦选定后就跟随其操作。&lt;code&gt;Paxos&lt;/code&gt; 和 &lt;code&gt;Raft&lt;/code&gt; 的区别在于选举的 &lt;strong&gt;具体过程&lt;/strong&gt; 不同。&lt;/p&gt;</description></item></channel></rss>
